@@ -16,11 +16,16 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs
         public HashSet<Door> Doors { get; set; }
         public bool IsAllowed { get; set; }
         public ZoneType Zone { get; set; }
+        /// <summary>
+        /// If the door are opened during the DoorStuck
+        /// </summary>
+        public bool LockedOpen { get; set; }
 
-        public DoorStuckEventArgs(HashSet<Door> doors,ZoneType zone, bool isAllowed = true)
+        public DoorStuckEventArgs(HashSet<Door> doors, ZoneType zone,bool lockedOpen, bool isAllowed = true)
         {
             Doors = doors;
             Zone = zone;
+            LockedOpen = lockedOpen;
             IsAllowed = isAllowed;
         }
     }
