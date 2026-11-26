@@ -56,7 +56,7 @@ namespace KruacentExiled.Achievements.CustomRoles
 
         private void OnRoundEnded(LabApi.Events.Arguments.ServerEvents.RoundEndedEventArgs ev)
         {
-            foreach(Player player in Player.List)
+            foreach(Player player in Player.Enumerable)
             {
                 if(!Blacklisted.Contains(player) && Negotiator.Check(player))
                 {
