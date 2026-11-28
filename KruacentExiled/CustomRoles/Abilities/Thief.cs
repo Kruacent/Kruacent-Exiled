@@ -2,6 +2,7 @@
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
+using Exiled.Events.Features;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Features;
 using KE.Utils.API.GifAnimator;
@@ -10,6 +11,8 @@ using KruacentExiled.CustomRoles;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
+using KruacentExiled.CustomRoles.Events.EventArgs.Thief;
+using KruacentExiled.CustomRoles.Events.EventArgs.ZoneManager;
 using LiteNetLib4Mirror.Open.Nat;
 using System.Collections.Generic;
 using System.Linq;
@@ -91,6 +94,13 @@ namespace KruacentExiled.CustomRoles.Abilities
             return false;
         }
 
+        public static Event<StoleEventArgs> Stole { get; set; } = new Event<StoleEventArgs>();
+
+        public static void OnStole(StoleEventArgs ev)
+        {
+            Stole?.InvokeSafely(ev);
+        }
+
         private void Steal(Player player, Player thiefed)
         {
 
@@ -128,9 +138,10 @@ namespace KruacentExiled.CustomRoles.Abilities
                 thiefed.RemoveItem(item);
             }
 
-            
-            
-            
+            OnStole(new StoleEventArgs(player, thiefed));
+
+
+
         }
 
 
