@@ -38,7 +38,10 @@ namespace KruacentExiled.Achievements.CustomRoles
         }
         private void OnHurt(PlayerHurtEventArgs ev)
         {
+
             if (ev.Player.ReferenceHub == null) return;
+            if (ev.Attacker == null) return;
+
 
             if (CustomRole.Check(ev.Attacker))
             {
@@ -52,6 +55,7 @@ namespace KruacentExiled.Achievements.CustomRoles
                 Blacklisted.Add(ev.Player);
             }
         }
+
 
         private void OnRoundEnded(LabApi.Events.Arguments.ServerEvents.RoundEndedEventArgs ev)
         {
