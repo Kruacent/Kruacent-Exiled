@@ -1,8 +1,10 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
+using Exiled.Events.Features;
 using KE.Utils.API;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.CR.CustomSCPs.SCP049C.UnlockableAbilities;
+using KruacentExiled.CustomRoles.Events.EventArgs.SCP049C;
 using KruacentExiled.CustomRoles.Settings;
 using MEC;
 using NorthwoodLib.Pools;
@@ -184,17 +186,20 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP049C
                     ability.Add(possibleAbility);
                 }
             }
-
+            OnLeveledUp(new LeveledUpEventArgs(Hub, Level));
             Log.Debug("nbaiblit"+ability.Count);
             Timing.RunCoroutine(GiveNewUnlockable(ability));
 
 
         }
 
-
+        public static Event<LeveledUpEventArgs> LeveledUp { get; set; } = new Event<LeveledUpEventArgs>();
         
 
-
+        public static void OnLeveledUp(LeveledUpEventArgs ev)
+        {
+            LeveledUp.InvokeSafely(ev);
+        }
 
 
 
