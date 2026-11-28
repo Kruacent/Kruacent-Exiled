@@ -10,7 +10,7 @@ using IPlayerEvent = Exiled.Events.EventArgs.Interfaces.IPlayerEvent;
 
 namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs
 {
-    public class RevivedByDefibrilatorArgs : IExiledEvent, IPlayerEvent, ITargetEvent
+    public class RevivedByDefibrillatorArgs : IExiledEvent, IPlayerEvent, ITargetEvent
     {
 
         /// <summary>
@@ -23,7 +23,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs
         public Exiled.API.Features.Player Player { get; }
 
 
-        public RevivedByDefibrilatorArgs(Player player, Player target)
+        public RevivedByDefibrillatorArgs(Player player, Player target)
         {
             Target = target;
             Player = player;

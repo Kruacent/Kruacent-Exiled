@@ -21,10 +21,10 @@ namespace KruacentExiled.CustomItems.Items
     {
         #region events
 
-        public static Event<RevivedByDefibrilatorArgs> RevivedByDefibrilator { get; set; } = new Event<RevivedByDefibrilatorArgs>();
-        public static void OnRevivedByDefibrilator(RevivedByDefibrilatorArgs ev)
+        public static Event<RevivedByDefibrillatorArgs> RevivedByDefibrillator { get; set; } = new Event<RevivedByDefibrillatorArgs>();
+        public static void OnRevivedByDefibrilator(RevivedByDefibrillatorArgs ev)
         {
-            RevivedByDefibrilator?.InvokeSafely(ev);
+            RevivedByDefibrillator?.InvokeSafely(ev);
         }
 
 
