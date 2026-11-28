@@ -7,6 +7,7 @@ using MEC;
 using PlayerRoles;
 using KE.Utils.API.Interfaces;
 using UnityEngine;
+using KruacentExiled.CustomRoles.CustomSCPTeam;
 
 namespace KruacentExiled.Achievements.Old
 {

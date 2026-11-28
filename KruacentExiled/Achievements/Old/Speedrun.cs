@@ -1,11 +1,8 @@
 ﻿using Exiled.API.Features;
-using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Server;
-using KE.Utils.API.Features.SCPs;
 using KE.Utils.API.Interfaces;
-using PlayerRoles;
+using KruacentExiled.CustomRoles.CustomSCPTeam;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
 using System.Linq;
 
 namespace KruacentExiled.Achievements.Old

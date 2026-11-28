@@ -20,10 +20,10 @@ namespace KruacentExiled.Achievements.Old
             if (item is null) return false;
 
             Log.Info(item.Type);
-            if (item is not CustomKeycardItem key) return false;
+            if (!(item is CustomKeycardItem key)) return false;
             Log.Info("keycard");
 
-            if (key is not ILabelKeycard labelKeycard) return false;
+            if (!(key is ILabelKeycard labelKeycard)) return false;
 
             Log.Info("label ="+labelKeycard.Label);
 
