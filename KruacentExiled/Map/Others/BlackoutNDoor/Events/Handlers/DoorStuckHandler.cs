@@ -1,6 +1,5 @@
 ﻿using Exiled.Events;
 using Exiled.Events.Features;
-using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck;
 using System;
 using System.Collections.Generic;

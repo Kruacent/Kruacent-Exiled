@@ -1,14 +1,13 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features.Doors;
 using Exiled.Events.EventArgs.Interfaces;
-using KruacentExiled.Map.Others.BlackoutNDoor.Events;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs
+namespace KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck
 {
     public class DoorStuckEventArgs : IExiledEvent, IDeniableEvent, IZoneType
     {

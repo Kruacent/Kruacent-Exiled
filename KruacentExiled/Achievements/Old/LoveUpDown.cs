@@ -10,7 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Utils.NonAllocLINQ;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class LoveUpDown : Achievement, IUsingEvents
     {

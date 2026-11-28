@@ -8,6 +8,7 @@ using KruacentExiled.CustomRoles.CustomSCPTeam;
 using KruacentExiled.Map.Heavy;
 using KruacentExiled.Map.Others.BlackoutNDoor;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
+using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.Handlers;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;
 using LabApi.Events.Arguments.PlayerEvents;

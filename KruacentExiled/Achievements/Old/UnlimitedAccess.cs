@@ -7,7 +7,7 @@ using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
 using ServerAchievementFramework.API.Interface;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class UnlimitedAccess : AchievementItem, IUsingEvents
     {

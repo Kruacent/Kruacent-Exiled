@@ -3,7 +3,7 @@ using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
 using System.Linq;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class ButIDontNeedYou : Achievement, IUsingEvents
     {

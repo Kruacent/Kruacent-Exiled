@@ -7,7 +7,7 @@ using ServerAchievementFramework.API.Feature;
 using ServerAchievementFramework.API.Interface;
 using System.Collections.Generic;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class BetrayPharmacy : Achievement, IUsingEvents
     {

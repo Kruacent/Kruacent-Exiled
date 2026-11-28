@@ -8,7 +8,7 @@ using PlayerRoles;
 using KE.Utils.API.Interfaces;
 using UnityEngine;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class ActualKGBAgent : Achievement, IUsingEvents
     {

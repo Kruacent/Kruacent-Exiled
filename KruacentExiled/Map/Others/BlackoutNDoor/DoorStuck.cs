@@ -3,7 +3,6 @@ using Exiled.API.Features.Doors;
 using Interactables.Interobjects.DoorUtils;
 using KE.Utils.API.Map;
 using KruacentExiled.Map;
-using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.Handlers;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;

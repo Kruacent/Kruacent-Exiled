@@ -7,7 +7,7 @@ using ServerAchievementFramework.API.Feature;
 using ServerAchievementFramework.API.Interface;
 using System.Linq;
 
-namespace SAF.Examples.Achievements
+namespace KruacentExiled.Achievements.Old
 {
     public class AvengeFather : Achievement, IUsingEvents
     {
