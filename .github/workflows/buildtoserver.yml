@@ -49,6 +49,10 @@ jobs:
         run: |
           wget https://github.com/Kruacent/KE.Utils/releases/latest/download/KE.Utils.dll -P ${{env.EXILED_REFERENCES}}
 
+      - name: Download ServerAchievementFramework
+        run: |
+          wget https://github.com/Kruacent/ServerAchievementFramework/releases/latest/download/ServerAchievementFramework.dll -P ${{env.EXILED_REFERENCES}}
+          
       - name: Build solution
         run: |
           export EXILED_REFERENCES=${{ env.EXILED_REFERENCES }}
