@@ -3,20 +3,19 @@ using Exiled.API.Features;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.CR.ChaosInsurgency;
+using KruacentExiled.CustomRoles.CR.ClassD;
 using LabApi.Events.Arguments.PlayerEvents;
 using System.Collections.Generic;
 
 namespace KruacentExiled.Achievements.CustomRoles
 {
-    public class PeacefulWin : ServerAchievementFramework.API.Feature.Achievement,IUsingEvents
+    public class PeacefulWin : CustomRoleAchievement<Negotiator>, IUsingEvents
     {
         public override string Name => "Peaceful Win";
         public override string Description => "As a Negotiator, win a game without dealing damage or firing a weapon (except the FriendMaker)";
         public override bool IsHidden => false;
 
         public HashSet<Player> Blacklisted = new HashSet<Player>();
-        private KECustomRole Negotiator => KECustomRole.Get<Negotiator>();
-
         public void SubscribeEvents()
         {
             LabApi.Events.Handlers.PlayerEvents.Hurt += OnHurt;
@@ -41,14 +40,14 @@ namespace KruacentExiled.Achievements.CustomRoles
         {
             if (ev.Player.ReferenceHub == null) return;
 
-            if (Negotiator.Check(ev.Attacker))
+            if (CustomRole.Check(ev.Attacker))
             {
                 Blacklisted.Add(ev.Attacker);
             }
         }
         private void OnShotWeapon(PlayerShotWeaponEventArgs ev)
         {
-            if (Negotiator.Check(ev.Player))
+            if (CustomRole.Check(ev.Player))
             {
                 Blacklisted.Add(ev.Player);
             }
@@ -58,7 +57,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         {
             foreach(Player player in Player.Enumerable)
             {
-                if(!Blacklisted.Contains(player) && Negotiator.Check(player))
+                if(!Blacklisted.Contains(player) && CustomRole.Check(player))
                 {
                     GiveAchievement(player);
                 }

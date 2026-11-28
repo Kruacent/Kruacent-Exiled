@@ -2,6 +2,7 @@
 using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.API.Features;
+using KruacentExiled.CustomRoles.CR.ClassD;
 using KruacentExiled.CustomRoles.CR.Scientist;
 using KruacentExiled.CustomRoles.Events.EventArgs.ZoneManager;
 using KruacentExiled.Misc.Events.EventsArgs.GamblingCoinsEventArgs;
@@ -15,13 +16,11 @@ using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements.CustomRoles
 {
-    public class StrongerThanTheCasino : ServerAchievementFramework.API.Feature.Achievement, IUsingEvents
+    public class StrongerThanTheCasino : CustomRoleAchievement<GambleAddict>, IUsingEvents
     {
         public override string Name => "Stronger than the casino";
         public override string Description => "As a Gamble Addict, flip 15 coins without dying";
         public override bool IsHidden => false;
-
-        public KECustomRole GambleAddict = KECustomRole.Get<GambleAddict>();
 
         private Dictionary<Player, int> _numberFlips;
         public void SubscribeEvents()
@@ -41,7 +40,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         private void OnGambled(GambledEventArgs ev)
         {
             Player player = ev.Player;
-            if (GambleAddict.Check(player))
+            if (CustomRole.Check(player))
             {
                 if (!_numberFlips.ContainsKey(player))
                 {

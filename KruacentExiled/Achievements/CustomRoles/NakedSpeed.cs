@@ -12,14 +12,13 @@ using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements.CustomRoles
 {
-    public class NakedSpeed : ServerAchievementFramework.API.Feature.Achievement, IUsingEvents
+    public class NakedSpeed : CustomRoleAchievement<DBoyInShape>, IUsingEvents
     {
         public override string Name => "Naked Speed";
         public override string Description => "As a DBoyInShape, escape without taking anything in your inventory (ammo excluded)";
         public override bool IsHidden => false;
 
         public HashSet<Player> Blacklisted = new HashSet<Player>();
-        private KECustomRole DBoyInShape => KECustomRole.Get<DBoyInShape>();
 
         public void SubscribeEvents()
         {
@@ -61,7 +60,7 @@ namespace KruacentExiled.Achievements.CustomRoles
 
         private void OnPickedUp(Player player)
         {
-            if (DBoyInShape.Check(player))
+            if (CustomRole.Check(player))
             {
                 Blacklisted.Add(player);
             }
@@ -70,7 +69,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         private void OnEscaped(PlayerEscapedEventArgs ev)
         {
             Player player = ev.Player;
-            if (!Blacklisted.Contains(player) && DBoyInShape.Check(player))
+            if (!Blacklisted.Contains(player) && CustomRole.Check(player))
             {
                 GiveAchievement(player);
             }
