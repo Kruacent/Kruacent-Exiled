@@ -221,7 +221,7 @@ namespace KruacentExiled.CustomItems.Items
             yield return Timing.WaitForSeconds(0.2f);
             shockLight.Destroy();
 
-            OnRevivedByDefibrilator(new RevivedByDefibrilatorArgs(patient, medic));
+            OnRevivedByDefibrilator(new RevivedByDefibrillatorArgs(patient, medic));
             patient.Role.Set(previousRole, SpawnReason.Revived, RoleSpawnFlags.None);
 
             yield return Timing.WaitForSeconds(0.4f);

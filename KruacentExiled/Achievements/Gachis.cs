@@ -19,20 +19,20 @@ namespace KruacentExiled.Achievements
     public class Gachis : Achievement, IUsingEvents
     {
         public override string Name => "Unoptimal resource management";
-        public override string Description => "Dying ";
+        public override string Description => "Die in 10s after being revived by a Defibrillator";
         public override bool IsHidden => false;
 
         public const float Time = 10;
         public void SubscribeEvents()
         {
-            Defibrillator.RevivedByDefibrilator += OnRevivedByDefibrilator;
+            Defibrillator.RevivedByDefibrillator += OnRevivedByDefibrillator;
         }       
 
         public void UnsubscribeEvents()
         {
-            Defibrillator.RevivedByDefibrilator -= OnRevivedByDefibrilator;
+            Defibrillator.RevivedByDefibrillator -= OnRevivedByDefibrillator;
         }
-        private void OnRevivedByDefibrilator(RevivedByDefibrilatorArgs ev)
+        private void OnRevivedByDefibrillator(RevivedByDefibrillatorArgs ev)
         {
             Player player = ev.Player;
 
