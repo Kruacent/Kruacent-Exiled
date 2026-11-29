@@ -15,7 +15,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace KruacentExiled.Achievements
+namespace KruacentExiled.Achievements.CustomItems
 {
     public class TheRedCross : Achievement, IUsingEvents
     {
