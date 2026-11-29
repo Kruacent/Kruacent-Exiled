@@ -33,11 +33,13 @@ namespace KruacentExiled.Achievements.CustomItems
 
         private void OnDeath(LabApi.Events.Arguments.PlayerEvents.PlayerDeathEventArgs ev)
         {
-            Player player = ev.Attacker;
+            
 
-            if(playerRevivedZombie.TryGetValue(player.Id,out int zombie) && zombie == ev.Player.PlayerId) 
+            if (ev.Attacker == null) return;
+            if (ev.Player == null) return;
+            Player player = ev.Attacker;
+            if (playerRevivedZombie.TryGetValue(player.Id,out int zombie) && zombie == ev.Player.PlayerId) 
             {
-                
                 GiveAchievement(player);
             }
         }
