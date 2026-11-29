@@ -3,10 +3,12 @@ using Exiled.API.Features;
 using Exiled.API.Features.DamageHandlers;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using Exiled.Events.Features;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
+using KruacentExiled.CustomItems.Events.CustomItem.EventArgs.FriendMaker;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using PlayerRoles;
 using System;
@@ -152,6 +154,8 @@ namespace KruacentExiled.CustomItems.Items
                 return false;
             }
 
+            RoleTypeId oldRole = player.Role.Type;
+
             if (player.IsScp)
             {
                 player.Role.Set(attacker.Role, RoleSpawnFlags.AssignInventory);
@@ -160,8 +164,19 @@ namespace KruacentExiled.CustomItems.Items
             {
                 player.Role.Set(attacker.Role, RoleSpawnFlags.None);
             }
+
+            OnConverted(new ConvertedEventArgs(attacker, player, oldRole));
             TranslationHint(attacker, TranslationSuccess);
             return true;
+        }
+
+
+        public static Event<ConvertedEventArgs> Converted { get; set; } = new Event<ConvertedEventArgs>();
+
+
+        public static void OnConverted(ConvertedEventArgs ev)
+        {
+            Converted.InvokeSafely(ev);
         }
 
 

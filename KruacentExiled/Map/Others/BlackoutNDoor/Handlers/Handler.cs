@@ -141,7 +141,10 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Handlers
 
         private void LaunchEvent()
         {
-
+            if (Warhead.IsInProgress)
+            {
+                return;
+            }
 
             MapEvent mapEvent = ChosenPattern.GetNext();
 
@@ -151,8 +154,14 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Handlers
             
 
             ZoneType zone = GetZone();
-            ChoseZoneEventArgs choseZoneEv = new ChoseZoneEventArgs(zone);
+            ChoseZoneEventArgs choseZoneEv = new ChoseZoneEventArgs(zone,true);
             EventHandle.OnChoseZoneEvent(choseZoneEv);
+
+            if (!choseZoneEv.IsAllowed)
+            {
+                return;
+            }
+            
 
             if (Zones.Contains(choseZoneEv.Zone.GetZone()))
             {
@@ -163,45 +172,33 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Handlers
                 throw new ArgumentException($"zone ({choseZoneEv.Zone}) not authorized");
             }
 
-
-
             Log.Info(mapEvent.GetType().Name + " at " + zone);
 
 
-
-            PreEventEventArgs preEv = new PreEventEventArgs(mapEvent, true);
-            EventHandle.OnPreEvent(preEv);
-
-
-            if(preEv.IsAllowed)
+            
+            if (zone == ZoneType.LightContainment && Exiled.API.Features.Map.DecontaminationState == DecontaminationState.Countdown)
             {
-                if (Warhead.IsInProgress)
-                {
-                    preEv.IsAllowed = false;
-                }
-
-
-                if (zone == ZoneType.LightContainment && Exiled.API.Features.Map.DecontaminationState == DecontaminationState.Countdown)
-                {
-                    preEv.IsAllowed = false;
-                }
+                return;
             }
 
-
-            if (preEv.IsAllowed && Zones.Contains(zone.GetZone()))
+            if (Zones.Contains(zone.GetZone()))
             {
 
                 string message = mapEvent.Cassie + " " + ZoneTypeToCassie(zone) + " " + MainPlugin.Translations.End;
                 string translate = mapEvent.CassieTranslated + " " + ZoneTypeToCassieTranslated(zone) + " " + MainPlugin.Translations.End;
                 float yap = Exiled.API.Features.Cassie.CalculateDuration(message);
                 Exiled.API.Features.Cassie.MessageTranslated(message, translate,false,false,true);
-
+                
 
                 Timing.CallDelayed(5 + yap, delegate
                 {
-                    
-                    mapEvent.StartEvent(zone,TimeBeforeNextEvent);
-
+                    PreEventEventArgs preEv = new PreEventEventArgs(mapEvent, true);
+                    EventHandle.OnPreEvent(preEv);
+                    mapEvent = preEv.MapEvent;
+                    if (preEv.IsAllowed)
+                    {
+                        mapEvent.StartEvent(zone, TimeBeforeNextEvent);
+                    }
                 });
             }
         }

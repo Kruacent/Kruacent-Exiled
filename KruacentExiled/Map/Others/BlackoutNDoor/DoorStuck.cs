@@ -3,7 +3,7 @@ using Exiled.API.Features.Doors;
 using Interactables.Interobjects.DoorUtils;
 using KE.Utils.API.Map;
 using KruacentExiled.Map;
-using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
+using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.Handlers;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;
 using NorthwoodLib.Pools;
@@ -53,7 +53,7 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor
                 }
             }
 
-            DoorStuckEventArgs ev = new DoorStuckEventArgs(doors,zone,true);
+            DoorStuckEventArgs ev = new DoorStuckEventArgs(doors, zone, open, true);
             DoorStuckHandler.OnDoorStucking(ev);
 
             if (ev.IsAllowed && ev.Doors != null)
@@ -81,6 +81,9 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor
         public override void Stop(ZoneType zone)
         {
             bool open = UnityEngine.Random.value > .5f;
+
+
+            DoorStuckHandler.OnStopping(new StoppingEventArgs(open));
             foreach (Door door in doors)
             {
                 door.IsOpen = open;
