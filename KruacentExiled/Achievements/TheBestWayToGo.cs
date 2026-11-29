@@ -4,6 +4,7 @@ using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.Map.Heavy;
 using LabApi.Events.Arguments.PlayerEvents;
+using LabApi.Events.Arguments.ServerEvents;
 using ServerAchievementFramework.API.Feature;
 using System;
 using System.Collections.Generic;
@@ -11,6 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
+using static RoundSummary;
 
 namespace KruacentExiled.Achievements
 {
@@ -23,12 +25,13 @@ namespace KruacentExiled.Achievements
         public void SubscribeEvents()
         {
             LabApi.Events.Handlers.PlayerEvents.Death += OnDeath;
-            
+            LabApi.Events.Handlers.ServerEvents.RoundEnded += OnRoundEnded;
         }
 
         public void UnsubscribeEvents()
         {
             LabApi.Events.Handlers.PlayerEvents.Death -= OnDeath;
+            LabApi.Events.Handlers.ServerEvents.RoundEnded -= OnRoundEnded;
         }
 
         private void OnDeath(PlayerDeathEventArgs ev)
@@ -45,6 +48,11 @@ namespace KruacentExiled.Achievements
             {
                 GiveAchievement(ev.Player);
             }
+        }
+
+        private void OnRoundEnded(RoundEndedEventArgs ev)
+        {
+            bound = default;
         }
     }
 }
