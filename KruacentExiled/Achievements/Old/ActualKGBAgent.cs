@@ -52,7 +52,7 @@ namespace KruacentExiled.Achievements.Old
                                 time[human] = 1;
                             else
                             {
-                                Log.Debug($"{human.Nickname} is in the scp radius  ({time[human]})");
+                                //Log.Debug($"{human.Nickname} is in the scp radius  ({time[human]})");
                                 time[human]++;
                             }
                         }
