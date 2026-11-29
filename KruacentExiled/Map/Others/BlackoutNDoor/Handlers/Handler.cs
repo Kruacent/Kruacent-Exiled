@@ -194,8 +194,11 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Handlers
                 {
                     PreEventEventArgs preEv = new PreEventEventArgs(mapEvent, true);
                     EventHandle.OnPreEvent(preEv);
-                    mapEvent.StartEvent(zone,TimeBeforeNextEvent);
-
+                    mapEvent = preEv.MapEvent;
+                    if (preEv.IsAllowed)
+                    {
+                        mapEvent.StartEvent(zone, TimeBeforeNextEvent);
+                    }
                 });
             }
         }
