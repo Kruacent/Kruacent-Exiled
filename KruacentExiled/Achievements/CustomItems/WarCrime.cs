@@ -45,6 +45,7 @@ namespace KruacentExiled.Achievements.CustomItems
         }
         private void OnRevivedByDefibrillator(RevivedByDefibrillatorArgs ev)
         {
+            if (ev.Player.Role != PlayerRoles.RoleTypeId.Scp0492) return;
             int zombie = ev.Player.PlayerId;
             int player = ev.Target.PlayerId;
 
