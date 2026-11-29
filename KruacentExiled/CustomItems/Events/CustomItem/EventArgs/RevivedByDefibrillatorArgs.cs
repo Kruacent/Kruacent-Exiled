@@ -6,11 +6,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using IPlayerEvent = Exiled.Events.EventArgs.Interfaces.IPlayerEvent;
 
 namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs
 {
-    public class RevivedByDefibrillatorArgs : IExiledEvent, IPlayerEvent, ITargetEvent
+    public class RevivedByDefibrillatorArgs : IExiledEvent, LabApi.Events.Arguments.Interfaces.IPlayerEvent, ITargetEvent
     {
 
         /// <summary>
