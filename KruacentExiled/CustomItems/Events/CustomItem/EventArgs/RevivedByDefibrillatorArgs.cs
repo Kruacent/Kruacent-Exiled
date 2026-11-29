@@ -20,7 +20,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs
         /// <summary>
         /// The player revived
         /// </summary>
-        public Exiled.API.Features.Player Player { get; }
+        public Player Player { get; }
 
 
         public RevivedByDefibrillatorArgs(Player player, Player target)
