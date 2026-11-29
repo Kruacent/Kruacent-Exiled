@@ -66,8 +66,10 @@ namespace KruacentExiled.Achievements.CustomRoles
                     GiveAchievement(player);
                 }
             }
+            Blacklisted.Clear();
 
-            
+
+
         }
 
     }
