@@ -1,13 +1,12 @@
 ﻿using Exiled.API.Enums;
-using Exiled.API.Features;
 using Exiled.API.Features.Doors;
 using Exiled.API.Interfaces;
 using KE.Utils.API.Features;
 using GlobalEventFramework.API.Features;
 using GlobalEventFramework.API.Interfaces;
-using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
 using System.Collections.Generic;
 using System.Linq;
+using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs.DoorStuck;
 namespace KruacentExiled.GlobalEvents.GE
 {
     public class OpenBar : GlobalEvent, IStart, IEvent

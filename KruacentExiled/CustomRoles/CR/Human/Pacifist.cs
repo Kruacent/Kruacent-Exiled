@@ -1,14 +1,17 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
+using Exiled.API.Features.Roles;
 using Exiled.Events.EventArgs.Item;
 using Exiled.Events.EventArgs.Player;
+using Exiled.Events.Features;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
-using MEC;
+using KruacentExiled.CustomRoles.Events.EventArgs.Pacifist;
 using PlayerRoles;
 using System.Collections.Generic;
+using HumanRole = Exiled.API.Features.Roles.HumanRole;
 
 namespace KruacentExiled.CustomRoles.CR.Human
 {
@@ -102,6 +105,15 @@ namespace KruacentExiled.CustomRoles.CR.Human
             }
         }
 
+
+        public static Event<SpawnedReinforcementEventArgs> SpawnedReinforcement { get; set; } = new Event<SpawnedReinforcementEventArgs>();
+
+        public static void OnSpawnedReinforcement(SpawnedReinforcementEventArgs ev)
+        {
+            SpawnedReinforcement.InvokeSafely(ev);
+        }
+
+
         private void OnEscaping(EscapingEventArgs ev)
         {
             Player escape = ev.Player;
@@ -114,13 +126,13 @@ namespace KruacentExiled.CustomRoles.CR.Human
 
                 if (respawned != null)
                 {
-                    respawned.Role.Set(ev.NewRole, SpawnReason.Respawn, RoleSpawnFlags.All);
-                    GiveRandomRole(respawned);
-
-                    Timing.CallDelayed(1f, () =>
+                    respawned.Role.Set(ev.NewRole, SpawnReason.ForceClass, RoleSpawnFlags.All);
+                    if(escape.Role is HumanRole roleEscape && respawned.Role is HumanRole roleRespawned)
                     {
-                        KELog.Debug(respawned);
-                    });
+                        roleRespawned.UnitNameId = roleEscape.UnitNameId;
+                    }
+                    GiveRandomRole(respawned);
+                    OnSpawnedReinforcement(new SpawnedReinforcementEventArgs(escape, respawned));
                 }
             }
         }
