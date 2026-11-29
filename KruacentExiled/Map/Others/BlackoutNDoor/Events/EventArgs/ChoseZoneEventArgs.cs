@@ -11,6 +11,7 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs
         public ChoseZoneEventArgs(ZoneType zone,bool isAllowed)
         {
             Zone = zone;
+            IsAllowed = isAllowed;
         }
 
     }
