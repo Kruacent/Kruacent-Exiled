@@ -3,6 +3,7 @@ using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using ServerAchievementFramework.API.Feature;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine.Pool;
 
 namespace KruacentExiled.Achievements
@@ -45,7 +46,9 @@ namespace KruacentExiled.Achievements
             victimskiller[ev.Player] = ev.Attacker;
 
 
-            if (victimskiller.Count != (Player.Count - SCPTeam.SCPs.Count) - 1) return;
+            int playerCount = Player.Enumerable.Count(p => p.Role.Type != PlayerRoles.RoleTypeId.Overwatch && p.Role.Type != PlayerRoles.RoleTypeId.Filmmaker);
+
+            if (victimskiller.Count != (playerCount - SCPTeam.SCPs.Count) - 1) return;
 
             foreach(Player player in Player.Enumerable)
             {
