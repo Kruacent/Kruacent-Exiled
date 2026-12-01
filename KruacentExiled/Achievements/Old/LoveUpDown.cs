@@ -2,12 +2,8 @@
 using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Utils.NonAllocLINQ;
 
 namespace KruacentExiled.Achievements.Old
@@ -18,33 +14,43 @@ namespace KruacentExiled.Achievements.Old
         public override string Description => "As any class, activate all elevator from the inside at least once in the round";
         public override bool IsHidden => false;
 
-        public Dictionary<Player, HashSet<Lift>> Counter = new Dictionary<Player, HashSet<Lift>>();
+        public Dictionary<string, HashSet<Lift>> Counter = new Dictionary<string, HashSet<Lift>>();
 
         public void SubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
             Exiled.Events.Handlers.Player.InteractingElevator += OnInteractingElevator;
         }
 
         public void UnsubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
             Exiled.Events.Handlers.Player.InteractingElevator -= OnInteractingElevator;
         }
 
+        private void OnWaitingForPlayers()
+        {
+            Counter.Clear();
+        }
+            
         public void OnInteractingElevator(InteractingElevatorEventArgs ev)
         {
-            Player player = ev.Player;
-            if (ev.IsCalledFromInside)
-            {
-                if (Counter.ContainsKey(player))
-                {
-                    Counter.Add(player, new HashSet<Lift>());
-                }
+            if (!ev.IsAllowed || !ev.IsCalledFromInside) return;
+            if (HasUnlockedIt(ev.Player)) return;
 
-                Counter[player].Add(ev.Lift);
+            if (!Counter.TryGetValue(ev.Player.UserId, out HashSet<Lift> counter))
+            {
+                counter = new HashSet<Lift>();
+                Counter[ev.Player.UserId] = counter;
             }
 
-            if (Lift.List.All(v => Counter[player].Contains(v)))
-                GiveAchievement(player);
+            if (!counter.Add(ev.Lift)) return;
+            Log.Debug($"new lift added : {ev.Lift}");
+
+            if (Lift.List.All(v => counter.Contains(v)))
+            {
+                GiveAchievement(ev.Player);
+            }
         }
     }
 }
