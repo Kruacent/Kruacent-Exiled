@@ -2,11 +2,15 @@
 using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
+using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using Exiled.Events.Features;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.API.Features;
+using KruacentExiled.CustomRoles.Events.EventArgs.Pacifist;
+using KruacentExiled.CustomRoles.Events.EventArgs.Russe;
 using MEC;
 using Mirror;
 using PlayerRoles;
@@ -50,6 +54,13 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
         private readonly Dictionary<Player, float> _playerDamage = new Dictionary<Player, float>();
 
         private static object[] _lootPool = null;
+
+        public static Event<LootboxDropEventArgs> LootboxDropped { get; set; } = new Event<LootboxDropEventArgs>();
+
+        public static void OnLootboxDrop(LootboxDropEventArgs ev)
+        {
+            LootboxDropped.InvokeSafely(ev);
+        }
 
         public override List<string> Inventory { get; set; } = new List<string>()
         {
@@ -134,18 +145,25 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
                 }
 
                 object reward = GetRandomGambleReward();
+                Pickup thePickup = null;
 
                 if (reward is CustomItem custom)
                 {
 
                     KELog.Debug(custom.Name);
-                    custom.Spawn(box.Position);
+                    thePickup = custom.Spawn(box.Position);
                 }
                 else if (reward is ItemType baseItem)
                 {
                     KELog.Debug(baseItem.ToString());
-                    Item.Create(baseItem).CreatePickup(box.Position);
+                    thePickup = Item.Create(baseItem).CreatePickup(box.Position);
                 }
+
+                if(thePickup != null)
+                {
+                    OnLootboxDrop(new LootboxDropEventArgs(p, thePickup.Serial, box.Position));
+                }
+
             }
             finally
             {
@@ -168,7 +186,7 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
 
                     if (item.ToString().Contains("Ammo")) continue;
 
-                    tempPool.Add(item);
+                    //tempPool.Add(item);
                 }
 
                 if (CustomItem.Registered != null)
