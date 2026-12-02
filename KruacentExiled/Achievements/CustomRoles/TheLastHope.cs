@@ -51,8 +51,10 @@ namespace KruacentExiled.Achievements.CustomRoles
         {
             if (!_tdpSpawned[ev.Player.UserId].Contains(ev.Serial)) return;
             if (HasUnlockedIt(ev.Player)) return;
-
-            GiveAchievement(ev.Player);
+            if (ev.Player.IsLastHuman())
+            {
+                GiveAchievement(ev.Player);
+            }
         }
     }
 }
