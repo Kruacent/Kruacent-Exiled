@@ -54,7 +54,7 @@ namespace KruacentExiled.Misc.Features.LastHuman
 
         private void OnAttacking(AttackingEventArgs ev)
         {
-            if (ev.IsAllowed && ev.Player.IsLastHuman())
+            if (ev.IsAllowed && ev.Target.IsLastHuman())
             {
                 ev.Target.Kill(Exiled.API.Enums.DamageType.Scp106);
             }

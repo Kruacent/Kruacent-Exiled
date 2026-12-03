@@ -6,7 +6,7 @@ using System.Collections.Generic;
 
 namespace KruacentExiled.Achievements
 {
-    public class OpenMostlOfThem : Achievement, IUsingEvents
+    public class OpenMostOfThem : Achievement, IUsingEvents
     {
         public override string Name => "Open most of them";
         public override string Description => "Open 30 different doors in the Entrance Zone in a single life";

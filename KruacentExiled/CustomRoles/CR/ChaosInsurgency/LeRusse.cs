@@ -186,7 +186,7 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
 
                     if (item.ToString().Contains("Ammo")) continue;
 
-                    //tempPool.Add(item);
+                    tempPool.Add(item);
                 }
 
                 if (CustomItem.Registered != null)

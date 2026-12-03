@@ -37,7 +37,12 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
         /// </summary>
         public ushort Serial { get; }
 
-        public UsedEventArgs(Player player, int playerNumber, bool spawnedAtPlayer, Vector3 playerPosition, List<Player> spawnedPlayer, ushort serial)
+        /// <summary>
+        /// True if the player was the last human, false otherwise
+        /// </summary>
+        public bool WasLastHuman { get;  }
+
+        public UsedEventArgs(Player player, int playerNumber, bool spawnedAtPlayer, Vector3 playerPosition, List<Player> spawnedPlayer, ushort serial, bool wasLastHuman)
         {
             Player = player;
             PlayerNumber = playerNumber;
@@ -45,6 +50,7 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills
             PlayerPosition = playerPosition;
             SpawnedPlayer = spawnedPlayer;
             Serial = serial;
+            WasLastHuman = wasLastHuman;
         }
     }
 }

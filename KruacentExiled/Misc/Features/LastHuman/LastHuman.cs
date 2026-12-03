@@ -1,15 +1,10 @@
 ﻿using Exiled.API.Features;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using PlayerRoles;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KruacentExiled.Misc.Features.LastHuman
 {
-    public class LastHuman
+    public static class LastHuman
     {
         /// <summary>
         /// Return the last alive human player

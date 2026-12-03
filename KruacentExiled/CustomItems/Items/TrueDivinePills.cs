@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
+using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
@@ -109,7 +110,7 @@ namespace KruacentExiled.CustomItems.Items
 
             TpOnPlayer.TryGetValue(ev.Item.Serial, out bool spawnToPlayer);
             TpOnPlayer[ev.Item.Serial] = !spawnToPlayer;
-            OnChangedTeleportMode(new ChangedTeleportModeEventArgs(player, spawnToPlayer, ev.Item.Serial));
+            OnChangedTeleportMode(new ChangedTeleportModeEventArgs(player, !spawnToPlayer, ev.Item.Serial));
 
             if (!spawnToPlayer)
                 KECustomItem.ItemEffectHint(player, GetTranslation(player, PlayerWillSpawnToYou));
@@ -135,28 +136,28 @@ namespace KruacentExiled.CustomItems.Items
                 return;
             }
 
-            ev.Item.Destroy();
+            bool wasLastHuman = player.IsLastHuman();
             Vector3 usedPosition = player.Position;
             int summonedPlayerCount = 0;
-            bool tp = false;
+            TpOnPlayer.TryGetValue(ev.Item.Serial, out bool tp);
+            ev.Item.Destroy();
 
+            List<Player> revivedPlayer = ListPool<Player>.Pool.Get();
             foreach (Player spectator in spectators)
             {
                 bool revived = Revive(player, spectator);
-                if (revived)
-                {
-                    if(TpOnPlayer.TryGetValue(ev.Item.Serial, out tp) && tp)
-                    {
-                        spectator.Teleport(player);
-                    }
+                if (!Revive(player, spectator)) return;
 
-                    summonedPlayerCount++;
-                }
+                if (tp) spectator.Teleport(player);
+                
+                revivedPlayer.Add(spectator);
+                summonedPlayerCount++;
             }
 
             string msgNumberOfPlayer = GetTranslation(player, SummonedPlayer);
             KECustomItem.ItemEffectHint(player, msgNumberOfPlayer.Replace("%NumberOfPlayer%", summonedPlayerCount.ToString()));
-            OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, spectators, ev.Item.Serial));
+            OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, revivedPlayer, ev.Item.Serial, wasLastHuman));
+            ListPool<Player>.Pool.Return(revivedPlayer);
         }
 
         public bool Revive(Player reviver, Player deadPlayer)

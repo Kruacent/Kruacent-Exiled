@@ -1,11 +1,11 @@
-﻿using Exiled.API.Features.Items;
+﻿using Exiled.API.Features.Pickups;
+using Exiled.CustomItems.API.Features;
 using KE.Utils.API.Features;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills;
 using KruacentExiled.CustomItems.Items;
 using KruacentExiled.CustomRoles.CR.ChaosInsurgency;
 using KruacentExiled.CustomRoles.Events.EventArgs.Russe;
-using KruacentExiled.Extensions;
 using System.Collections.Generic;
 
 namespace KruacentExiled.Achievements.CustomRoles
@@ -20,41 +20,46 @@ namespace KruacentExiled.Achievements.CustomRoles
 
         public void SubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
             Russe.LootboxDropped += OnLootboxDropped;
             TrueDivinePills.Used += OnUsed;
         }
 
         public void UnsubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
             Russe.LootboxDropped -= OnLootboxDropped;
             TrueDivinePills.Used -= OnUsed;
+        }
+        
+        private void OnWaitingForPlayers() {
+            _tdpSpawned.Clear();
         }
 
         private void OnLootboxDropped(LootboxDropEventArgs ev)
         {
-            Item item = Item.Get(ev.Serial);
-            
-            if (item.GetName() == "TrueDivinePills")
-            {
-                if (!_tdpSpawned.TryGetValue(ev.Player.UserId, out HashSet<ushort> tdpSpawned))
-                {
-                    tdpSpawned = new HashSet<ushort>();
-                    _tdpSpawned[ev.Player.UserId] = tdpSpawned;
-                }
+            Pickup pickup = Pickup.Get(ev.Serial);
 
-                if (!tdpSpawned.Add(ev.Serial)) return;
-                KELog.Debug($"new TrueDivinePills is dropped with {ev.Serial}");
+            if (!CustomItem.TryGet(pickup, out CustomItem ci)) return;
+            if (!(ci is TrueDivinePills)) return;
+
+            if (!_tdpSpawned.TryGetValue(ev.Player.UserId, out HashSet<ushort> serials))
+            {
+                serials = new HashSet<ushort>();
+                _tdpSpawned[ev.Player.UserId] = serials;
             }
+            serials.Add(ev.Serial);
+            KELog.Debug($"new TrueDivinePills is dropped with {ev.Serial}");
         }
 
         private void OnUsed(UsedEventArgs ev)
         {
-            if (!_tdpSpawned[ev.Player.UserId].Contains(ev.Serial)) return;
             if (HasUnlockedIt(ev.Player)) return;
-            if (ev.Player.IsLastHuman())
-            {
-                GiveAchievement(ev.Player);
-            }
+            if (!ev.WasLastHuman) return;
+            if (!_tdpSpawned.TryGetValue(ev.Player.UserId, out HashSet<ushort> serials)) return;
+            if (!serials.Remove(ev.Serial)) return;
+
+            GiveAchievement(ev.Player);
         }
     }
 }
