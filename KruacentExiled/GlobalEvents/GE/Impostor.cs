@@ -41,7 +41,7 @@ namespace KruacentExiled.GlobalEvents.GE
         private void ChangingHumanApparence()
         {
             // Liste des joueurs vivants
-            List<Player> playerInServer = Player.List.Where(p => p.IsAlive && !p.IsScp).ToList();
+            List<Player> playerInServer = Player.List.Where(p => !p.IsNPC && p.IsAlive && !p.IsScp).ToList();
 
             if (playerInServer.Count < 2)
             {
