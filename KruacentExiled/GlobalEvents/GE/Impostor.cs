@@ -1,12 +1,14 @@
-﻿using Player = Exiled.API.Features.Player;
-using System.Collections.Generic;
-using MEC;
-using System.Linq;
-using Exiled.API.Extensions;
+﻿using Exiled.API.Extensions;
 using Exiled.API.Features;
-using GlobalEventFramework.API.Interfaces;
 using GlobalEventFramework.API.Enums;
 using GlobalEventFramework.API.Features;
+using GlobalEventFramework.API.Interfaces;
+using KruacentExiled.Audio;
+using LabApi.Features.Wrappers;
+using MEC;
+using System.Collections.Generic;
+using System.Linq;
+using Player = Exiled.API.Features.Player;
 
 namespace KruacentExiled.GlobalEvents.GE
 {
@@ -18,13 +20,16 @@ namespace KruacentExiled.GlobalEvents.GE
         {
             "sussy"
         };
+
+        private const string NoiseChange = "impostor_change";
+
         public override int DefaultWeightedChance { get; } = 2;
 
         public override ImpactLevel ImpactLevel => ImpactLevel.High;
 
         public IEnumerator<float> Start()
         {
-            while (!Round.IsEnded)
+            while (!Exiled.API.Features.Round.IsEnded)
             {
                 yield return Timing.WaitForSeconds(UnityEngine.Random.Range(180, 300));
 
@@ -36,7 +41,7 @@ namespace KruacentExiled.GlobalEvents.GE
         private void ChangingHumanApparence()
         {
             // Liste des joueurs vivants
-            List<Player> playerInServer = Player.List.Where(p => !p.IsNPC && p.IsAlive && !p.IsScp).ToList();
+            List<Player> playerInServer = Player.List.Where(p => p.IsAlive && !p.IsScp).ToList();
 
             if (playerInServer.Count < 2)
             {
@@ -60,8 +65,11 @@ namespace KruacentExiled.GlobalEvents.GE
             for (int i = 0; i < playerInServer.Count; i++)
             {
                 int nextIndex = (i + 1) % playerInServer.Count;
-                playerInServer[i].ChangeAppearance(originalRoles[nextIndex]);
+                playerInServer[i].ChangeAppearance(originalRoles[nextIndex], true);
                 playerInServer[i].DisplayNickname = originalNicknames[nextIndex];
+
+                AudioHandler.Instance.Play(playerInServer[i], SoundType.Noise, NoiseChange, 50f);
+
             }
 
             // Debug : afficher les correspondances après permutation

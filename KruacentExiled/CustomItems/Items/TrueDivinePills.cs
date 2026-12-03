@@ -4,6 +4,7 @@ using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
+using KruacentExiled.Audio;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
@@ -61,6 +62,8 @@ namespace KruacentExiled.CustomItems.Items
         public override ItemRank Rank { get; } = ItemRank.Exotic;
         public Color Color { get; set; } = Color.yellow;
         private Dictionary<ushort, bool> TpOnPlayer = new Dictionary<ushort, bool>();
+
+        private const string NoiseUsed = "truedivinepills_used";
 
         #region Events
         public static Event<UsedEventArgs> Used { get; set; } = new Event<UsedEventArgs>();
@@ -158,6 +161,11 @@ namespace KruacentExiled.CustomItems.Items
             KECustomItem.ItemEffectHint(player, msgNumberOfPlayer.Replace("%NumberOfPlayer%", summonedPlayerCount.ToString()));
             OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, revivedPlayer, ev.Item.Serial, wasLastHuman));
             ListPool<Player>.Pool.Return(revivedPlayer);
+
+            foreach (Player p in Player.List)
+            {
+                AudioHandler.Instance.Play(p, SoundType.Noise, NoiseUsed, 50f);
+            }
         }
 
         public bool Revive(Player reviver, Player deadPlayer)

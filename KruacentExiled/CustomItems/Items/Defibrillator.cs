@@ -5,6 +5,7 @@ using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
 using KE.Utils.API.Displays.Feeds;
+using KruacentExiled.Audio;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
@@ -69,6 +70,8 @@ namespace KruacentExiled.CustomItems.Items
         public override float Weight { get; set; } = 1.0f;
         public UnityEngine.Color Color { get; set; } = UnityEngine.Color.magenta;
         public override ItemRank Rank { get; } = ItemRank.Epic;
+        private const string NoiceUsing = "defibrillator_respawning";
+        private const string NoiceUsed = "defibrillator_respawned";
 
         public override SpawnProperties SpawnProperties { get; set; } = new KESpawnProperties()
         {
@@ -190,6 +193,7 @@ namespace KruacentExiled.CustomItems.Items
 
         private IEnumerator<float> ReviveSequence(Player medic, Player patient, BasicRagdoll ragdoll, RoleTypeId previousRole)
         {
+            AudioHandler.Instance.PlayToAll(SoundType.Noise, NoiceUsing, ragdoll.gameObject, 50f);
             Vector3 lightPos = ragdoll.CenterPoint.position + Vector3.up * 0.75f;
             var shockLight = LabApi.Features.Wrappers.LightSourceToy.Create(lightPos);
             shockLight.Color = UnityEngine.Color.cyan;
@@ -222,6 +226,7 @@ namespace KruacentExiled.CustomItems.Items
             shockLight.Destroy();
 
             patient.Role.Set(previousRole, SpawnReason.Revived, RoleSpawnFlags.None);
+            AudioHandler.Instance.PlayToAll(SoundType.Noise, NoiceUsed, patient.GameObject, 50f);
             OnRevivedByDefibrilator(new RevivedByDefibrillatorArgs(patient, medic));
 
             yield return Timing.WaitForSeconds(0.4f);
