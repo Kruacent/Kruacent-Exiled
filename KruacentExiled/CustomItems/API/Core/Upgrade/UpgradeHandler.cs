@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
+using Exiled.CustomItems.API.EventArgs;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Scp914;
 using KE.Utils.API.Features;
@@ -18,15 +19,13 @@ namespace KruacentExiled.CustomItems.API.Core.Upgrade
 
         public void SubscribeEvents()
         {
-            
+
             Exiled.Events.Handlers.Scp914.UpgradingInventoryItem += UpgradeItem;
-            Exiled.Events.Handlers.Scp914.UpgradingPickup += UpgradePickUp;
         }
 
         public void UnsubscribeEvents()
         {
             Exiled.Events.Handlers.Scp914.UpgradingInventoryItem -= UpgradeItem;
-            Exiled.Events.Handlers.Scp914.UpgradingPickup -= UpgradePickUp;
         }
 
 
@@ -54,11 +53,9 @@ namespace KruacentExiled.CustomItems.API.Core.Upgrade
             ev.IsAllowed = false;
         }
 
-        private void UpgradePickUp(UpgradingPickupEventArgs ev)
+        internal void UpgradePickup(IUpgradableCustomItem upgradable, UpgradingEventArgs ev)
         {
             Pickup pickup = ev.Pickup;
-            if (!CustomItem.TryGet(pickup, out CustomItem ci)) return;
-            if (!(ci is IUpgradableCustomItem upgradable)) return;
             Log.Debug("upgrading pickup");
 
             if(upgradable.Upgrade is null || upgradable.Upgrade.Count == 0)
@@ -89,9 +86,6 @@ namespace KruacentExiled.CustomItems.API.Core.Upgrade
                 KELog.Debug("destroyed");
                 pickup.Destroy();
             }
-
-
-            ev.IsAllowed = false;
         }
 
         private bool UpgradeCheck(IUpgradableCustomItem upgradable, Scp914KnobSetting knob, Player player)
