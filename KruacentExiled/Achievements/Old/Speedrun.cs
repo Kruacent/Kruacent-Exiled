@@ -15,14 +15,21 @@ namespace KruacentExiled.Achievements.Old
 
         public void SubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
             Exiled.Events.Handlers.Server.RoundEnded += OnRoundEnded;
             Exiled.Events.Handlers.Server.RespawnedTeam += OnRespawnTeam;
         }
 
         public void UnsubscribeEvents()
         {
+            Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
             Exiled.Events.Handlers.Server.RoundEnded -= OnRoundEnded;
             Exiled.Events.Handlers.Server.RespawnedTeam -= OnRespawnTeam;
+        }
+
+        private void OnWaitingForPlayers()
+        {
+            lockedOut = false;
         }
 
         private void OnRespawnTeam(RespawnedTeamEventArgs ev)
