@@ -97,7 +97,7 @@ namespace KruacentExiled.CustomItems.API.Core.Upgrade
         private bool UpgradeCheck(IUpgradableCustomItem upgradable, Scp914KnobSetting knob, Player player)
         {
             if (!upgradable.Upgrade.TryGetValue(knob, out UpgradeProperties item)) return false;
-            if (MainPlugin.Instance.Config.Debug)
+            if (KruacentExiled.MainPlugin.Instance.Config.Debug)
             {
                 Log.Warn("debug activated!");
                 return true;
