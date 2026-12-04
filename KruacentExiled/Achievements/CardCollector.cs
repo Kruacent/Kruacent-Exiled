@@ -13,7 +13,7 @@ namespace KruacentExiled.Achievements
 
         private readonly Dictionary<string, HashSet<ItemType>> _pickedKeycard = new Dictionary<string, HashSet<ItemType>>();
 
-        private List<ItemType> _neededKeycard = new List<ItemType>()
+        private static readonly HashSet<ItemType> _neededKeycard = new HashSet<ItemType>()
         {
             ItemType.KeycardJanitor,
             ItemType.KeycardScientist,

@@ -19,7 +19,7 @@ namespace KruacentExiled.Achievements.Old
         public float RefreshRate => 1f;
 
         public float RadiusToCheck = 5f;
-        private Dictionary<Player, uint> time = new Dictionary<Player, uint>();
+        private Dictionary<string, uint> time = new Dictionary<string, uint>();
 
         public void SubscribeEvents()
         {
@@ -42,27 +42,27 @@ namespace KruacentExiled.Achievements.Old
             while (Round.InProgress)
             {
                 yield return Timing.WaitForSeconds(RefreshRate);
-                foreach(Player scp in Player.Enumerable.Where(player => SCPTeam.IsSCP(player.ReferenceHub) && player.Role != RoleTypeId.Scp0492))
+                foreach(Player scp in Player.Enumerable.Where(player => SCPTeam.IsSCP(player.ReferenceHub) && player.Role != RoleTypeId.Scp0492 && player.Role != RoleTypeId.Scp079))
                 {
                     foreach(Player human in Player.Enumerable.Where(human => human.IsAlive && !SCPTeam.IsSCP(human.ReferenceHub)))
                     {
                         if (Vector3.Distance(human.Position, scp.Position) <= Math.Pow(RadiusToCheck, 2))
                         {
-                            if (!time.ContainsKey(human))
-                                time[human] = 1;
+                            if (!time.ContainsKey(human.UserId))
+                                time[human.UserId] = 1;
                             else
                             {
                                 //Log.Debug($"{human.Nickname} is in the scp radius  ({time[human]})");
-                                time[human]++;
+                                time[human.UserId]++;
                             }
                         }
                         else
                         {
-                            time[human] = 0;
+                            time[human.UserId] = 0;
                         }
-                        if (time[human] >= 180)
+                        if (time[human.UserId] >= 180)
                         {
-                            if (HasUnlockedIt(human))
+                            if (!HasUnlockedIt(human))
                             {
                                 GiveAchievement(human);
                             }

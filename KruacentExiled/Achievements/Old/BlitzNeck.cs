@@ -1,14 +1,11 @@
 ﻿using Exiled.API.Features;
-using Exiled.API.Features.Pools;
 using Exiled.Events.EventArgs.Player;
-using Exiled.Events.EventArgs.Server;
 using KE.Utils.API.Interfaces;
 using PlayerRoles;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using UnityEngine;
 
 namespace KruacentExiled.Achievements.Old
 {
@@ -17,23 +14,26 @@ namespace KruacentExiled.Achievements.Old
         public override string Name => "BlitzNeck";
         public override string Description => "As SCP-173, kill 5 people in 20 seconds";
         public override bool IsHidden => false;
-
-
-        private Dictionary<Player, LastPlayerKill> time;
+        private readonly Dictionary<string, Queue<float>> _kills = new Dictionary<string, Queue<float>>();
 
         public const byte NumberKill = 5;
-        public const int Time = 20;
+        public const int IntervalNeeded = 20;
 
         public void SubscribeEvents()
         {
-            time = new Dictionary<Player, LastPlayerKill>();
             Exiled.Events.Handlers.Player.Died += OnDied;
+            Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
         }
 
         public void UnsubscribeEvents()
         {
             Exiled.Events.Handlers.Player.Died -= OnDied;
-            time = null;
+            Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
+        }
+
+        private void OnWaitingForPlayers()
+        {
+            _kills.Clear();
         }
 
         private bool CheckRole(Player player)
@@ -45,54 +45,27 @@ namespace KruacentExiled.Achievements.Old
         {
             Player attacker = ev.Attacker;
 
-            if (attacker == null) return;
+            if (attacker == null || attacker == ev.Player) return;
             if (!CheckRole(attacker)) return;
-            if (!time.ContainsKey(attacker))
+            if (HasUnlockedIt(attacker)) return;
+
+            if (!_kills.TryGetValue(attacker.UserId, out Queue<float> kills))
             {
-                time[attacker] = new LastPlayerKill(attacker);
-                
+                kills = new Queue<float>();
+                _kills[attacker.UserId] = kills;
             }
-            LastPlayerKill playerKill = time[attacker];
-            playerKill.AddKill();
 
+            float now = Time.time;
+            kills.Enqueue(now);
+            while (now - kills.Peek() > IntervalNeeded)
+            {
+                kills.Dequeue();
+            }
 
-            if (playerKill.HasReachAchievementCondition())
+            if (kills.Count >= NumberKill)
             {
                 GiveAchievement(attacker);
             }
-        }
-
-        private class LastPlayerKill
-        {
-            public Player player;
-            public DateTime lastkill;
-            public byte counter;
-
-            public LastPlayerKill(Player player)
-            {
-                this.player = player;
-            }
-
-            public bool HasReachAchievementCondition()
-            {
-                return counter >= NumberKill;
-            }
-
-            public void AddKill()
-            {
-                if (lastkill.AddSeconds(Time) <= DateTime.Now)
-                {
-                    counter++;
-                }
-                else
-                {
-                    counter = 0;
-                }
-                lastkill = DateTime.Now;
-            }
-
-
-
         }
     }
 }

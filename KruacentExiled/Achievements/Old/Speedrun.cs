@@ -3,7 +3,6 @@ using Exiled.Events.EventArgs.Server;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using ServerAchievementFramework.API.Feature;
-using System.Linq;
 
 namespace KruacentExiled.Achievements.Old
 {
@@ -41,21 +40,17 @@ namespace KruacentExiled.Achievements.Old
         public void OnRoundEnded(RoundEndedEventArgs ev)
         {
             if (lockedOut) return;
+            if(ev.LeadingTeam != Exiled.API.Enums.LeadingTeam.Anomalies) return;
 
-            if(SCPTeam.SCPs.Count > 0)
+            foreach(ReferenceHub hub in SCPTeam.SCPs)
             {
+                Player player = Player.Get(hub);
 
-                foreach(ReferenceHub hub in SCPTeam.SCPs)
+                if(player != null)
                 {
-                    Player player = Player.Get(hub);
-
-                    if(player != null)
-                    {
-                        GiveAchievement(player);
-                    }
+                    GiveAchievement(player);
                 }
             }
-
         }
     }
 }

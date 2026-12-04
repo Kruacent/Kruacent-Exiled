@@ -1,12 +1,6 @@
-﻿using Exiled.Events.EventArgs.Player;
-using KE.Utils.API.Interfaces;
+﻿using KE.Utils.API.Interfaces;
 using LabApi.Events.Arguments.PlayerEvents;
 using ServerAchievementFramework.API.Feature;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements
 {
@@ -29,7 +23,7 @@ namespace KruacentExiled.Achievements
 
         private void OnInteractedDoor(PlayerInteractedDoorEventArgs ev)
         {
-            if (ev.CanOpen)
+            if (ev.CanOpen && ev.Door.IsOpened)
             {
                 AddProgress(ev.Player);
             }
