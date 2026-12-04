@@ -10,10 +10,12 @@ using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
 using KruacentExiled.CustomItems.Events.CustomItem.EventArgs;
+using KruacentExiled.CustomRoles.API.Features;
 using MEC;
 using PlayerRoles;
 using PlayerRoles.Ragdolls;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace KruacentExiled.CustomItems.Items
@@ -115,6 +117,7 @@ namespace KruacentExiled.CustomItems.Items
         {
             public float Time;
             public RoleTypeId Role;
+            public KECustomRole CustomRole;
         }
 
         private Dictionary<Player, DeathData> _deathRecords;
@@ -144,7 +147,8 @@ namespace KruacentExiled.CustomItems.Items
             _deathRecords[ev.Player] = new DeathData
             {
                 Time = Time.time,
-                Role = ev.Player.Role.Type
+                Role = ev.Player.Role.Type,
+                CustomRole = KECustomRole.Get(ev.Player).FirstOrDefault()
             };
         }
 
@@ -180,7 +184,7 @@ namespace KruacentExiled.CustomItems.Items
                         {
                             Log.Debug("[Defib] RÉANIMATION LANCÉE.");
                             player.RemoveItem(ev.Item);
-                            Timing.RunCoroutine(ReviveSequence(player, target, foundRagdoll, data.Role));
+                            Timing.RunCoroutine(ReviveSequence(player, target, foundRagdoll, data));
                             return;
                         }
                         TranslationFeed(player, TranslationExpired);
@@ -191,7 +195,7 @@ namespace KruacentExiled.CustomItems.Items
             TranslationFeed(player, TranslationTooFar);
         }
 
-        private IEnumerator<float> ReviveSequence(Player medic, Player patient, BasicRagdoll ragdoll, RoleTypeId previousRole)
+        private IEnumerator<float> ReviveSequence(Player medic, Player patient, BasicRagdoll ragdoll, DeathData data)
         {
             AudioHandler.Instance.PlayToAll(SoundType.Noise, NoiceUsing, ragdoll.gameObject, 50f);
             Vector3 lightPos = ragdoll.CenterPoint.position + Vector3.up * 0.75f;
@@ -206,11 +210,14 @@ namespace KruacentExiled.CustomItems.Items
             float elapsed = 0f;
             while (elapsed < 1.0f)
             {
-                if (Vector3.Distance(medic.Position, ragdoll.transform.position) > RaycastDistance + 1f)
+                if (ragdoll == null || !medic.IsAlive || Vector3.Distance(medic.Position, ragdoll.transform.position) > RaycastDistance + 1f)
                 {
                     TranslationFeed(medic, TranslationFailed);
                     shockLight.Destroy();
-                    CustomItem.TryGive(medic, "Defibrillator", false);
+                    if (medic.IsAlive)
+                    {
+                        CustomItem.TryGive(medic, "Defibrillator", false);
+                    }
                     yield break;
                 }
 
@@ -225,11 +232,13 @@ namespace KruacentExiled.CustomItems.Items
             yield return Timing.WaitForSeconds(0.2f);
             shockLight.Destroy();
 
-            patient.Role.Set(previousRole, SpawnReason.Revived, RoleSpawnFlags.None);
+            patient.Role.Set(data.Role, SpawnReason.Revived, RoleSpawnFlags.None);
+            data.CustomRole?.Restore(patient);
+
             AudioHandler.Instance.PlayToAll(SoundType.Noise, NoiceUsed, patient.GameObject, 50f);
             OnRevivedByDefibrilator(new RevivedByDefibrillatorArgs(patient, medic));
 
-            yield return Timing.WaitForSeconds(0.4f);
+            yield return Timing.WaitForSeconds(0.2f);
 
             if (patient == null) yield break;
 
@@ -243,7 +252,7 @@ namespace KruacentExiled.CustomItems.Items
 
 
                 string msgMedic = GetTranslation(medic, TranslationSucceed);
-                string msgPatient = GetTranslation(medic, TranslationRevived);
+                string msgPatient = GetTranslation(patient, TranslationRevived);
 
 
                 HintFeed.AddFeed(medic, msgMedic.Replace("%PatientName%", patient.Nickname));
