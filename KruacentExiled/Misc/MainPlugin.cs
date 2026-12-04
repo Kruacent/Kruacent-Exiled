@@ -51,6 +51,7 @@ namespace KruacentExiled.Misc
         internal PostNukeHandler postnuke { get; private set; }
         internal LobbyHint LobbyHint { get; private set; }
         internal ScpProximityChatHandler ScpProximityChat { get; private set; }
+        internal VaporizeYourself VaporizeYourself { get; private set; }
 
         public string LocalizationId => Prefix;
 
@@ -84,6 +85,7 @@ namespace KruacentExiled.Misc
             postnuke = new PostNukeHandler();
             LobbyHint = new LobbyHint();
             ScpProximityChat = new ScpProximityChatHandler();
+            VaporizeYourself = new VaporizeYourself();
 
 
             //SpawnLcz = new();

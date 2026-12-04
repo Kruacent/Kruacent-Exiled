@@ -1,10 +1,9 @@
 ﻿using Exiled.API.Features;
+using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using ServerAchievementFramework.API.Feature;
 using System.Collections.Generic;
-using System.Linq;
-using UnityEngine.Pool;
 
 namespace KruacentExiled.Achievements
 {
@@ -15,65 +14,98 @@ namespace KruacentExiled.Achievements
         public override bool IsHidden => true;
 
 
-        private Dictionary<Player, Player> victimskiller; 
+        private Dictionary<string, string> victimskiller = new Dictionary<string, string>();
+        private HashSet<string> _dyingHumans = new HashSet<string>();
+
         public void SubscribeEvents()
         {
-            victimskiller = DictionaryPool<Player, Player>.Get();
-            LabApi.Events.Handlers.PlayerEvents.Death += OnDeath;
-            LabApi.Events.Handlers.PlayerEvents.ChangedRole += OnChangedRole;
+            Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
+            Exiled.Events.Handlers.Player.Dying += OnDying;
+            Exiled.Events.Handlers.Player.Died += OnDied;
         }
-
-        
 
         public void UnsubscribeEvents()
         {
-            LabApi.Events.Handlers.PlayerEvents.Death -= OnDeath;
-            LabApi.Events.Handlers.PlayerEvents.ChangedRole -= OnChangedRole;
-            DictionaryPool<Player, Player>.Release(victimskiller);
+            Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
+            Exiled.Events.Handlers.Player.Dying -= OnDying;
+            Exiled.Events.Handlers.Player.Died -= OnDied;
         }
-        private void OnChangedRole(LabApi.Events.Arguments.PlayerEvents.PlayerChangedRoleEventArgs ev)
+
+        private void OnWaitingForPlayers()
         {
-            if(ev.OldRole == PlayerRoles.RoleTypeId.Spectator && ev.NewRole.RoleTypeId != PlayerRoles.RoleTypeId.Spectator)
+            _dyingHumans.Clear();
+            victimskiller.Clear();
+        }
+
+        private void OnDying(DyingEventArgs ev)
+        {
+            if (!ev.IsAllowed) return;
+            if (IsAliveHuman(ev.Player))
             {
-                victimskiller[ev.Player] = null;
+                _dyingHumans.Add(ev.Player.UserId);
+            }
+            else
+            {
+                _dyingHumans.Remove(ev.Player.UserId);
+
             }
         }
-        private void OnDeath(LabApi.Events.Arguments.PlayerEvents.PlayerDeathEventArgs ev)
+        
+        private static bool IsAliveHuman(Player p)
         {
-            if (SCPTeam.IsSCP(ev.Player.ReferenceHub)) return;
-            if (ev.Attacker == null) return;
-
-            victimskiller[ev.Player] = ev.Attacker;
-
-
-            int playerCount = Player.Enumerable.Count(p => p.Role.Type != PlayerRoles.RoleTypeId.Overwatch && p.Role.Type != PlayerRoles.RoleTypeId.Filmmaker);
-
-            if (victimskiller.Count != (playerCount - SCPTeam.SCPs.Count) - 1) return;
-
-            foreach(Player player in Player.Enumerable)
+            bool flag = false;
+            if (p.IsAlive && p.IsHuman && !p.IsNPC && !SCPTeam.IsSCP(p.ReferenceHub))
             {
-                if (SCPTeam.IsSCP(player.ReferenceHub)) continue;
-                if (player == ev.Attacker) continue;
+                flag = true;
+            }
 
-                if (victimskiller.TryGetValue(player,out Player killer))
+            return flag;
+        }
+
+
+        private void OnDied(DiedEventArgs ev)
+        {
+            if (!_dyingHumans.Remove(ev.Player.UserId)) return;
+
+            Player killer = ev.Attacker;
+            if (killer != null || killer != ev.Player)
+            {
+                victimskiller[ev.Player.UserId] = killer.UserId;
+            } else
+            {
+                victimskiller[ev.Player.UserId] = "";
+            }
+
+            if (SCPTeam.IsSCP(killer.ReferenceHub) || HasUnlockedIt(killer)) return;
+
+            if (HasKillEveryPlayer(killer))
+            {
+                GiveAchievement(killer);
+            }
+        }
+
+        private bool HasKillEveryPlayer(Player killer)
+        {
+            int killCount = 0;
+            foreach(Player p in Player.Enumerable)
+            {
+                if (p == killer || p.Role.Type == PlayerRoles.RoleTypeId.Overwatch) continue;
+
+                if (p.IsAlive)
                 {
-                    if (killer == null || killer != ev.Attacker)
-                    {
-                        return;
-                    }
+                    if (IsAliveHuman(p)) return false;
+                    continue;
+                }
+
+                if (victimskiller.TryGetValue(p.UserId, out string lastKiller))
+                {
+                    if (lastKiller != killer.UserId) return false;
+                    killCount++;
                 }
             }
 
-
-            GiveAchievement(ev.Attacker);
-
-
+            Log.Debug($"killnumer {killCount}");
+            return true;
         }
-
-        
-
-
-
-
     }
 }

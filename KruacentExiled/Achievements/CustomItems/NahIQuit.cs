@@ -1,14 +1,6 @@
-﻿using Exiled.API.Features;
-using KE.Utils.API.Features;
-using KE.Utils.API.Interfaces;
+﻿using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomItems.Events.CustomItem.EventArgs;
 using KruacentExiled.CustomItems.Items.ItemEffects;
-using KruacentExiled.CustomRoles.CustomSCPTeam;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements.CustomItems
 {
@@ -31,12 +23,10 @@ namespace KruacentExiled.Achievements.CustomItems
 
         private void OnUsedDivinePillsEffect(UsedDivinePillsEffectArgs ev)
         {
-            int num = Player.Enumerable.Count(p => !SCPTeam.IsSCP(p.ReferenceHub) && p.Role.Type != PlayerRoles.RoleTypeId.Spectator);
-            KELog.Debug("number human: " + num);
-            if(ev.Death && num == 0)
+            if (ev.Death && ev.IsLast)
             {
                 GiveAchievement(ev.Player);
-            }            
+            }
         }
     }
 }

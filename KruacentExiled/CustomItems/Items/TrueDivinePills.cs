@@ -1,18 +1,16 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
-using Exiled.API.Features.Attributes;
+using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
-using Exiled.CustomItems.API.Features;
-using Exiled.CustomRoles.Commands;
 using Exiled.Events.EventArgs.Player;
-using KE.Utils.Extensions;
+using Exiled.Events.Features;
+using KruacentExiled.Audio;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
-using KruacentExiled.CustomRoles.CR.MTF.Medic;
+using KruacentExiled.CustomItems.Events.CustomItem.EventArgs.TrueDivinePills;
 using KruacentExiled.Extensions;
 using PlayerRoles;
-using ProjectMER.Features.Extensions;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -65,6 +63,23 @@ namespace KruacentExiled.CustomItems.Items
         public Color Color { get; set; } = Color.yellow;
         private Dictionary<ushort, bool> TpOnPlayer = new Dictionary<ushort, bool>();
 
+        private const string NoiseUsed = "truedivinepills_used";
+
+        #region Events
+        public static Event<UsedEventArgs> Used { get; set; } = new Event<UsedEventArgs>();
+        public static void OnUsedTrueDivinePills(UsedEventArgs ev)
+        {
+            Used?.InvokeSafely(ev);
+        }
+
+        public static Event<ChangedTeleportModeEventArgs> ChangedTeleportMode { get; set; } = new Event<ChangedTeleportModeEventArgs>();
+        public static void OnChangedTeleportMode(ChangedTeleportModeEventArgs ev)
+        {
+            ChangedTeleportMode?.InvokeSafely(ev);
+        }
+
+        #endregion
+
         /// <inheritdoc/>
         public override SpawnProperties SpawnProperties { get; set; } = new KESpawnProperties()
         {
@@ -98,6 +113,7 @@ namespace KruacentExiled.CustomItems.Items
 
             TpOnPlayer.TryGetValue(ev.Item.Serial, out bool spawnToPlayer);
             TpOnPlayer[ev.Item.Serial] = !spawnToPlayer;
+            OnChangedTeleportMode(new ChangedTeleportModeEventArgs(player, !spawnToPlayer, ev.Item.Serial));
 
             if (!spawnToPlayer)
                 KECustomItem.ItemEffectHint(player, GetTranslation(player, PlayerWillSpawnToYou));
@@ -123,26 +139,33 @@ namespace KruacentExiled.CustomItems.Items
                 return;
             }
 
+            bool wasLastHuman = player.IsLastHuman();
+            Vector3 usedPosition = player.Position;
+            int summonedPlayerCount = 0;
+            TpOnPlayer.TryGetValue(ev.Item.Serial, out bool tp);
             ev.Item.Destroy();
-            int i = 0;
 
+            List<Player> revivedPlayer = ListPool<Player>.Pool.Get();
             foreach (Player spectator in spectators)
             {
                 bool revived = Revive(player, spectator);
-                if (revived)
-                {
-                    if(TpOnPlayer.TryGetValue(ev.Item.Serial, out bool tp) && tp)
-                    {
-                        spectator.Teleport(player);
-                    }
+                if (!Revive(player, spectator)) return;
 
-                    i++;
-                }
+                if (tp) spectator.Teleport(player);
+                
+                revivedPlayer.Add(spectator);
+                summonedPlayerCount++;
             }
 
             string msgNumberOfPlayer = GetTranslation(player, SummonedPlayer);
-            KECustomItem.ItemEffectHint(player, msgNumberOfPlayer.Replace("%NumberOfPlayer%", i.ToString()));
+            KECustomItem.ItemEffectHint(player, msgNumberOfPlayer.Replace("%NumberOfPlayer%", summonedPlayerCount.ToString()));
+            OnUsedTrueDivinePills(new UsedEventArgs(player, summonedPlayerCount, tp, usedPosition, revivedPlayer, ev.Item.Serial, wasLastHuman));
+            ListPool<Player>.Pool.Return(revivedPlayer);
 
+            foreach (Player p in Player.List)
+            {
+                AudioHandler.Instance.Play(p, SoundType.Noise, NoiseUsed, 50f);
+            }
         }
 
         public bool Revive(Player reviver, Player deadPlayer)

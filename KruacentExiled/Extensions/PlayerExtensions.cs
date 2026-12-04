@@ -1,6 +1,9 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
+using Exiled.Events.Patches.Generic;
 using KruacentExiled.CustomRoles.API.Features;
+using KruacentExiled.CustomRoles.CustomSCPTeam;
+using KruacentExiled.Misc.Features.LastHuman;
 using PlayerRoles;
 using System;
 using System.Collections.Generic;
@@ -34,6 +37,18 @@ namespace KruacentExiled.Extensions
                 oldcr.AddRole(player);
             }
 
+        }
+
+        public static bool IsLastHuman(this Player player)
+        {
+            bool flag = false;
+            LastHuman.TryGet(out Player lastHuman);
+            if(lastHuman == player)
+            {
+                flag = true;
+            }
+
+            return flag;
         }
     }
 }
