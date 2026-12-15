@@ -13,7 +13,7 @@ namespace KruacentExiled.Achievements
         public override bool IsHidden => true;
         private const int DoorsNeeded = 30;
 
-        private readonly Dictionary<string, HashSet<DoorVariant>> _openedDoor = new Dictionary<string, HashSet<DoorVariant>>();
+        private readonly Dictionary<int, HashSet<DoorVariant>> _openedDoor = new Dictionary<int, HashSet<DoorVariant>>();
 
         public void SubscribeEvents()
         {
@@ -36,7 +36,7 @@ namespace KruacentExiled.Achievements
 
         private void OnDeath(LabApi.Events.Arguments.PlayerEvents.PlayerDeathEventArgs ev)
         {
-            _openedDoor.Remove(ev.Player.UserId);
+            _openedDoor.Remove(ev.Player.PlayerId);
         }
 
         private void OnInteractedDoor(LabApi.Events.Arguments.PlayerEvents.PlayerInteractedDoorEventArgs ev)
@@ -45,10 +45,10 @@ namespace KruacentExiled.Achievements
             if (!ev.CanOpen || !ev.Door.IsOpened) return;
             if (HasUnlockedIt(ev.Player)) return;
 
-            if (!_openedDoor.TryGetValue(ev.Player.UserId, out var doors))
+            if (!_openedDoor.TryGetValue(ev.Player.PlayerId, out var doors))
             {
                 doors = new HashSet<DoorVariant>();
-                _openedDoor[ev.Player.UserId] = doors;
+                _openedDoor[ev.Player.PlayerId] = doors;
             }
 
             if (!doors.Add(ev.Door.Base)) return;

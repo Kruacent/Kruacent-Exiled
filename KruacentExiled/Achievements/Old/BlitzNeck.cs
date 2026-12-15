@@ -14,7 +14,7 @@ namespace KruacentExiled.Achievements.Old
         public override string Name => "BlitzNeck";
         public override string Description => "As SCP-173, kill 5 people in 20 seconds";
         public override bool IsHidden => false;
-        private readonly Dictionary<string, Queue<float>> _kills = new Dictionary<string, Queue<float>>();
+        private readonly Dictionary<int, Queue<float>> _kills = new Dictionary<int, Queue<float>>();
 
         public const byte NumberKill = 5;
         public const int IntervalNeeded = 20;
@@ -49,10 +49,10 @@ namespace KruacentExiled.Achievements.Old
             if (!CheckRole(attacker)) return;
             if (HasUnlockedIt(attacker)) return;
 
-            if (!_kills.TryGetValue(attacker.UserId, out Queue<float> kills))
+            if (!_kills.TryGetValue(attacker.Id, out Queue<float> kills))
             {
                 kills = new Queue<float>();
-                _kills[attacker.UserId] = kills;
+                _kills[attacker.Id] = kills;
             }
 
             float now = Time.time;

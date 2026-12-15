@@ -16,7 +16,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         public override bool IsHidden => false;
         public override string Description => "While being the Russe drop a TrueDivinePills with your lootbox and use it while being the last human.";
 
-        private readonly Dictionary<string, HashSet<ushort>> _tdpSpawned = new Dictionary<string, HashSet<ushort>>();
+        private readonly Dictionary<int, HashSet<ushort>> _tdpSpawned = new Dictionary<int, HashSet<ushort>>();
 
         public void SubscribeEvents()
         {
@@ -43,10 +43,10 @@ namespace KruacentExiled.Achievements.CustomRoles
             if (!CustomItem.TryGet(pickup, out CustomItem ci)) return;
             if (!(ci is TrueDivinePills)) return;
 
-            if (!_tdpSpawned.TryGetValue(ev.Player.UserId, out HashSet<ushort> serials))
+            if (!_tdpSpawned.TryGetValue(ev.Player.Id, out HashSet<ushort> serials))
             {
                 serials = new HashSet<ushort>();
-                _tdpSpawned[ev.Player.UserId] = serials;
+                _tdpSpawned[ev.Player.Id] = serials;
             }
             serials.Add(ev.Serial);
             KELog.Debug($"new TrueDivinePills is dropped with {ev.Serial}");
@@ -56,7 +56,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         {
             if (HasUnlockedIt(ev.Player)) return;
             if (!ev.WasLastHuman) return;
-            if (!_tdpSpawned.TryGetValue(ev.Player.UserId, out HashSet<ushort> serials)) return;
+            if (!_tdpSpawned.TryGetValue(ev.Player.Id, out HashSet<ushort> serials)) return;
             if (!serials.Remove(ev.Serial)) return;
 
             GiveAchievement(ev.Player);

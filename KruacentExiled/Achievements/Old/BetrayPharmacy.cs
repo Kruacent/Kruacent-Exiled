@@ -14,7 +14,7 @@ namespace KruacentExiled.Achievements.Old
         public override string Description => "Be all of the role in game (Guard,Scientist,Class-D,NTF,Chaos) in one life";
         public override bool IsHidden => false;
         private readonly string[] roles = { "Guard", "Scientist", "ClassD", "NTF", "Chaos" };
-        private readonly Dictionary<string, HashSet<string>> _roles = new Dictionary<string, HashSet<string>>();
+        private readonly Dictionary<int, HashSet<string>> _roles = new Dictionary<int, HashSet<string>>();
         public uint RequiredCount  => (uint)roles.Length;
 
         public void SubscribeEvents()
@@ -39,10 +39,10 @@ namespace KruacentExiled.Achievements.Old
             if (!ev.IsAllowed) return;
 
             Player player = ev.Player;
-            if (!_roles.TryGetValue(player.UserId, out HashSet<string> roleDone))
+            if (!_roles.TryGetValue(player.Id, out HashSet<string> roleDone))
             {
                 roleDone = new HashSet<string>();
-                _roles[player.UserId] = roleDone;
+                _roles[player.Id] = roleDone;
             }
 
             if (ev.NewRole == RoleTypeId.None || ev.NewRole == RoleTypeId.Spectator)
@@ -54,7 +54,7 @@ namespace KruacentExiled.Achievements.Old
 
             if (VerifyRole(roleDone, ev.NewRole))
             {
-                Log.Debug($"did {_roles[player.UserId].Count} roles ");
+                Log.Debug($"did {_roles[player.Id].Count} roles ");
                 if (roleDone.Count == RequiredCount)
                 {
                     GiveAchievement(player);

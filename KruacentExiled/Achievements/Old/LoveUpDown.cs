@@ -14,7 +14,7 @@ namespace KruacentExiled.Achievements.Old
         public override string Description => "As any class, activate all elevator from the inside at least once in the round";
         public override bool IsHidden => false;
 
-        public Dictionary<string, HashSet<Lift>> Counter = new Dictionary<string, HashSet<Lift>>();
+        public Dictionary<int, HashSet<Lift>> Counter = new Dictionary<int, HashSet<Lift>>();
 
         public void SubscribeEvents()
         {
@@ -38,10 +38,10 @@ namespace KruacentExiled.Achievements.Old
             if (!ev.IsAllowed || !ev.IsCalledFromInside) return;
             if (HasUnlockedIt(ev.Player)) return;
 
-            if (!Counter.TryGetValue(ev.Player.UserId, out HashSet<Lift> counter))
+            if (!Counter.TryGetValue(ev.Player.Id, out HashSet<Lift> counter))
             {
                 counter = new HashSet<Lift>();
-                Counter[ev.Player.UserId] = counter;
+                Counter[ev.Player.Id] = counter;
             }
 
             if (!counter.Add(ev.Lift)) return;

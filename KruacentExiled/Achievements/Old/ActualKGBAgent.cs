@@ -19,7 +19,7 @@ namespace KruacentExiled.Achievements.Old
         public float RefreshRate => 1f;
 
         public float RadiusToCheck = 5f;
-        private Dictionary<string, uint> time = new Dictionary<string, uint>();
+        private Dictionary<int, uint> time = new Dictionary<int, uint>();
 
         public void SubscribeEvents()
         {
@@ -48,24 +48,21 @@ namespace KruacentExiled.Achievements.Old
                     {
                         if (Vector3.Distance(human.Position, scp.Position) <= Math.Pow(RadiusToCheck, 2))
                         {
-                            if (!time.ContainsKey(human.UserId))
-                                time[human.UserId] = 1;
+                            if (!time.ContainsKey(human.Id))
+                                time[human.Id] = 1;
                             else
                             {
                                 //Log.Debug($"{human.Nickname} is in the scp radius  ({time[human]})");
-                                time[human.UserId]++;
+                                time[human.Id]++;
                             }
                         }
                         else
                         {
-                            time[human.UserId] = 0;
+                            time[human.Id] = 0;
                         }
-                        if (time[human.UserId] >= 180)
+                        if (time[human.Id] >= 180)
                         {
-                            if (!HasUnlockedIt(human))
-                            {
-                                GiveAchievement(human);
-                            }
+                            GiveAchievement(human);
                         }
                         
                     }

@@ -11,7 +11,7 @@ namespace KruacentExiled.Achievements
         public override string Description => "Collect all 12 types of keycard in a round.";
         public override bool IsHidden => false;
 
-        private readonly Dictionary<string, HashSet<ItemType>> _pickedKeycard = new Dictionary<string, HashSet<ItemType>>();
+        private readonly Dictionary<int, HashSet<ItemType>> _pickedKeycard = new Dictionary<int, HashSet<ItemType>>();
 
         private static readonly HashSet<ItemType> _neededKeycard = new HashSet<ItemType>()
         {
@@ -52,10 +52,10 @@ namespace KruacentExiled.Achievements
             if(HasUnlockedIt(ev.Player)) return;
             if (CustomItem.TryGet(Exiled.API.Features.Items.Item.Get(ev.Item.Base), out _)) return;
 
-            if (!_pickedKeycard.TryGetValue(ev.Player.UserId, out var cards))
+            if (!_pickedKeycard.TryGetValue(ev.Player.PlayerId, out var cards))
             {
                 cards = new HashSet<ItemType>();
-                _pickedKeycard[ev.Player.UserId] = cards;
+                _pickedKeycard[ev.Player.PlayerId] = cards;
             }
 
             if (!cards.Add(ev.Item.Type)) return;

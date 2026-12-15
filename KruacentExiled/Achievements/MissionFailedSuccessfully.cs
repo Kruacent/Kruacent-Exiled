@@ -15,13 +15,13 @@ namespace KruacentExiled.Achievements
         public override bool IsHidden => true;
 
 
-        private Dictionary<string, string> victimskiller;
-        private HashSet<string> _dyingHumans;
+        private Dictionary<int, string> victimskiller;
+        private HashSet<int> _dyingHumans;
 
         public void SubscribeEvents()
         {
-            victimskiller = DictionaryPool<string, string>.Get();
-            _dyingHumans = HashSetPool<string>.Get();
+            victimskiller = DictionaryPool<int, string>.Get();
+            _dyingHumans = HashSetPool<int>.Get();
 
             Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
             Exiled.Events.Handlers.Player.Dying += OnDying;
@@ -34,8 +34,8 @@ namespace KruacentExiled.Achievements
             Exiled.Events.Handlers.Player.Dying -= OnDying;
             Exiled.Events.Handlers.Player.Died -= OnDied;
 
-            DictionaryPool<string, string>.Release(victimskiller);
-            HashSetPool<string>.Release(_dyingHumans);
+            DictionaryPool<int, string>.Release(victimskiller);
+            HashSetPool<int>.Release(_dyingHumans);
         }
 
         private void OnWaitingForPlayers()
@@ -49,11 +49,11 @@ namespace KruacentExiled.Achievements
             if (!ev.IsAllowed) return;
             if (IsAliveHuman(ev.Player))
             {
-                _dyingHumans.Add(ev.Player.UserId);
+                _dyingHumans.Add(ev.Player.Id);
             }
             else
             {
-                _dyingHumans.Remove(ev.Player.UserId);
+                _dyingHumans.Remove(ev.Player.Id);
 
             }
         }
@@ -72,15 +72,15 @@ namespace KruacentExiled.Achievements
 
         private void OnDied(DiedEventArgs ev)
         {
-            if (!_dyingHumans.Remove(ev.Player.UserId)) return;
+            if (!_dyingHumans.Remove(ev.Player.Id)) return;
 
             Player killer = ev.Attacker;
             if (killer != null && killer != ev.Player)
             {
-                victimskiller[ev.Player.UserId] = killer.UserId;
+                victimskiller[ev.Player.Id] = killer.UserId;
             } else
             {
-                victimskiller[ev.Player.UserId] = "";
+                victimskiller[ev.Player.Id] = "";
             }
 
             if (SCPTeam.IsSCP(killer.ReferenceHub) || HasUnlockedIt(killer)) return;
@@ -104,7 +104,7 @@ namespace KruacentExiled.Achievements
                     continue;
                 }
 
-                if (victimskiller.TryGetValue(p.UserId, out string lastKiller))
+                if (victimskiller.TryGetValue(p.Id, out string lastKiller))
                 {
                     if (lastKiller != killer.UserId) return false;
                     killCount++;
