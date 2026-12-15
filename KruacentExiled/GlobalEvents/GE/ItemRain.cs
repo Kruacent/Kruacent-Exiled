@@ -11,6 +11,9 @@ using System;
 using System.Collections.Generic;
 using KruacentExiled.Misc.Utils;
 using System.Linq;
+using UnityEngine;
+using KruacentExiled.CustomItems.API.Features;
+using KruacentExiled.CustomItems.API.Enum;
 
 namespace KruacentExiled.GlobalEvents.GE
 {
@@ -23,11 +26,21 @@ namespace KruacentExiled.GlobalEvents.GE
         public override string Name { get; set; } = "ItemRain";
         ///<inheritdoc/>
         public override string Description { get; } = "Il pleut des items !!";
+
+        public override string[] AltDescription => new string[]
+        {
+            "Ça tombe bien, littéralement",
+            "C'est noël avant l'heure !!",
+        };
+
         ///<inheritdoc/>
         public override int DefaultWeightedChance => 1;
 
-        public int Cooldown { get; set; } = 120;
-        public int NbItemSpawned { get; set; } = 5;
+        public int Cooldown { get; } = 90;
+        public int NbItemSpawned { get; } = 50;
+        private readonly int _chanceToBeCustomItem = 25;
+
+        private readonly ItemRank[] _authorizedRank = { ItemRank.Basic, ItemRank.Good, ItemRank.Epic };
 
         public IEnumerator<float> Start()
         {
@@ -36,16 +49,29 @@ namespace KruacentExiled.GlobalEvents.GE
                 Log.Debug("waiting");
                 Array values = Enum.GetValues(typeof(ItemType));
                 yield return Timing.WaitForSeconds(Cooldown);
-                
+
+                List<Room> rooms = Room.List.Where(r => RoomCustomPointHandler.HasASpawnedPoint(r, RoomCustomPointType.Teleport)).ToList();
+
+                if (rooms.Count == 0)
+                {
+                    continue;
+                }
+
                 for (int i = 0; i < NbItemSpawned; i++)
                 {
+                    Room randomRoom = rooms.GetRandomValue();
+                    RoomSpawnedCustomPoint point = RoomCustomPointHandler.GetRandomPoint(RoomCustomPointType.Teleport, randomRoom);
 
-                    ItemType itemType = BlacklistItemTypeManager.GetRandom();
-
-                    Room randomRoom = Room.Random();
-
-                    RoomSpawnedCustomPoint point = RoomCustomPointHandler.GetAll(randomRoom,RoomCustomPointType.Teleport).GetRandomValue();
-                    Pickup.CreateAndSpawn(itemType, point.Position);
+                    if (UnityEngine.Random.Range(0, 100) < _chanceToBeCustomItem && KECustomItemPicker.TryGetRandom(_authorizedRank, out KECustomItem item))
+                    {
+                        item.Spawn(point.Position);
+                    }
+                    else
+                    {
+                        ItemType itemType = BlacklistItemTypeManager.GetRandom();
+                        Pickup.CreateAndSpawn(itemType, point.Position);
+                    }
+                    
                 }
             }
         }

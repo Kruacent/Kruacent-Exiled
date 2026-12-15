@@ -2,12 +2,9 @@
 using Exiled.Events.EventArgs.Server;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements.Old
 {
@@ -50,8 +47,6 @@ namespace KruacentExiled.Achievements.Old
             }
 
             Counter = Counter.Except(Player.List.Except(ev.Players)).ToList();
-            
-            
         }
     }
 }

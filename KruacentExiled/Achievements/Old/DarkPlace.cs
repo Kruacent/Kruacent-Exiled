@@ -1,12 +1,6 @@
 ﻿using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace KruacentExiled.Achievements.Old
 {

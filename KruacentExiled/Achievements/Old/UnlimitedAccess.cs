@@ -1,11 +1,9 @@
-﻿using Exiled.API.Features;
-using Exiled.API.Features.Items;
-using Exiled.API.Features.Items.Keycards;
+﻿using Exiled.API.Features.Items;
 using Exiled.API.Interfaces.Keycards;
-using Exiled.Events.EventArgs.Player;
+using KE.Misc.Features._914Upgrades;
+using KE.Utils.API.Features;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
-using ServerAchievementFramework.API.Interface;
 
 namespace KruacentExiled.Achievements.Old
 {
@@ -17,20 +15,18 @@ namespace KruacentExiled.Achievements.Old
 
         protected override bool CheckItem(Item item)
         {
-            if (item is null) return false;
+            bool flag = false;
 
-            Log.Info(item.Type);
-            if (!(item is CustomKeycardItem key)) return false;
-            Log.Info("keycard");
+            if (item != null && item is ILabelKeycard labelKeycard)
+            {
+                KELog.Debug($"{item.Type}");
+                if (labelKeycard.Label == OmniCardUpgrade.Label)
+                {
+                    flag = true;
+                }
+            }
 
-            if (!(key is ILabelKeycard labelKeycard)) return false;
-
-            Log.Info("label ="+labelKeycard.Label);
-
-
-            return labelKeycard.Label == "Omni-Card";
-
+            return flag;
         }
-
     }
 }

@@ -1,6 +1,8 @@
 ﻿using Exiled.API.Features;
+using Exiled.API.Features.Pools;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace KruacentExiled.Achievements.Old
@@ -25,7 +27,8 @@ namespace KruacentExiled.Achievements.Old
         {
             if (Warhead.DeadmanSwitchEnabled)
             {
-                var aliveHumans = Player.Enumerable.Where(p => p.IsAlive && p.IsHuman).ToList();
+                List<Player> aliveHumans = Player.Enumerable.Where(p => p.IsAlive && p.IsHuman).ToList();
+
                 if (aliveHumans.Count() == 1)
                 {
                     GiveAchievement(aliveHumans.First());

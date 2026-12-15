@@ -315,7 +315,6 @@ namespace KruacentExiled.CustomItems.Items
                     {
                         if (target == owner) continue;
                         if (!target.IsAlive || target.IsNoclipPermitted) continue;
-                        if (owner != null && target.Role.Side == owner.Role.Side) continue;
                         
                         if(target.Role is Scp106Role scp106 && !scp106.CanActivateTesla)
                         {
