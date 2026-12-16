@@ -40,6 +40,10 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             { "FlowerStick", 0 },
             { "CocktailMolotov", 0 },
             { "TranquilizerGun", 0 },
+
+            { $"{ItemType.GrenadeFlash}", 0.2f },
+            { $"{ItemType.GrenadeHE}", 0.2f },
+            { $"SainteGrenada", 0.2f },
         };
 
         public static ItemType[] GetRandomPlayerInventory()
