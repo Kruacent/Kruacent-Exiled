@@ -190,6 +190,7 @@ namespace KruacentExiled.Misc
         {
             TranslationHub.Add(LocalizationId, LastHumanTranslations.LangToKeyToTranslation);
             TranslationHub.Add(LocalizationId, WrongAspectRatioWarningLobbyHint.LangToKeyToTranslation);
+            TranslationHub.Add(LocalizationId, CountdownLobbyHint.LangToKeyToTranslation);
             TranslationHub.Add(LocalizationId, ScpProximityChatTranslations.LangToKeyToTranslation);
             //TranslationHub.Add(LocalizationId, VoteStart.LangToKeyToTranslation);
         }
