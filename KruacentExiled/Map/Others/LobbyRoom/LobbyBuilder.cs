@@ -15,9 +15,10 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _parent = parent;
         }
 
-        public void Primitive(PrimitiveType type, Vector3 position, Vector3 rotation, Vector3 scale, Color color, bool collidable)
+        public void Primitive(PrimitiveType type, Vector3 position, Vector3 rotation, Vector3 scale, Color color, bool collidable, bool isStatic)
         {
             PrimitiveObjectToy toy = PrimitiveObjectToy.Create(position, Quaternion.Euler(rotation), scale, _parent, false);
+            toy.IsStatic = isStatic;
             toy.Type = type;
             toy.Color = color;
 
@@ -33,9 +34,10 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             toy.Spawn();
         }
 
-        public void Light(Vector3 position, Color color, float intensity, float range)
+        public void Light(Vector3 position, Color color, float intensity, float range, bool isStatic)
         {
             LightSourceToy light = LightSourceToy.Create(position, Quaternion.identity, Vector3.one, _parent, false);
+            light.IsStatic = isStatic;
             light.Type = LightType.Point;
             light.Color = color;
             light.Intensity = intensity;
@@ -44,9 +46,10 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             light.Spawn();
         }
 
-        public void Text(Vector3 position, Vector3 rotation, Vector3 scale, string text)
+        public void Text(Vector3 position, Vector3 rotation, Vector3 scale, string text, bool isStatic)
         {
             TextToy toy = TextToy.Create(position, Quaternion.Euler(rotation), scale, _parent, false);
+            toy.IsStatic = isStatic;
             toy.TextFormat = text;
             toy.Spawn();
         }

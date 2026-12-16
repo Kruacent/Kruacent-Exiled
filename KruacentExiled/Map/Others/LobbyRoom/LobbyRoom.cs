@@ -4,6 +4,7 @@ using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using GameCore;
 using KE.Utils.API.Features;
+using KruacentExiled.Extensions;
 using MEC;
 using PlayerRoles;
 using PlayerRoles.RoleAssign;
@@ -79,11 +80,24 @@ namespace KruacentExiled.Map.Others.LobbyRoom
                 }
             }
 
-            _room.Destroy();
-            _waypoint.Destroy();
+            if (_room != null && _waypoint != null)
+            {
+
+                Timing.RunCoroutine(Destroy(_room, _waypoint));
+            }
 
             _room = null;
             _waypoint = null;
+        }
+
+        private static IEnumerator<float> Destroy(Primitive room, Waypoint waypoint)
+        {
+            yield return Timing.WaitForSeconds(10f);
+
+            if (room.Base == null) yield break;
+
+            room.Destroy();
+            waypoint.Destroy();
         }
 
         private static IEnumerator<float> YouShallNoEscape()
@@ -115,10 +129,16 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             {
                 yield return Timing.WaitForSeconds(0.2f);
 
-                for (int i = 0; i < _counterItems.Length; i++)
+                int i = 0;
+                foreach (KeyValuePair<string, float> item in LobbyItemManager.CounterPool)
                 {
-                    Vector3 position = Origin + CounterStart + new Vector3(0f, 0f, i * 0.7f);
-                    _counterItems[i] = Pickup.CreateAndSpawn(LobbyItemManager.CounterPool[i], position);
+                    if (_counterItems[i] == null || _counterItems[i].Base == null)
+                    {
+                        Vector3 position = Origin + CounterStart + new Vector3(0f, 0.5f + item.Value, i * 0.8f);
+                        _counterItems[i] = item.Key.TrySpawnItem(position);
+                    }
+
+                    i++;
                 }
             }
         }

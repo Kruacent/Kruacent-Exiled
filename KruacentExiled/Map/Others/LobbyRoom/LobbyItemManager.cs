@@ -8,9 +8,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
         private static List<ItemType> GunPool = new List<ItemType>()
         {
             ItemType.GunAK,
-            ItemType.GunCOM18,
             ItemType.GunCom45,
-            ItemType.GunCrossvec,
             ItemType.GunE11SR,
             ItemType.GunFRMG0,
             ItemType.GunLogicer,
@@ -22,19 +20,26 @@ namespace KruacentExiled.Map.Others.LobbyRoom
         {
             ItemType.SCP207,
             ItemType.AntiSCP207,
-            ItemType.SCP1509
+            ItemType.SCP1509,
         };
 
-        public static List<ItemType> CounterPool = new List<ItemType>()
+        public static Dictionary<string, float> CounterPool = new Dictionary<string, float>()
         {
-            ItemType.Ammo9x19,
-            ItemType.Ammo556x45,
-            ItemType.Ammo762x39,
-            ItemType.Ammo44cal,
-            ItemType.Ammo12gauge,
-            ItemType.ArmorLight,
-            ItemType.ArmorCombat,
-            ItemType.ArmorHeavy
+            { $"{ItemType.Ammo9x19}", 0 },
+            { $"{ItemType.Ammo556x45}", 0 },
+            { $"{ItemType.Ammo762x39}", 0 },
+            { $"{ItemType.Ammo44cal}", 0 },
+            { $"{ItemType.Ammo12gauge}", 0 },
+
+            { $"{ItemType.ArmorLight}", 0.2f },
+            { $"{ItemType.ArmorCombat}", 0.2f },
+            { $"{ItemType.ArmorHeavy}", 0.2f },
+
+            { $"{ItemType.ParticleDisruptor}", 0 },
+            { "DeployableWall", 0 },
+            { "FlowerStick", 0 },
+            { "CocktailMolotov", 0 },
+            { "TranquilizerGun", 0 },
         };
 
         public static ItemType[] GetRandomPlayerInventory()
