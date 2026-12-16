@@ -2,6 +2,7 @@ using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
+using Exiled.Events.EventArgs.Player;
 using GameCore;
 using KE.Utils.API.Features;
 using KruacentExiled.Extensions;
@@ -9,6 +10,7 @@ using MEC;
 using PlayerRoles;
 using PlayerRoles.RoleAssign;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace KruacentExiled.Map.Others.LobbyRoom
@@ -24,13 +26,19 @@ namespace KruacentExiled.Map.Others.LobbyRoom
         private static Waypoint _waypoint;
         private static CoroutineHandle _loop;
         private static CoroutineHandle _counterLoop;
+        private static CoroutineHandle _clean;
         private static Pickup[] _counterItems = new Pickup[LobbyItemManager.CounterPool.Count];
+
+        private static List<Pickup> _playerThrowedItem = new List<Pickup>();
+        private static List<Ragdoll> _playerRagdoll = new List<Ragdoll>();
 
         public static void SubscribeEvents()
         {
             if (!IsActivated) return;
 
             Exiled.Events.Handlers.Server.WaitingForPlayers += SpawnRoom;
+            Exiled.Events.Handlers.Player.Died += OnDied;
+            Exiled.Events.Handlers.Player.DroppedItem += OnDroppedItem;
             RoleAssigner.OnBeforePlayersSpawned += DespawnRoom;
         }
 
@@ -39,6 +47,8 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             if (!IsActivated) return;
 
             Exiled.Events.Handlers.Server.WaitingForPlayers -= SpawnRoom;
+            Exiled.Events.Handlers.Player.Died -= OnDied;
+            Exiled.Events.Handlers.Player.DroppedItem -= OnDroppedItem;
             RoleAssigner.OnBeforePlayersSpawned -= DespawnRoom;
             DespawnRoom();
         }
@@ -56,6 +66,20 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             RoundStart.singleton.transform.localScale = Vector3.zero;
             _loop = Timing.RunCoroutine(YouShallNoEscape());
             _counterLoop = Timing.RunCoroutine(PitStop());
+            _clean = Timing.RunCoroutine(Clean());
+        }
+
+        private static void OnDied(DiedEventArgs ev)
+        {
+            _playerRagdoll.Add(ev.Ragdoll);
+        }
+
+        private static void OnDroppedItem(DroppedItemEventArgs ev)
+        {
+            if (ev.WasThrown)
+            {
+                _playerThrowedItem.Add(ev.Pickup);
+            }
         }
 
         private static void DespawnRoom()
@@ -63,8 +87,16 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             KELog.Debug("lobby room despawned");
             Timing.KillCoroutines(_loop);
             Timing.KillCoroutines(_counterLoop);
-
+            
             foreach (Pickup pickup in _counterItems)
+            {
+                if (pickup != null && pickup.Base != null)
+                {
+                    pickup.Destroy();
+                }
+            }
+
+            foreach (Pickup pickup in _playerThrowedItem)
             {
                 if (pickup != null && pickup.Base != null)
                 {
@@ -76,6 +108,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             {
                 if (player.Role.Type == RoleTypeId.Tutorial)
                 {
+                    player.ClearInventory();
                     player.Role.Set(RoleTypeId.Spectator, SpawnReason.None, RoleSpawnFlags.None);
                 }
             }
@@ -88,6 +121,20 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 
             _room = null;
             _waypoint = null;
+        }
+
+        private static IEnumerator<float> Clean()
+        {
+            while (true)
+            {
+                foreach (Ragdoll ragdoll in _playerRagdoll.ToList())
+                {
+                    ragdoll.Destroy();
+                    _playerRagdoll.Remove(ragdoll);
+                }
+
+                yield return Timing.WaitForSeconds(30f);
+            }
         }
 
         private static IEnumerator<float> Destroy(Primitive room, Waypoint waypoint)
@@ -113,12 +160,13 @@ namespace KruacentExiled.Map.Others.LobbyRoom
                     if (player.Role.Type == RoleTypeId.None || player.Role.Type == RoleTypeId.Spectator)
                     {
                         player.Role.Set(RoleTypeId.Tutorial, SpawnReason.ForceClass, RoleSpawnFlags.None);
+                        player.Position = playerSpawnpoint;
                         GiveInventoryPlayer(player);
                     }
-                    else if (Vector3.Distance(player.Position, playerSpawnpoint) > 50f)
+                    /*else if (Vector3.Distance(player.Position, playerSpawnpoint) > 50f)
                     {
                         player.Position = playerSpawnpoint;
-                    }
+                    }*/
                 }
             }
         }
