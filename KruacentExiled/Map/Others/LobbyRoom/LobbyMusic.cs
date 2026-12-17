@@ -17,7 +17,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 
         public static void Start()
         {
-            //_paused = true;
+            _paused = true;
             Exiled.Events.Handlers.Player.Verified += OnVerified;
         }
 
