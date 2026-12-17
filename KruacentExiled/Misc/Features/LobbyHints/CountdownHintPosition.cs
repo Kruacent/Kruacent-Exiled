@@ -7,7 +7,7 @@ namespace KruacentExiled.Misc.Features.LobbyHints
     {
         public override float Xposition => -350;
 
-        public override float Yposition => 70;
+        public override float Yposition => 82;
         public override string Name => "LobbyCountdown";
 
         public override HintAlignment HintAlignment => HintAlignment.Left;

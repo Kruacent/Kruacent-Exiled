@@ -13,6 +13,8 @@ namespace KruacentExiled.Misc.Features.LobbyHints
         private const string Waiting = "LobbyWaiting";
         private const string Voting = "LobbyVoting";
         private const string Starting = "LobbyStarting";
+        private const string ScpEnabled = "LobbyScpEnabled";
+        private const string ScpDisabled = "LobbyScpDisabled";
 
         public static Dictionary<string, Dictionary<string, string>> LangToKeyToTranslation = new Dictionary<string, Dictionary<string, string>>()
         {
@@ -22,6 +24,8 @@ namespace KruacentExiled.Misc.Features.LobbyHints
                 [Waiting] = "Waiting for players",
                 [Voting] = "Waiting for votes",
                 [Starting] = "Starting in",
+                [ScpEnabled] = "SCP role : enabled",
+                [ScpDisabled] = "SCP role : disabled",
             },
             ["fr"] = new Dictionary<string, string>()
             {
@@ -29,6 +33,8 @@ namespace KruacentExiled.Misc.Features.LobbyHints
                 [Waiting] = "En attente de joueurs",
                 [Voting] = "En attente des votes",
                 [Starting] = "Début dans",
+                [ScpEnabled] = "Rôle SCP : activé",
+                [ScpDisabled] = "Rôle SCP : désactivé",
             },
         };
 
@@ -66,7 +72,13 @@ namespace KruacentExiled.Misc.Features.LobbyHints
                 status = MainPlugin.GetTranslation(player, Voting);
             }
 
-            return $"<size=20>{players}\n{status}</size>";
+            string scp = MainPlugin.GetTranslation(player, ScpEnabled);
+            if (player.ScpPreferences.OptOutOfScp)
+            {
+                scp = MainPlugin.GetTranslation(player, ScpDisabled);
+            }
+
+            return $"<size=20>{players}\n{status}\n{scp}</size>";
         }
     }
 }
