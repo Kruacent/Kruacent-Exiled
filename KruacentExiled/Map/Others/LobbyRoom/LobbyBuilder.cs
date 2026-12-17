@@ -74,6 +74,19 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             SpawnGameObject(prefab, position, yaw);
         }
 
+        public void Interactable(Vector3 position, Vector3 rotation, Vector3 size, string action, float duration)
+        {
+            InteractableToy toy = InteractableToy.Create(position, Quaternion.Euler(rotation), size, _parent, false);
+            toy.InteractionDuration = duration;
+            toy.Spawn();
+            LobbyActions.Buttons.Add(toy, action);
+        }
+
+        public void Speaker(Vector3 position)
+        {
+            LobbyMusic.Speakers.Add(_parent.TransformPoint(position));
+        }
+
         private void SpawnGameObject(GameObject prefab, Vector3 position, float yaw)
         {
             GameObject workstation = Object.Instantiate(prefab, _parent);

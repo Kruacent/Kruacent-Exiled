@@ -34,6 +34,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 
             Exiled.Events.Handlers.Server.WaitingForPlayers += SpawnRoom;
             RoleAssigner.OnBeforePlayersSpawned += DespawnRoom;
+            LabApi.Events.Handlers.PlayerEvents.SearchedToy += LobbyActions.OnSearched;
         }
 
         public static void UnsubscribeEvents()
@@ -42,6 +43,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 
             Exiled.Events.Handlers.Server.WaitingForPlayers -= SpawnRoom;
             RoleAssigner.OnBeforePlayersSpawned -= DespawnRoom;
+            LabApi.Events.Handlers.PlayerEvents.SearchedToy -= LobbyActions.OnSearched;
             DespawnRoom();
         }
 
@@ -54,6 +56,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _room = Primitive.Create(PrimitiveType.Cube, Origin, null, Vector3.one, true);
             _room.Flags = AdminToys.PrimitiveFlags.None;
             LobbyRoomModel.Build(new LobbyBuilder(_room.Transform));
+            LobbyMusic.Start();
 
             RoundStart.singleton.transform.localScale = Vector3.zero;
             _loop = Timing.RunCoroutine(YouShallNoEscape());
@@ -67,6 +70,8 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             Timing.KillCoroutines(_loop);
             Timing.KillCoroutines(_counterLoop);
             Timing.KillCoroutines(_clean);
+            LobbyMusic.Stop();
+            LobbyActions.Buttons.Clear();
 
             foreach (Pickup pickup in _counterItems)
             {
