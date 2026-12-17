@@ -1,10 +1,12 @@
 ﻿using Achievements.Handlers;
+using AdminToys;
 using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Toys;
 using Exiled.API.Interfaces;
+using InventorySystem.Items;
 using KE.Utils.API;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using KruacentExiled.Map;
@@ -12,7 +14,6 @@ using KruacentExiled.Map.Surface.SupplyDrops.SupplyDropTimeModifier;
 using LabApi.Events.Handlers;
 using MEC;
 using PlayerRoles;
-using ProjectMER.Features.Extensions;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -84,10 +85,10 @@ namespace KruacentExiled.Map.Surface.SupplyDrops
         private static List<SupplyDrop> list = new List<SupplyDrop>();
         public static IReadOnlyCollection<Vector3> SpawnPositions = new List<Vector3>()
         {
-            new Vector3(-15,292,-39), //spawn chaos
-            new Vector3(40,301,-52), // above the central gate
-            new Vector3(138,295,-64), //behind mtf spawn at the unopenable gate
-            new Vector3(124,289,22) //escape
+            new Vector3(-18.6f, 294.6f, -58.4f),
+            new Vector3(5.5f, 298.4f, -31f),
+            new Vector3(21f, 301.1f, -21f),
+            new Vector3(-14f, 301.5f, 0.5f)
         };
         private HashSet<Primitive> primitives;
 
@@ -114,9 +115,9 @@ namespace KruacentExiled.Map.Surface.SupplyDrops
             Position = position;
             primitives = new HashSet<Primitive>();
             //Model
-            primitives.Add(Primitive.Create(PrimitiveType.Cube,position,null,Vector3.one,false));
+            primitives.Add(Primitive.Create(position: position, scale: Vector3.one, type: PrimitiveToyType.Cube, spawn: false));
             //radius of pickup
-            var pr = Primitive.Create(PrimitiveType.Sphere, Position, null, new Vector3(Radius, Radius, Radius), false, new Color(0, 1, 0, .30f));
+            var pr = Primitive.Create(position: Position, scale: new Vector3(Radius, Radius, Radius), type: PrimitiveToyType.Sphere, color: new Color(0, 1, 0, .30f), spawn: false);
             pr.Collidable = false;
             primitives.Add(pr);
 

@@ -1,4 +1,5 @@
 ﻿using Exiled.API.Features;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomItems.Commands;
 using KruacentExiled.Misc.Features.GamblingCoin.Interfaces;

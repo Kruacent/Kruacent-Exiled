@@ -2,6 +2,7 @@
 using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API.Features;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
@@ -49,7 +50,7 @@ namespace KruacentExiled.CustomItems.Items
                 new RoomSpawnPoint()
                 {
                     Room = RoomType.Lcz914,
-                    Offset = new UnityEngine.Vector3(1f, 0f, 1f),
+                    Offset = new UnityEngine.Vector3(1f, 0f, 3.5f),
                     Chance = 2
                 },
 

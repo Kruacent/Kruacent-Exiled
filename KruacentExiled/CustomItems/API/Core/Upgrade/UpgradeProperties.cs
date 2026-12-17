@@ -1,12 +1,4 @@
-﻿using Exiled.CustomItems.API.Features;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.ExceptionServices;
-using System.Text;
-using System.Threading.Tasks;
-using UnityEngine;
-using YamlDotNet.Core.Tokens;
+﻿using UnityEngine;
 
 namespace KruacentExiled.CustomItems.API.Core.Upgrade
 {

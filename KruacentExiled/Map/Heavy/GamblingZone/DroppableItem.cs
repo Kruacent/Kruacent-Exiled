@@ -2,6 +2,7 @@
 using UnityEngine;
 using ExiledItem = Exiled.API.Features.Items.Item;
 using Exiled.API.Features.Items;
+using InventorySystem.Items;
 
 namespace KruacentExiled.Map.Heavy.GamblingZone
 {

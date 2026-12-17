@@ -40,7 +40,11 @@ namespace KruacentExiled.Achievements
         private RoomType[] BlacklistedRooms = new RoomType[]
         {
             //too easy
-            RoomType.Surface,
+            RoomType.SurfaceExterior,
+            RoomType.SurfaceCassie,
+            RoomType.SurfaceGateA,
+            RoomType.SurfaceGateB,
+            RoomType.SurfaceGarage,
             RoomType.Hcz079,
             RoomType.HczNuke,
             

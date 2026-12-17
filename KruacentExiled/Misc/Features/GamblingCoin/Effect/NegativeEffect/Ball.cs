@@ -1,5 +1,6 @@
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
+using InventorySystem.Items;
 using InventorySystem.Items.ThrowableProjectiles;
 using KruacentExiled.Misc.Features.GamblingCoin.Interfaces;
 using UnityEngine;

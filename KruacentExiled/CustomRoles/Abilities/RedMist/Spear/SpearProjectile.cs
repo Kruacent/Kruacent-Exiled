@@ -43,7 +43,7 @@ namespace KruacentExiled.CustomRoles.Abilities.RedMist.Spear
         private static readonly Vector3 SizeProjectile = new Vector3(1,.2f,.2f);
         public static SpearProjectile Create(Player player, Vector3 direction)
         {
-            var prim = Primitive.Create(player.Position, null, SizeProjectile, false);
+            var prim = Primitive.Create(position: player.Position, scale: SizeProjectile, spawn: false);
             prim.MovementSmoothing = 0;
             prim.Collidable = false;
             prim.Spawn();

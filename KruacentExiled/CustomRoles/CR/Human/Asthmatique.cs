@@ -4,6 +4,7 @@ using Exiled.API.Features.Attributes;
 using Exiled.API.Features.Pickups;
 using Exiled.CustomRoles.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using MEC;

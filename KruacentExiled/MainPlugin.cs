@@ -4,6 +4,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Interfaces;
 using HarmonyLib;
+using InventorySystem.Items;
 using KE.Utils.API;
 using KE.Utils.API.Features;
 using KruacentExiled.Audio;

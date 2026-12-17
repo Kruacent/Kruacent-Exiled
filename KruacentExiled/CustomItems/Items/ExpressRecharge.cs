@@ -3,6 +3,7 @@ using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using InventorySystem.Items.Usables;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomItems.API.Enum;

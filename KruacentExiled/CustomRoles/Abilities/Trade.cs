@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Items;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KE.Utils.API.GifAnimator;
 using KruacentExiled.CustomItems.API.Features;

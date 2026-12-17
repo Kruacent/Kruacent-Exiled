@@ -1,4 +1,5 @@
-﻿using Exiled.API.Enums;
+﻿using AdminToys;
+using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Toys;
 using Exiled.API.Interfaces;
@@ -7,7 +8,6 @@ using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Sounds;
 using KruacentExiled.CustomItems.API.Interface;
 using MEC;
-using ProjectMER.Commands.Modifying.Position;
 using UnityEngine;
 using static PlayerList;
 
@@ -39,7 +39,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
 
 
-            Primitive wall = Primitive.Create(PrimitiveType.Cube, spawnPos, rotat, new Vector3(4, 4, 0.2f), true);
+            Primitive wall = Primitive.Create(position: spawnPos, rotation: Quaternion.Euler(rotat), scale: new Vector3(4, 4, 0.2f), type: PrimitiveToyType.Cube);
 
             KruacentExiled.MainPlugin.AudioHandler.Play(Player.List, Audio.SoundType.Noise, "lego", wall.GameObject, 10f);
             wall.Collidable = true;

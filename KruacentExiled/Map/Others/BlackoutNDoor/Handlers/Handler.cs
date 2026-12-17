@@ -187,7 +187,7 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor.Handlers
                 string message = mapEvent.Cassie + " " + ZoneTypeToCassie(zone) + " " + MainPlugin.Translations.End;
                 string translate = mapEvent.CassieTranslated + " " + ZoneTypeToCassieTranslated(zone) + " " + MainPlugin.Translations.End;
                 float yap = Exiled.API.Features.Cassie.CalculateDuration(message);
-                Exiled.API.Features.Cassie.MessageTranslated(message, translate,false,false,true);
+                Exiled.API.Features.Cassie.MessageTranslated(message, translate, false, false);
                 
 
                 Timing.CallDelayed(5 + yap, delegate

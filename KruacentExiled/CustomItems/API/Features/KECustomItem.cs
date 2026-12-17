@@ -9,6 +9,7 @@ using Exiled.CustomItems.API.EventArgs;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.Feeds;
 using KE.Utils.API.Features;
@@ -518,16 +519,7 @@ namespace KruacentExiled.CustomItems.API.Features
             }
         }
 
-//obselete warning
-#pragma warning disable CS0618
-#pragma warning disable CS0672
-        protected sealed override void OnDropping(DroppingItemEventArgs ev)
-        {
-            base.OnDropping(ev);
-        }
 
-#pragma warning restore CS0618
-#pragma warning restore CS0672
         public static void RegisterItems(Assembly assembly = null)
         {
             IEnumerable<KECustomItem> items = KE.Utils.API.ReflectionHelper.GetObjects<KECustomItem>(assembly);

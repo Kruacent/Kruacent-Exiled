@@ -1,4 +1,5 @@
-﻿using Exiled.API.Extensions;
+﻿using AdminToys;
+using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Doors;
 using Exiled.API.Features.Items;
@@ -54,7 +55,7 @@ namespace KruacentExiled.Map.Heavy.GamblingZone
             Exiled.Events.Handlers.Player.DroppedItem += OnDropped;
             if (MainPlugin.Instance.Config.Debug)
             {
-                var p = Primitive.Create(PrimitiveType.Cube, _position, null, _scale);
+                var p = Primitive.Create(position: _position, scale: _scale, type: PrimitiveToyType.Cube);
                 p.Collidable = false;
             }
         }

@@ -2,6 +2,7 @@
 using Exiled.API.Features.Pickups;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Interface;
 using MEC;
 using System.ComponentModel;

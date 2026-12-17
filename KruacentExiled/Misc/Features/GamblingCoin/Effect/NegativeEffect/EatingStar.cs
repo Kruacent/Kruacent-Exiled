@@ -116,7 +116,7 @@ namespace KruacentExiled.Misc.Features.GamblingCoin.Effect.NegativeEffect
                     clips.Add(clip);
                 }
 
-                Light light = Light.Create(player.Position, null, null, true, UnityEngine.Color.blue);
+                Light light = Light.Create(position: player.Position, color: UnityEngine.Color.blue);
                 light.Transform.parent = player.GameObject.transform;
                 light.MovementSmoothing = 0;
                 this.light = light;

@@ -1,13 +1,13 @@
 ﻿using Exiled.API.Extensions;
 using Exiled.API.Interfaces;
 using HarmonyLib;
+using InventorySystem.Items;
 using KruacentExiled.Map.Heavy;
 using KruacentExiled.Map.Heavy.GamblingZone;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;
 using KruacentExiled.Map.Surface.ElevatorGateA;
 using KruacentExiled.Map.Surface.SupplyDrops;
 using PlayerRoles;
-using ProjectMER.Features;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -54,7 +54,6 @@ namespace KruacentExiled.Map
 
         private void OnWaitingForPlayers()
         {
-            PrefabManager.RegisterPrefabs();
             BulkDoor049.Create();
             CustomElevatorGateA.Create();
         }

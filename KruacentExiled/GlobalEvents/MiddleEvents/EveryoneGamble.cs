@@ -2,6 +2,7 @@
 using Exiled.API.Features.Pickups;
 using GlobalEventFramework.API.Features;
 using GlobalEventFramework.API.Interfaces;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using MEC;
 using System.Collections.Generic;

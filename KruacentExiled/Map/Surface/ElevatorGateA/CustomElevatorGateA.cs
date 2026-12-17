@@ -1,4 +1,5 @@
-﻿using Exiled.API.Extensions;
+﻿using AdminToys;
+using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Toys;
 using KE.Utils.API.Features;
@@ -51,7 +52,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
             CreatePrimitives();
 
             CreateModels();
-            step = Primitive.Create(PrimitiveType.Cube, new Vector3(18.4f, 300.35f, -49.27f),null,new Vector3(2,.5f,1f));
+            step = Primitive.Create(position: new Vector3(18.4f, 300.35f, -49.27f), scale: new Vector3(2,.5f,1f), type: PrimitiveToyType.Cube);
 
 
             model.SendingElevator += SendingElevator;
@@ -80,13 +81,13 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
             Vector3 killerPos = new Vector3(18.24f, 255.65f, -46.07f);
             Vector3 postop = new Vector3(19.92f, 299.97f, -48.95f);
             Vector3 posbot = new Vector3(15.62f, 290.65f, -45.19f);
-            prim = Primitive.Create(pos, null, Vector3.one * Scale);
+            prim = Primitive.Create(position: pos, scale: Vector3.one * Scale);
             prim.Flags = AdminToys.PrimitiveFlags.None;
             prim.MovementSmoothing = 0;
-            primtop = Primitive.Create(postop, null, Vector3.one * Scale);
+            primtop = Primitive.Create(position: postop, scale: Vector3.one * Scale);
             primtop.Flags = AdminToys.PrimitiveFlags.None;
 
-            primbottom = Primitive.Create(posbot, null, Vector3.one * Scale);
+            primbottom = Primitive.Create(position: posbot, scale: Vector3.one * Scale);
             primbottom.Flags = AdminToys.PrimitiveFlags.None;
 
 
@@ -99,7 +100,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
             killer.GetComponent<BoxCollider>().isTrigger = true;
             killer.AddComponent<PitKiller>();
 
-            helpPlatform = Primitive.Create(PrimitiveType.Cube, killerPos, null, new Vector3(50, 1, 50), false);
+            helpPlatform = Primitive.Create(position: killerPos, scale: new Vector3(50, 1, 50), type: PrimitiveToyType.Cube, spawn: false);
             helpPlatform.Flags = AdminToys.PrimitiveFlags.Visible | AdminToys.PrimitiveFlags.Collidable;
             helpPlatform.Spawn();
         }

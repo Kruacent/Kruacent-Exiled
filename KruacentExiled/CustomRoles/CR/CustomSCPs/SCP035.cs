@@ -9,6 +9,7 @@ using Exiled.Events.EventArgs.Scp096;
 using Exiled.Events.EventArgs.Scp1509;
 using Exiled.Events.EventArgs.Scp173;
 using HintServiceMeow.Core.Models.Arguments;
+using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.DisplayMeow.Placements;
@@ -112,9 +113,15 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
         // 035 can't be damaged much by these
         public HashSet<DamageType> BlacklistedDamage = new HashSet<DamageType>()
         {
-            DamageType.Jailbird,
-            DamageType.ParticleDisruptor,
-            DamageType.MicroHid
+            DamageType.JailbirdOther,
+            DamageType.JailbirdCharged,
+            DamageType.JailbirdSwing,
+            DamageType.ParticleDisruptorOther,
+            DamageType.ParticleDisruptorSingleShot,
+            DamageType.ParticleDisruptorRapidShot,
+            DamageType.MicroHidPrimaryFire,
+            DamageType.MicroHidChargeFire,
+            DamageType.MicroHidBrokenFire
         };
 
         protected override void SubscribeEvents()

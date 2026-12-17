@@ -5,6 +5,7 @@ using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Item;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using InventorySystem.Items.Jailbird;
 using KE.Utils.API.Features;
 using KruacentExiled.Audio;

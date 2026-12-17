@@ -72,7 +72,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
                     var rotation = Quaternion.LookRotation(direction) * Quaternion.Euler(90, 0, 0);
 
-                    var laser = Primitive.Create(PrimitiveType.Cylinder, PrimitiveFlags.Visible, laserPos, rotation.eulerAngles, scale, true, lineColor);
+                    var laser = Primitive.Create(position: laserPos, rotation: rotation, scale: scale, type: PrimitiveToyType.Cylinder, flags: PrimitiveFlags.Visible, color: lineColor);
 
                     Timing.CallDelayed(Duration, laser.Destroy);
                 }

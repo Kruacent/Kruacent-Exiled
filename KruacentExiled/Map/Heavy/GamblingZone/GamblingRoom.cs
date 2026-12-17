@@ -1,8 +1,10 @@
-﻿using Exiled.API.Features;
+﻿using AdminToys;
+using Exiled.API.Features;
 using Exiled.API.Features.Doors;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Toys;
 using Exiled.Events.EventArgs.Server;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using KruacentExiled.Map;
 using KruacentExiled.Map.Heavy.GamblingZone.Events.EventArgs;
@@ -96,11 +98,11 @@ namespace KruacentExiled.Map.Heavy.GamblingZone
 
             _model = new HashSet<Primitive>()
             {
-                Primitive.Create(PrimitiveType.Cube,positionWithOffset , null,new Vector3(1,.8f,1),true,Color.black),
-                Primitive.Create(PrimitiveType.Cube,positionWithOffset + Vector3.forward/2,null, Vector3.right+width,true,Color.white),
-                Primitive.Create(PrimitiveType.Cube,positionWithOffset + Vector3.back/2, null, Vector3.right+width,true,Color.white),
-                Primitive.Create(PrimitiveType.Cube,positionWithOffset + Vector3.right/2, null, Vector3.forward+width,true,Color.white),
-                Primitive.Create(PrimitiveType.Cube,positionWithOffset + Vector3.left/2, null, Vector3.forward+width,true,Color.white),
+                Primitive.Create(position: positionWithOffset, scale: new Vector3(1,.8f,1), type: PrimitiveToyType.Cube, color: Color.black),
+                Primitive.Create(position: positionWithOffset + Vector3.forward/2, scale: Vector3.right+width, type: PrimitiveToyType.Cube, color: Color.white),
+                Primitive.Create(position: positionWithOffset + Vector3.back/2, scale: Vector3.right+width, type: PrimitiveToyType.Cube, color: Color.white),
+                Primitive.Create(position: positionWithOffset + Vector3.right/2, scale: Vector3.forward+width, type: PrimitiveToyType.Cube, color: Color.white),
+                Primitive.Create(position: positionWithOffset + Vector3.left/2, scale: Vector3.forward+width, type: PrimitiveToyType.Cube, color: Color.white),
 
             };
             foreach (Primitive p in _model)

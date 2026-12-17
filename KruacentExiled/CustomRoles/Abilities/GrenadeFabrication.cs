@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Pickups;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.API.Features;
 using System.Collections.Generic;
 

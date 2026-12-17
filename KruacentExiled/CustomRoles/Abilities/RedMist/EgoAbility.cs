@@ -1,4 +1,5 @@
 ﻿using Exiled.API.Features;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.API.Features.Abilities;
 using KruacentExiled.CustomRoles.API.Interfaces.Ability;
 using KruacentExiled.CustomRoles.CR.MTF.RedMist;

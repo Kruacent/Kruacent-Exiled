@@ -1,4 +1,5 @@
-﻿using KruacentExiled.CustomRoles.API.Features;
+﻿using InventorySystem.Items;
+using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using PlayerRoles;
 using System.Collections.Generic;

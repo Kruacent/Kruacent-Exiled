@@ -2,6 +2,7 @@
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Core.Models;
 using KruacentExiled.CustomItems.API.Core.Upgrade;
 using KruacentExiled.CustomItems.API.Enum;

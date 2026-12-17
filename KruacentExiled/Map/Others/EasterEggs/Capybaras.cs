@@ -18,7 +18,7 @@ namespace KruacentExiled.Map.Others.EasterEggs
     internal class Capybaras : IUsingEvents
     { 
         private HashSet<SpinnyBaras> _spinnyBaras = new HashSet<SpinnyBaras>();
-        public readonly Vector3 _capy1 = new Vector3(129, 293, 18);
+        public readonly Vector3 _capy1 = new Vector3(-25f, 297.7f, -61f);
 
         public void SubscribeEvents()
         {

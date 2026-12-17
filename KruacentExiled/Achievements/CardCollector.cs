@@ -1,4 +1,5 @@
 ﻿using Exiled.CustomItems.API.Features;
+using InventorySystem.Items;
 using KE.Utils.API.Interfaces;
 using ServerAchievementFramework.API.Feature;
 using System.Collections.Generic;

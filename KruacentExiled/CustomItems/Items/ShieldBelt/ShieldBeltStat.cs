@@ -5,9 +5,6 @@ using Exiled.API.Features.Toys;
 using KE.Utils.API.Features.Models;
 using KruacentExiled.Audio;
 using Mirror;
-using ProjectMER.Commands.Modifying.Position;
-using ProjectMER.Commands.Modifying.Rotation;
-using ProjectMER.Commands.Modifying.Scale;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -161,7 +158,7 @@ namespace KruacentExiled.CustomItems.Items.ShieldBelt
 
         private Primitive CreatePrimitive(Player player)
         {
-            Primitive prim = Primitive.Create(null, null, null, false);
+            Primitive prim = Primitive.Create(spawn: false);
             prim.Collidable = false;
             prim.Visible = true;
             prim.Transform.parent = player.ReferenceHub.transform;

@@ -4,6 +4,7 @@ using Exiled.API.Features.Spawn;
 using Exiled.Events.Commands.Reload;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomItems.API.Core.Models;
 using KruacentExiled.CustomItems.API.Enum;

@@ -7,6 +7,7 @@ using Exiled.API.Features.Toys;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.Events.EventArgs.Pacifist;
@@ -117,7 +118,7 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
 
         private void SpawnLootBox(Vector3 pos, Player owner)
         {
-            Primitive box = Primitive.Create(PrimitiveType.Cube, pos + Vector3.up * 0.5f, Vector3.zero, new Vector3(0.5f, 0.5f, 0.5f), true);
+            Primitive box = Primitive.Create(position: pos + Vector3.up * 0.5f, scale: new Vector3(0.5f, 0.5f, 0.5f), type: PrimitiveToyType.Cube);
             box.Color = Color.black;
             box.Flags = PrimitiveFlags.Visible;
             Timing.RunCoroutine(LootBoxAnimation(box, owner));
@@ -125,7 +126,7 @@ namespace KruacentExiled.CustomRoles.CR.ChaosInsurgency
 
         private IEnumerator<float> LootBoxAnimation(Primitive box, Player p)
         {
-            Exiled.API.Features.Toys.Light boxLight = Exiled.API.Features.Toys.Light.Create(box.Position + Vector3.up * 0.5f, Vector3.zero, Vector3.one, true);
+            Exiled.API.Features.Toys.Light boxLight = Exiled.API.Features.Toys.Light.Create(position: box.Position + Vector3.up * 0.5f, scale: Vector3.one);
             boxLight.Intensity = 40f;
             boxLight.Range = 8f;
 

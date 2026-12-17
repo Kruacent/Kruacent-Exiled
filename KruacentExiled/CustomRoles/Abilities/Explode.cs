@@ -2,6 +2,7 @@
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups.Projectiles;
 using Exiled.API.Features.Pools;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KE.Utils.API.GifAnimator;
 using KruacentExiled.CustomItems.API.Events;

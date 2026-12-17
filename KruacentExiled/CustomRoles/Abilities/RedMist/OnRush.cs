@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.DamageHandlers;
+using InventorySystem.Items;
 using InventorySystem.Items.MicroHID.Modules;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles;

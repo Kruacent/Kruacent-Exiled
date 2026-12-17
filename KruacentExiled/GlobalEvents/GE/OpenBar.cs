@@ -24,7 +24,7 @@ namespace KruacentExiled.GlobalEvents.GE
 
         public static readonly HashSet<DoorType> DoorsToMaybeUnlock = new HashSet<DoorType>()
         {
-            DoorType.HczArmory, DoorType.HIDChamber,DoorType.Intercom,DoorType.Scp049Armory,DoorType.Scp096,DoorType.Scp106Primary,DoorType.Scp106Secondary,DoorType.Scp330,DoorType.Scp914Gate
+            DoorType.HczArmory, DoorType.HIDChamber,DoorType.Intercom,DoorType.Scp049Armory,DoorType.Scp096,DoorType.Scp106Primary,DoorType.Scp106Secondary,DoorType.Scp330,DoorType.Lcz914Up
         };
 
         private IEnumerable<Door> doorsLocked;
@@ -37,6 +37,10 @@ namespace KruacentExiled.GlobalEvents.GE
             for (int i = 0; i < NbAdditionalDoor; i++)
             {
                 result.Add(door.PullRandomItem());
+            }
+            if (result.Contains(DoorType.Lcz914Up))
+            {
+                result.Add(DoorType.Lcz914Down);
             }
             result.AddRange(DoorsToUnlock);
 

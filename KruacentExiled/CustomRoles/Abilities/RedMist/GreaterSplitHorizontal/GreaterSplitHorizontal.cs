@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Scp1509;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.CR.MTF.RedMist;
 using System.Collections.Generic;

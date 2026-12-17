@@ -5,6 +5,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.DisplayMeow.Placements;
 using KruacentExiled.CustomItems.API.Enum;

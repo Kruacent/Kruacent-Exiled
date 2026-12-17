@@ -5,6 +5,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups.Projectiles;
 using Exiled.API.Features.Toys;
 using Exiled.CustomRoles.API.Features;
+using InventorySystem.Items;
 using KE.Utils.API.GifAnimator;
 using KruacentExiled.CustomRoles;
 using KruacentExiled.CustomRoles.API.Features;
@@ -67,7 +68,7 @@ namespace KruacentExiled.CustomRoles.Abilities
                 return false;
             }
             
-            var l = Light.Create(target, null, null, true, Color.red);
+            var l = Light.Create(position: target, color: Color.red);
 
             ExplosiveGrenade grenade = (ExplosiveGrenade)Item.Create(ItemType.GrenadeHE, player);
             grenade.ScpDamageMultiplier = 1;

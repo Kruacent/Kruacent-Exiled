@@ -1,5 +1,4 @@
 ﻿using AdminToys;
-using Exiled.API.Features;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using Exiled.CustomItems.API.Features;
@@ -67,8 +66,7 @@ namespace KruacentExiled.CustomItems.API.Core.Models
 
 
             Transform parent = pickup.Transform;
-            Primitive prim = Primitive.Create(null, null, null, false);
-            prim.Flags = PrimitiveFlags.None;
+            Primitive prim = Primitive.Create(null, null, null, null, PrimitiveToyType.Sphere, PrimitiveFlags.None, null, false);
 
             prim.Transform.parent = parent;
 

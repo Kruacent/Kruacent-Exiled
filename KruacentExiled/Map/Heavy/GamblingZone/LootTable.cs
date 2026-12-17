@@ -2,6 +2,7 @@
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Pools;
+using InventorySystem.Items;
 using System;
 using System.Collections.Generic;
 using System.Linq;

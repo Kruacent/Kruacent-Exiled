@@ -98,7 +98,7 @@ namespace KruacentExiled.CustomItems.API.Features
         {
 
 
-            if (Check(ev.Pickup))
+            if (Check(ev.Grenade))
             {
                 if (ev.Projectile is TimeGrenadeProjectile timeGrenadeProjectile)
                 {
@@ -108,7 +108,7 @@ namespace KruacentExiled.CustomItems.API.Features
                 OnChangedIntoGrenade(ev);
                 if (ExplodeOnCollision)
                 {
-                    ev.Projectile.GameObject.AddComponent<CollisionHandler>().Init((ev.Pickup.PreviousOwner ?? Server.Host).GameObject, ev.Projectile.Base);
+                    ev.Projectile.GameObject.AddComponent<CollisionHandler>().Init((ev.Grenade.PreviousOwner ?? Server.Host).GameObject, ev.Projectile.Base);
                 }
             }
 

@@ -3,6 +3,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using Exiled.API.Interfaces;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 using KruacentExiled.Commands.DebugCommands.RoomCustomPoints;
 using System;
@@ -235,7 +236,7 @@ namespace KruacentExiled.CustomSpawnPoint.Spawned
         private Primitive CreatePrimitive()
         {
 
-            Primitive result = Primitive.Create(Position, Rotation.eulerAngles, Vector3.one * .1f, false, DebugColor);
+            Primitive result = Primitive.Create(position: Position, rotation: Rotation, scale: Vector3.one * .1f, color: DebugColor, spawn: false);
 
             result.Collidable = false;
 

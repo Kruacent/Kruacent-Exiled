@@ -4,10 +4,11 @@ using Exiled.API.Features.Doors;
 using Interactables.Interobjects.DoorUtils;
 using KE.Utils.API.Map;
 using MEC;
-using System;
+using Mirror;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 namespace KruacentExiled.Map.Heavy
 {
@@ -30,7 +31,12 @@ namespace KruacentExiled.Map.Heavy
 
 
 
-            door = StructureSpawner.SpawnDoor(ProjectMER.Features.Enums.DoorType.HeavyBulkDoor, worldpos, room.Rotation * rot , Vector3.one,ZoneType.HeavyContainment);
+            door = SpawnBulkDoor(worldpos, room.Rotation * rot);
+            if (door == null)
+            {
+                Log.Error("Couldn't spawn the 049 bulk door : the prefab doesn't exist");
+                return;
+            }
 
 
             door.OnStateChanged += Door_OnStateChanged;
@@ -41,6 +47,33 @@ namespace KruacentExiled.Map.Heavy
             
             Log.Debug("spawn 049 bulk door at "+ worldpos);
         }
+
+        private static DoorVariant SpawnBulkDoor(Vector3 position, Quaternion rotation)
+        {
+            DoorVariant spawned = PrefabHelper.Spawn<DoorVariant>(PrefabType.HCZBulkDoor, position, rotation, false);
+            if (spawned == null) return null;
+
+            if (spawned.TryGetComponent(out DoorRandomInitialStateExtension randomState))
+            {
+                Object.Destroy(randomState);
+            }
+
+            spawned.NetworkTargetState = false;
+            spawned.ServerChangeLock(DoorLockReason.SpecialDoorFeature, false);
+            spawned.RequiredPermissions = new DoorPermissionsPolicy(DoorPermissionFlags.None, false);
+
+            NetworkServer.Spawn(spawned.gameObject);
+
+            if (!StructureSpawner.AdditionalDoors.TryGetValue(ZoneType.HeavyContainment, out HashSet<DoorVariant> doors))
+            {
+                doors = new HashSet<DoorVariant>();
+                StructureSpawner.AdditionalDoors.Add(ZoneType.HeavyContainment, doors);
+            }
+            doors.Add(spawned);
+
+            return spawned;
+        }
+
         private static CoroutineHandle handle;
         private static void DoorVariant_OnInstanceRemoved(DoorVariant obj)
         {

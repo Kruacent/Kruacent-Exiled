@@ -31,7 +31,7 @@ namespace KruacentExiled.CustomItems
 
             if(p != null)
             {
-                Primitive prim = Primitive.Create(p.Position, null, Vector3.one, false);
+                Primitive prim = Primitive.Create(position: p.Position, scale: Vector3.one, spawn: false);
                 prim.Collidable = false;
                 prim.Visible = false;
                 prim.Spawn();

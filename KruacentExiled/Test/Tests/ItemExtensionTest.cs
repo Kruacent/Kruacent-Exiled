@@ -1,4 +1,5 @@
 ﻿using Exiled.API.Features;
+using InventorySystem.Items;
 using KruacentExiled.Extensions;
 using KruacentExiled.Test.Attributes;
 using System;
