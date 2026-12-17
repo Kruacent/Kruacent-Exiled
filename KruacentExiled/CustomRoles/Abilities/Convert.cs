@@ -224,7 +224,7 @@ namespace KruacentExiled.CustomRoles.Abilities
                 Vector3 scale = bounds.size;
                 Vector3 center = bounds.center;
 
-                primitive = new ClientSidePrimitive(center, Quaternion.identity, scale, PrimitiveType.Cube, color, AdminToys.PrimitiveFlags.Visible, Player, false);
+                primitive = new ClientSidePrimitive(center, Quaternion.identity, scale, AdminToys.PrimitiveToyType.Cube, color, AdminToys.PrimitiveFlags.Visible, Player, false);
                 primitive.SpawnClientPrimitive();
                 lastpositions.Add(primitive, primitive.Position);
                 primitives.Add(collider, primitive);

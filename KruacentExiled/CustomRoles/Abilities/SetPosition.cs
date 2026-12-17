@@ -115,7 +115,7 @@ namespace KruacentExiled.CustomRoles.Abilities
             {
                 Position = position;
                 Player = player;
-                _clientSidePrimitive = new ClientPrimitives.ClientSidePrimitive(Position, Quaternion.identity, Vector3.one * .1f, PrimitiveType.Sphere, Color.magenta, AdminToys.PrimitiveFlags.Visible, player);
+                _clientSidePrimitive = new ClientPrimitives.ClientSidePrimitive(Position, Quaternion.identity, Vector3.one * .1f, AdminToys.PrimitiveToyType.Sphere, Color.magenta, AdminToys.PrimitiveFlags.Visible, player);
                 _clientSidePrimitive.SpawnClientPrimitive();
                 handle = Timing.RunCoroutine(CheckPosition());
                 SelectedTarget.Add(Player, this);

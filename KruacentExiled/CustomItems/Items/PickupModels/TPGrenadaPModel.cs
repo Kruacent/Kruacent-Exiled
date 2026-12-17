@@ -25,7 +25,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var bottomSupport = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, -1f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1f, 0.25f, 1f),
@@ -34,7 +34,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var topSupport = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1f, 0.25f, 1f),
@@ -50,7 +50,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var pillar1 = CreatePrimitive(
             pillars.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(-0.4f, 0f, 0.4f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1f, 0.1f),
@@ -59,7 +59,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var pillar2 = CreatePrimitive(
             pillars.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0.4f, 0f, 0.4f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1f, 0.1f),
@@ -68,7 +68,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var pillar3 = CreatePrimitive(
             pillars.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0.4f, 0f, -0.4f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1f, 0.1f),
@@ -77,7 +77,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var pillar4 = CreatePrimitive(
             pillars.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(-0.4f, 0f, -0.4f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1f, 0.1f),
@@ -86,7 +86,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var centralPillar = CreatePrimitive(
             pillars.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.3f, 0.8f, 0.3f),
@@ -95,7 +95,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var glass = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1f, 1.75f, 1f),
@@ -104,7 +104,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var innerglass = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.7f, 1f, 0.7f),
@@ -154,7 +154,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var topbase = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0.9f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.9f, 0.1f, 0.9f),
@@ -163,7 +163,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var botbase = CreatePrimitive(
             Tpgrenada.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, -0.9f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.9f, 0.1f, 0.9f),

@@ -20,7 +20,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
             // This code was auto-generated
             var panel = CreatePrimitive(
                 parent,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 0f, 0f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -30,7 +30,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var poteau = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0.757f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.15f, 1.3f, 0.15f),
@@ -39,7 +39,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var panneau = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1.397f, 0f),
             new Quaternion(0.3775984f, 0f, 0f, 0.9259695f),
             new Vector3(1f, 1f, 0.15f),
@@ -48,7 +48,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             button = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1.419f, 0f),
             new Quaternion(0.3775984f, 0f, 0f, 0.9259695f),
             new Vector3(0.8f, 0.8f, 0.15f),

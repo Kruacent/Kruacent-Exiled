@@ -25,7 +25,7 @@ namespace KruacentExiled.Commands.DebugCommands.ClientPrimitives
         {
             Player player = Player.Get(sender);
 
-            Primitive = new ClientSidePrimitive(player.Position,Quaternion.identity,Vector3.one,PrimitiveType.Cube,Color.blue,AdminToys.PrimitiveFlags.Visible,player);
+            Primitive = new ClientSidePrimitive(player.Position,Quaternion.identity,Vector3.one,AdminToys.PrimitiveToyType.Cube,Color.blue,AdminToys.PrimitiveFlags.Visible,player);
 
             Primitive.SpawnClientPrimitive();
 

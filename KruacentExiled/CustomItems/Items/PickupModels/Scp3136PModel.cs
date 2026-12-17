@@ -20,7 +20,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
 
 
-            Primitive land = AdminToy.Get<Primitive>(CreatePrimitive(parent, PrimitiveType.Cube, Vector3.up * -0.035f,Quaternion.identity,Vector3.one,new Color32()));
+            Primitive land = AdminToy.Get<Primitive>(CreatePrimitive(parent, AdminToys.PrimitiveToyType.Cube, Vector3.up * -0.035f,Quaternion.identity,Vector3.one,new Color32()));
             land.Flags = AdminToys.PrimitiveFlags.None;
 
 

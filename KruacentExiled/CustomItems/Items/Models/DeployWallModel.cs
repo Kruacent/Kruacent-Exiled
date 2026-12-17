@@ -53,7 +53,7 @@ namespace KE.Items.Items.Models
             Vector3 spawnPos = pos + forward * distance;
             Vector3 rotat = new Vector3(0, rotation.eulerAngles.y, 0);
 
-            Primitive wall = Primitive.Create(PrimitiveType.Cube, spawnPos, rotat, new Vector3(4, 4, 0.2f), true);
+            Primitive wall = Primitive.Create(AdminToys.PrimitiveToyType.Cube, spawnPos, rotat, new Vector3(4, 4, 0.2f), true);
             wall.Collidable = true;
             wall.Visible = true;
 

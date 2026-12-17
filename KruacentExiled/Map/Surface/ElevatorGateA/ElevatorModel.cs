@@ -21,7 +21,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var ElevatorCabin = CreatePrimitive(
                 parent,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 0f, 0f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -32,7 +32,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var panel = CreatePrimitive(
                 ElevatorCabin.transform,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 0f, 1.663f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -43,7 +43,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var poteau = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0.757f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.15f, 1.3f, 0.15f),
@@ -54,7 +54,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var panneau = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1.397f, 0f),
             new Quaternion(0.3775984f, 0f, 0f, 0.9259695f),
             new Vector3(1f, 1f, 0.15f),
@@ -65,7 +65,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             button = CreatePrimitive(
             panel.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1.419f, 0f),
             new Quaternion(0.3775984f, 0f, 0f, 0.9259695f),
             new Vector3(0.8f, 0.8f, 0.15f),
@@ -84,7 +84,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var top = CreatePrimitive(
                 ElevatorCabin.transform,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 5f, 0f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -94,7 +94,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var right = CreatePrimitive(
             top.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(1.666667f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.666667f, 0.2f, 5f),
@@ -105,7 +105,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var left = CreatePrimitive(
             top.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-1.666667f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.666667f, 0.2f, 5f),
@@ -116,7 +116,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var up = CreatePrimitive(
             top.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0f, 1.666667f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.666667f, 0.2f, 1.666667f),
@@ -127,7 +127,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var down = CreatePrimitive(
             top.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0f, -1.666667f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.666667f, 0.2f, 1.666667f),
@@ -138,7 +138,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var Spot_Light = CreatePrimitive(
                 top.transform,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, -0.18f, 1.57f),
                 new Quaternion(0.7071068f, 0f, 0f, 0.7071068f),
                 new Vector3(1f, 1f, 1f),
@@ -148,7 +148,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var bottom = CreatePrimitive(
                 ElevatorCabin.transform,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 0f, 0f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -158,7 +158,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var floor = CreatePrimitive(
             bottom.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(5f, 0.2f, 5f),
@@ -169,7 +169,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fence = CreatePrimitive(
                 bottom.transform,
-                PrimitiveType.Sphere,
+                AdminToys.PrimitiveToyType.Sphere,
                 new Vector3(0f, 0f, 0f),
                 new Quaternion(0f, 0f, 0f, 1f),
                 new Vector3(1f, 1f, 1f),
@@ -179,7 +179,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar1 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 2.5f, -2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 4.9f, 0.1f),
@@ -190,7 +190,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar2 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 0.79f, -0.9f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -201,7 +201,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar3 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 0.79f, 0.9f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -212,7 +212,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar4 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 2.5f, 2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 4.9f, 0.1f),
@@ -223,7 +223,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar5 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(2.3f, 2.5f, -2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 4.9f, 0.1f),
@@ -234,7 +234,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar6 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(2.3f, 0.79f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -245,7 +245,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar8 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(2.3f, 2.5f, 2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 4.9f, 0.1f),
@@ -256,7 +256,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar9 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 0.79f, 2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -267,7 +267,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar10 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-0.9f, 0.79f, -2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -278,7 +278,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var pillar11 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0.9f, 0.79f, -2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.1f, 1.4798f, 0.1f),
@@ -289,7 +289,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fenceback = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(0f, 1.439f, 2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(5f, 0.2f, 0.2f),
@@ -300,7 +300,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fenceright = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(2.3f, 1.439f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.2f, 0.2f, 5f),
@@ -311,7 +311,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fenceleft1 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 1.439f, 1.6f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.2f, 0.2f, 1.7f),
@@ -322,7 +322,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fenceleft2 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-2.3f, 1.439f, -1.6f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.2f, 0.2f, 1.7f),
@@ -333,7 +333,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fencefront1 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(1.6f, 1.439f, -2.35f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.7f, 0.2f, 0.2f),
@@ -344,7 +344,7 @@ namespace KruacentExiled.Map.Surface.ElevatorGateA
 
             var fencefront2 = CreatePrimitive(
             fence.transform,
-            PrimitiveType.Cube,
+            AdminToys.PrimitiveToyType.Cube,
             new Vector3(-1.6f, 1.439f, -2.3f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1.7f, 0.2f, 0.2f),

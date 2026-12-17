@@ -58,7 +58,7 @@ namespace KruacentExiled.ClientPrimitives
             }
         }
         public Vector3 Scale { get; private set; }
-        public PrimitiveType PrimitiveType { get; private set; }
+        public PrimitiveToyType PrimitiveType { get; private set; }
         public Color Color { get; private set; }
         public PrimitiveFlags PrimitiveFlags { get; private set; }
 
@@ -74,7 +74,7 @@ namespace KruacentExiled.ClientPrimitives
         public bool AutoResync { get; set; }
         
 
-        public ClientSidePrimitive(Vector3 position, Quaternion rotation, Vector3 scale, PrimitiveType primitiveType, Color color, PrimitiveFlags primitiveFlags,Player player,bool autoResync = true)
+        public ClientSidePrimitive(Vector3 position, Quaternion rotation, Vector3 scale, PrimitiveToyType primitiveType, Color color, PrimitiveFlags primitiveFlags,Player player,bool autoResync = true)
         {
 
             if(player == null || player.IsHost)

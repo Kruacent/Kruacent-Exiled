@@ -43,7 +43,7 @@ namespace KruacentExiled.CustomRoles.CR.MTF.Terroriste
             //prim.Transform.parent = _hub.transform;
             //prim.Transform.localPosition = Vector3.down / 3f + Vector3.back / 5f;
             //prim.Transform.localScale = new(.5f, 1, .5f);
-            //prim.Type = PrimitiveType.Cube;
+            //prim.Type = AdminToys.PrimitiveToyType.Cube;
             //prim.MovementSmoothing = 0;
             //prim.Spawn();
         }

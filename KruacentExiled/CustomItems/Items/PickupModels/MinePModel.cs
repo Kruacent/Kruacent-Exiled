@@ -34,7 +34,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var botomCylinder = CreatePrimitive(
             Mine.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(1f, 0.07f, 1f),
@@ -43,7 +43,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var middleCylinder = CreatePrimitive(
             Mine.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0.084f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.7f, 0.03f, 0.7f),
@@ -52,7 +52,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var topCylinder = CreatePrimitive(
             Mine.transform,
-            PrimitiveType.Cylinder,
+            AdminToys.PrimitiveToyType.Cylinder,
             new Vector3(0f, 0.121f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.6f, 0.03f, 0.6f),
@@ -61,7 +61,7 @@ namespace KruacentExiled.CustomItems.Items.PickupModels
 
             var light = CreatePrimitive(
             Mine.transform,
-            PrimitiveType.Sphere,
+            AdminToys.PrimitiveToyType.Sphere,
             new Vector3(0f, 0.135f, 0f),
             new Quaternion(0f, 0f, 0f, 1f),
             new Vector3(0.08f, 0.08f, 0.08f),

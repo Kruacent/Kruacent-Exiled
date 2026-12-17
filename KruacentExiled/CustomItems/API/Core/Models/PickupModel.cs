@@ -51,7 +51,7 @@ namespace KruacentExiled.CustomItems.API.Core.Models
 
         private Dictionary<Pickup, Primitive> PickupToParent;
 
-        protected override PrimitiveObjectToy CreatePrimitive(Transform parent, PrimitiveType type, Vector3 localPosition, Quaternion localRotation, Vector3 localScale, Color32 color, byte movementSmoothing = 0, bool collidable = false)
+        protected override PrimitiveObjectToy CreatePrimitive(Transform parent, PrimitiveToyType type, Vector3 localPosition, Quaternion localRotation, Vector3 localScale, Color32 color, byte movementSmoothing = 0, bool collidable = false)
         {
             return base.CreatePrimitive(parent, type, localPosition, localRotation, localScale, color, 0, false);
         }

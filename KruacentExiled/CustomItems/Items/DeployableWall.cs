@@ -199,7 +199,7 @@ namespace KruacentExiled.CustomItems.Items
             {
                 
                 Vector3 scale = new Vector3(4, 4, 0.2f);
-                primitive = new ClientSidePrimitive(hitPosition, rotation, scale, PrimitiveType.Cube, Color, AdminToys.PrimitiveFlags.Visible, Player,false);
+                primitive = new ClientSidePrimitive(hitPosition, rotation, scale, AdminToys.PrimitiveToyType.Cube, Color, AdminToys.PrimitiveFlags.Visible, Player,false);
                 primitive.SpawnClientPrimitive();
             }
             else
