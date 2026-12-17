@@ -23,7 +23,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             ItemType.SCP1509,
         };
 
-        public static Dictionary<string, float> CounterPool = new Dictionary<string, float>()
+        public static IReadOnlyDictionary<string, float> _counterPool = new Dictionary<string, float>()
         {
             { $"{ItemType.Ammo9x19}", 0 },
             { $"{ItemType.Ammo556x45}", 0 },

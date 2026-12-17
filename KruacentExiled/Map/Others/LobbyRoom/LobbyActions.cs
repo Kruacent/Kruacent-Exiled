@@ -7,11 +7,21 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 {
     internal static class LobbyActions
     {
-        public static readonly Dictionary<InteractableToy, string> Buttons = new Dictionary<InteractableToy, string>();
+        private static readonly Dictionary<InteractableToy, string> _buttons = new Dictionary<InteractableToy, string>();
+
+        public static void AddButton(InteractableToy toy, string name)
+        {
+            _buttons.Add(toy, name);
+        }
+
+        public static void ClearButton()
+        {
+            _buttons.Clear();
+        }
 
         public static void OnSearched(PlayerSearchedToyEventArgs ev)
         {
-            if (Buttons.TryGetValue(ev.Interactable, out string action))
+            if (_buttons.TryGetValue(ev.Interactable, out string action))
             {
                 Run(action, ev.Player);
             }

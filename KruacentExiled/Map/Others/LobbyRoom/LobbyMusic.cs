@@ -9,11 +9,16 @@ namespace KruacentExiled.Map.Others.LobbyRoom
     {
         private const string LobbySong = "ajoura";
         private const float MaxDistance = 30f;
-        private const float Volume = 0.4f;
+        private const float Volume = 10f;
 
-        public static readonly List<Vector3> Speakers = new List<Vector3>();
+        private static readonly List<Vector3> _speakers = new List<Vector3>();
         private static readonly List<AudioClipPlayback> _clips = new List<AudioClipPlayback>();
         private static bool _paused;
+
+        public static void AddSpeaker(Vector3 position)
+        {
+            _speakers.Add(position);
+        }
 
         public static void Start()
         {
@@ -33,7 +38,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
 
             _clips.Clear();
-            Speakers.Clear();
+            _speakers.Clear();
         }
 
         public static void Pause()
@@ -48,13 +53,12 @@ namespace KruacentExiled.Map.Others.LobbyRoom
 
         private static void OnVerified(VerifiedEventArgs ev)
         {
-            foreach (Vector3 position in Speakers)
+            foreach (Vector3 position in _speakers)
             {
                 AudioClipPlayback clip = AudioHandler.Instance.Play(ev.Player, SoundType.Music, LobbySong, position, MaxDistance);
                 _clips.Add(clip);
 
                 clip.Loop = true;
-                clip.Volume = Volume / Speakers.Count;
                 clip.ReadPosition = _clips[0].ReadPosition;
                 clip.IsPaused = _paused;
             }

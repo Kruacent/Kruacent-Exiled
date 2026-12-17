@@ -17,7 +17,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
     internal static class LobbyRoom
     {
         public static bool IsActivated => MainPlugin.Configs.CustomLobbyEnabled;
-        public static Vector3 Origin = new Vector3(130f, 1100f, -32f);
+        private static Vector3 _origin = new Vector3(130f, 1100f, -32f);
 
         private static Vector3 CounterStart = new Vector3(5.6f, 1.2f, -7.5f);
 
@@ -26,7 +26,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
         private static CoroutineHandle _loop;
         private static CoroutineHandle _counterLoop;
         private static CoroutineHandle _clean;
-        private static Pickup[] _counterItems = new Pickup[LobbyItemManager.CounterPool.Count];
+        private static Pickup[] _counterItems = new Pickup[LobbyItemManager._counterPool.Count];
 
         public static void SubscribeEvents()
         {
@@ -52,8 +52,8 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             DespawnRoom();
             KELog.Debug("lobby room spawned");
 
-            _waypoint = Waypoint.Create(null, Origin + LobbyRoomModel.RoomCenter, Quaternion.identity, new Vector3(90f, 60f, 90f), 0f, false, true);
-            _room = Primitive.Create(PrimitiveType.Cube, Origin, null, Vector3.one, true);
+            _waypoint = Waypoint.Create(null, _origin + LobbyRoomModel.RoomCenter, Quaternion.identity, new Vector3(90f, 60f, 90f), 0f, false, true);
+            _room = Primitive.Create(PrimitiveType.Cube, _origin, null, Vector3.one, true);
             _room.Flags = AdminToys.PrimitiveFlags.None;
             LobbyRoomModel.Build(new LobbyBuilder(_room.Transform));
             LobbyMusic.Start();
@@ -71,7 +71,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             Timing.KillCoroutines(_counterLoop);
             Timing.KillCoroutines(_clean);
             LobbyMusic.Stop();
-            LobbyActions.Buttons.Clear();
+            LobbyActions.ClearButton();
 
             foreach (Pickup pickup in _counterItems)
             {
@@ -116,7 +116,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
         {
             foreach (Ragdoll ragdoll in Ragdoll.List.ToList())
             {
-                if (ragdoll.Base != null && Vector3.Distance(ragdoll.Position, Origin) < 50f)
+                if (ragdoll.Base != null && Vector3.Distance(ragdoll.Position, _origin) < 50f)
                 {
                     ragdoll.Destroy();
                 }
@@ -126,7 +126,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             {
                 if (_counterItems.Contains(pickup)) continue;
 
-                if (pickup.Base != null && Vector3.Distance(pickup.Position, Origin) < 50f)
+                if (pickup.Base != null && Vector3.Distance(pickup.Position, _origin) < 50f)
                 {
                     pickup.Destroy();
                 }
@@ -174,11 +174,11 @@ namespace KruacentExiled.Map.Others.LobbyRoom
                 yield return Timing.WaitForSeconds(0.2f);
 
                 int i = 0;
-                foreach (KeyValuePair<string, float> item in LobbyItemManager.CounterPool)
+                foreach (KeyValuePair<string, float> item in LobbyItemManager._counterPool)
                 {
                     if (_counterItems[i] == null || _counterItems[i].Base == null)
                     {
-                        Vector3 position = Origin + CounterStart + new Vector3(0f, 0.5f + item.Value, i * 0.8f);
+                        Vector3 position = _origin + CounterStart + new Vector3(0f, 0.5f + item.Value, i * 0.8f);
                         _counterItems[i] = item.Key.TrySpawnItem(position);
                     }
 

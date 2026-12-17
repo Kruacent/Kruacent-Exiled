@@ -79,12 +79,12 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             InteractableToy toy = InteractableToy.Create(position, Quaternion.Euler(rotation), size, _parent, false);
             toy.InteractionDuration = duration;
             toy.Spawn();
-            LobbyActions.Buttons.Add(toy, action);
+            LobbyActions.AddButton(toy, action);
         }
 
         public void Speaker(Vector3 position)
         {
-            LobbyMusic.Speakers.Add(_parent.TransformPoint(position));
+            LobbyMusic.AddSpeaker(_parent.TransformPoint(position));
         }
 
         private void SpawnGameObject(GameObject prefab, Vector3 position, float yaw)
