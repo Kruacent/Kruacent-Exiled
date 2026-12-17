@@ -1,4 +1,5 @@
 ﻿using Exiled.API.Enums;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.API.Features;
 using PlayerRoles;
 using System.Collections.Generic;

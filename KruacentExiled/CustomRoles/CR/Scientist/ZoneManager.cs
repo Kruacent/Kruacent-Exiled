@@ -6,6 +6,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
+using InventorySystem.Items;
 using InventorySystem.Items.Keycards;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.Events.EventArgs.ZoneManager;

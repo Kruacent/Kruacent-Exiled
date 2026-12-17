@@ -1,14 +1,7 @@
 ﻿using Exiled.API.Features;
 using HarmonyLib;
-using InventorySystem.Items.ThrowableProjectiles;
 using KE.Utils.API.Features;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using YamlDotNet.Core.Tokens;
 
 namespace KruacentExiled.Patches
 {

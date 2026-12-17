@@ -2,6 +2,7 @@
 using Exiled.API.Features.Spawn;
 using Exiled.API.Features.Toys;
 using Exiled.Events.EventArgs.Map;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Core.Upgrade;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
@@ -56,8 +57,8 @@ namespace KruacentExiled.CustomItems.Items.LeSoleil
 
         private void CastTheSun()
         {
-            Vector3 position = new Vector3(58.72f, 300, 20f);
-            Primitive prim = Primitive.Create(position, null, null, false);
+            Vector3 position = new Vector3(0f, 310f, -20f);
+            Primitive prim = Primitive.Create(position: position, spawn: false);
             prim.Flags = PrimitiveFlags.None;
 
             SoleilComp comp =prim.GameObject.AddComponent<SoleilComp>();

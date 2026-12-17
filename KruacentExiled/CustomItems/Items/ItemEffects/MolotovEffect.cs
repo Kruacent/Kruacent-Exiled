@@ -1,4 +1,5 @@
-﻿using Exiled.API.Enums;
+﻿using AdminToys;
+using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
@@ -6,6 +7,7 @@ using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.Audio;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
@@ -70,7 +72,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
             ActiveFireZones.Add(centerPos);
 
             Vector3 groundPos = centerPos - Vector3.up * 0.15f;
-            Primitive dangerZone = Primitive.Create(PrimitiveType.Cylinder, groundPos, Vector3.zero, new Vector3(Radius, 0.1f, Radius), true);
+            Primitive dangerZone = Primitive.Create(position: groundPos, scale: new Vector3(Radius, 0.1f, Radius), type: PrimitiveToyType.Cylinder);
             dangerZone.Collidable = false;
             dangerZone.Color = new Color(1f, 0f, 0f, 0.5f);
 
@@ -83,7 +85,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
         private Light CreateLight(Vector3 pos, Color col, float range, float intensity)
         {
-            Light l = Light.Create(pos,spawn:false);
+            Light l = Light.Create(position: pos, spawn: false);
             l.LightType = LightType.Point;
             l.Color = col;
             l.Range = range;

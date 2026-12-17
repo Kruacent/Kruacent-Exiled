@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features;
+using Exiled.API.Features.Ragdoll;
 using Exiled.Events.Features;
 using KE.Utils.API;
 using KE.Utils.API.Features;

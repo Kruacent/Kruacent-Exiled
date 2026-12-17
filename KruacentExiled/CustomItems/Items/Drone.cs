@@ -1,4 +1,5 @@
-﻿using Exiled.API.Enums;
+﻿using AdminToys;
+using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
@@ -6,6 +7,7 @@ using Exiled.API.Features.Roles;
 using Exiled.API.Features.Spawn;
 using Exiled.API.Features.Toys;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomRoles.API.Features;
@@ -214,7 +216,7 @@ namespace KruacentExiled.CustomItems.Items
             SpawnNpc();
             PutPlayerOnDrone();
 
-            drone = Primitive.Create(PrimitiveType.Cube, player.Position, player.Rotation.eulerAngles, Vector3.one, false);
+            drone = Primitive.Create(position: player.Position, rotation: player.Rotation, scale: Vector3.one, type: PrimitiveToyType.Cube, spawn: false);
             drone.Collidable = false;
             drone.Spawn();
             drone.Transform.parent = player.Transform;

@@ -58,7 +58,7 @@ namespace KruacentExiled.CustomItems.API.Features.Complexes
         }
         private void CreateDebugPrim(GameObject gameObject)
         {
-            debugprim = Primitive.Create(Vector3.zero, null, interactableToy.Scale, false);
+            debugprim = Primitive.Create(position: Vector3.zero, scale: interactableToy.Scale, spawn: false);
             debugprim.GameObject.transform.parent = interactableToy.Transform;
             debugprim.Scale = gameObject.transform.localScale;
             debugprim.Transform.localPosition = Vector3.zero;

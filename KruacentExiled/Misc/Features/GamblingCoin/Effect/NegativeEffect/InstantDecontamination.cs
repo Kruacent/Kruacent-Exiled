@@ -18,7 +18,7 @@ namespace KruacentExiled.Misc.Features.GamblingCoin.Effect.NegativeEffect
         public void Execute(Player player)
         {
             MirrorExtensions.SpawnBlood(player, player.Position, Vector3.up);
-            DecontaminationController.Singleton.DecontaminationOverride = DecontaminationController.DecontaminationStatus.Forced;
+            DecontaminationController.Singleton.DecontaminationOverride = DecontaminationStatus.Decontaminating;
         }
     }
 }

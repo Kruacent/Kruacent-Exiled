@@ -1,9 +1,11 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
+using KruacentExiled.Extensions;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -70,7 +72,7 @@ namespace KruacentExiled.CustomItems.Items
         {
             if (!Check(ev.Player.CurrentArmor)) return;
 
-            if(ev.DamageHandler.Type == DamageType.Explosion)
+            if(ev.DamageHandler.Type.IsExplosion())
             {
                 ev.Amount /= DamageReductionByExplosion;
             }

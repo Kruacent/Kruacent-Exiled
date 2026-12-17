@@ -31,11 +31,11 @@ namespace KruacentExiled.CustomItems.Items.LeSoleil
             time = 0;
             
 
-            Sun = Primitive.Create(@base.Position, null, Vector3.one * 3, false);
+            Sun = Primitive.Create(position: @base.Position, scale: Vector3.one * 3, spawn: false);
             Sun.Color = Color.yellow;
             Sun.Collidable = false;
 
-            Light l = Light.Create(@base.Position, null, null, false);
+            Light l = Light.Create(position: @base.Position, spawn: false);
             l.LightType = LightType.Directional; // not a good idea
             l.Color = Color.yellow;
             l.Intensity = 10;

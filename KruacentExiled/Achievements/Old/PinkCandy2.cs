@@ -1,5 +1,6 @@
 ﻿using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Interfaces;
+using KruacentExiled.Extensions;
 using ServerAchievementFramework.API.Feature;
 using ServerAchievementFramework.API.Interface;
 
@@ -24,7 +25,7 @@ namespace KruacentExiled.Achievements.Old
 
         public void OnDying(DyingEventArgs ev)
         {
-            if (ev.DamageHandler.Type == Exiled.API.Enums.DamageType.Explosion && ev.DamageHandler.IsSuicide)
+            if (ev.DamageHandler.Type.IsExplosion() && ev.DamageHandler.IsSuicide)
             {
                 AddProgress(ev.Player);
             }

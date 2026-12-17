@@ -1,13 +1,16 @@
 ﻿using CustomPlayerEffects;
 using Exiled.API.Enums;
+using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
 using KruacentExiled.CustomRoles.API.Interfaces;
+using KruacentExiled.Extensions;
 using MEC;
 using System.Collections.Generic;
 using UnityEngine;
@@ -88,12 +91,12 @@ namespace KruacentExiled.CustomItems.Items
             if (!Check(ev.Player.CurrentArmor)) return;
             if (!ev.IsAllowed) return;
 
-            if(ev.DamageHandler.Type == DamageType.MicroHid)
+            if(ev.DamageHandler.Type.IsMicroHid())
             {
                 ev.Amount /= DamageReductionByElectricalDamage;
             }
 
-            if(ev.DamageHandler.Type == DamageType.ParticleDisruptor)
+            if(ev.DamageHandler.Type.IsParticleDisruptor())
             {
                 ev.Amount /= DamageReductionByElectricalDamage;
             }

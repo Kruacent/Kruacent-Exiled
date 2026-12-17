@@ -1,4 +1,5 @@
 ﻿using Exiled.API.Features.Items;
+using InventorySystem.Items;
 using InventorySystem.Items.Usables.Scp244;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;

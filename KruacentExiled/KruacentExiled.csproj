@@ -11,16 +11,18 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="ExMod.Exiled" Version="9.15.1" />
+    <PackageReference Include="ExMod.Exiled" Version="10.0.0-beta1" />
     
   </ItemGroup>
-
   <ItemGroup>
-    <Reference Include="Assembly-CSharp-firstpass" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll" Publicize="true" />
-    <Reference Include="Assembly-CSharp" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp.dll" />
-    <Reference Include="0Harmony" HintPath="$(EXILED_REFERENCES)\0Harmony.dll" />
+	<Reference Include="Northwood.SCPSL" HintPath="$(EXILED_REFERENCES)\Northwood.SCPSL.dll" Publicize="true" />
+	<Reference Include="Assembly-CSharp" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp.dll" />
+	<Reference Include="NorthwoodLib" HintPath="$(EXILED_REFERENCES)\NorthwoodLib.dll" />
+	<Reference Include="0Harmony" HintPath="$(EXILED_REFERENCES)\0Harmony.dll" />
+	<Reference Include="DigitalDust" HintPath="$(EXILED_REFERENCES)\DigitalDust.dll" />
     <Reference Include="System.ComponentModel.Composition" HintPath="$(EXILED_REFERENCES)\System.ComponentModel.Composition.dll" />
-    <Reference Include="UnityEngine.CoreModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll" />
+	<Reference Include="UnityEngine.CoreModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll" />
+	<Reference Include="CommandSystem.Core" HintPath="$(EXILED_REFERENCES)\CommandSystem.Core.dll" />
     <Reference Include="UnityEngine" HintPath="$(EXILED_REFERENCES)\UnityEngine.dll" />
 	<Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow-Exiled.dll" />
 	<Reference Include="AudioPlayerApi" HintPath="$(EXILED_REFERENCES)\AudioPlayerApi.dll" />
@@ -31,10 +33,12 @@
     <Reference Include="KE.Utils" HintPath="$(EXILED_REFERENCES)\KE.Utils.dll" />
     <Reference Include="ServerAchievementFramework" HintPath="$(EXILED_REFERENCES)\ServerAchievementFramework.dll" />
     <Reference Include="GlobalEventFramework" HintPath="$(EXILED_REFERENCES)\GlobalEventFramework.dll" />
-	<Reference Include="ProjectMER" HintPath="$(EXILED_REFERENCES)\ProjectMER.dll" />
+	<Reference Include="Northwood.Versioning" HintPath="$(EXILED_REFERENCES)\Northwood.Versioning.dll" />
+	<Reference Include="Utf8Json" HintPath="$(EXILED_REFERENCES)\Utf8Json.dll" />
 	<Reference Include="Unity.TextMeshPro" HintPath="$(EXILED_REFERENCES)\Unity.TextMeshPro.dll" />
 	<Reference Include="Pooling" HintPath="$(EXILED_REFERENCES)\Pooling.dll" />
 	<Reference Include="UnityEngine.UnityWebRequestModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.UnityWebRequestModule.dll" />
+
   </ItemGroup>
 
 	<PropertyGroup Condition=" '$(OS)' == 'Windows_NT' ">

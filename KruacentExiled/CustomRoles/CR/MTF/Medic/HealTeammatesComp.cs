@@ -1,4 +1,5 @@
-﻿using Exiled.API.Features;
+﻿using AdminToys;
+using Exiled.API.Features;
 using Exiled.API.Features.Toys;
 using MEC;
 using PlayerRoles;
@@ -35,7 +36,7 @@ namespace KruacentExiled.CustomRoles.CR.MTF.Medic
         public void StartHealingZone(float duration = 20f)
         {
             IsActive = true;
-            _zonePrimitive = Primitive.Create(PrimitiveType.Cylinder, _player.Position, null, new Vector3(ZoneRadius * 2, 0.05f, ZoneRadius * 2), false);
+            _zonePrimitive = Primitive.Create(position: _player.Position, scale: new Vector3(ZoneRadius * 2, 0.05f, ZoneRadius * 2), type: PrimitiveToyType.Cylinder, spawn: false);
             _zonePrimitive.Visible = false;
             _zonePrimitive.Collidable = false;
             _zonePrimitive.Spawn();

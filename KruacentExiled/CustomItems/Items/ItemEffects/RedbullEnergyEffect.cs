@@ -4,8 +4,10 @@ using Exiled.API.Features.Doors;
 using Exiled.API.Features.Items;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
+using KruacentExiled.Extensions;
 using MEC;
 using System.Collections.Generic;
 using UnityEngine;
@@ -101,7 +103,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
         public void OnHurting(HurtingEventArgs ev)
         {
-            if (ev.DamageHandler.Type == DamageType.Explosion && ev.Player.SessionVariables.ContainsKey(DoorExplodeKey))
+            if (ev.DamageHandler.Type.IsExplosion() && ev.Player.SessionVariables.ContainsKey(DoorExplodeKey))
                 ev.Amount = 0;
         }
 

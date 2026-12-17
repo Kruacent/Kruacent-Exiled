@@ -32,7 +32,7 @@ namespace KruacentExiled.Map.Others.BlackoutNDoor
 
         private void OnTriggeringTesla(TriggeringTeslaEventArgs ev)
         {
-            if (ev.Tesla.Room.Zone.HasFlagFast(currentZone))
+            if (ev.Tesla.Room.Zone.HasFlag(currentZone))
             {
                 ev.IsAllowed = false;
             }

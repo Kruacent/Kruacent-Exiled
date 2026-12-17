@@ -1,4 +1,5 @@
-﻿using Exiled.API.Features;
+﻿using Exiled.API.Enums;
+using Exiled.API.Features;
 using Exiled.API.Interfaces;
 using System;
 using System.Collections.Generic;
@@ -23,7 +24,7 @@ namespace KruacentExiled
             {
                 OnEnabled();
 
-                Log.Send(Name + " has been enabled!", Discord.LogLevel.Info, ConsoleColor.DarkYellow);
+                Log.Send(Name + " has been enabled!", LogLevel.Info, ConsoleColor.DarkYellow);
             }
         }
         public abstract void OnEnabled();

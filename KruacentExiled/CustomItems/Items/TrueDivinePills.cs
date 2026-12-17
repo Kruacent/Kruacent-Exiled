@@ -4,6 +4,7 @@ using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
+using InventorySystem.Items;
 using KruacentExiled.Audio;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;

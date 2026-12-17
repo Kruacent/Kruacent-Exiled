@@ -2,6 +2,7 @@
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
+using InventorySystem.Items;
 using KruacentExiled.CustomSpawnPoint;
 using KruacentExiled.CustomSpawnPoint.Spawned;
 using GlobalEventFramework.API.Features;

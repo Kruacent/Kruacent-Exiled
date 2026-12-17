@@ -3,6 +3,7 @@ using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Features;
 using KE.Utils.Extensions;
@@ -212,9 +213,9 @@ namespace KruacentExiled.CustomRoles.CR.Human
 
             if (item.Category == ItemCategory.SpecialWeapon) return ItemRank.Exotic;
 
-            if ((item.TierFlags & ItemTierFlags.ExtraRare) != 0) return ItemRank.Legendary;
-            if ((item.TierFlags & ItemTierFlags.MilitaryGrade) != 0) return ItemRank.Good;
-            if ((item.TierFlags & ItemTierFlags.Rare) != 0) return ItemRank.Epic;
+            if (item.Base.Rarity == ItemRarity.Unique) return ItemRank.Legendary;
+            if ((item.Base.Flags & ItemFlags.MilitaryEquipment) != 0) return ItemRank.Good;
+            if (item.Base.Rarity == ItemRarity.Rare) return ItemRank.Epic;
             return ItemRank.Basic;
         }
     }

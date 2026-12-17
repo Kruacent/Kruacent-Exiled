@@ -1,4 +1,5 @@
-﻿using Exiled.API.Features;
+﻿using AdminToys;
+using Exiled.API.Features;
 using Exiled.API.Features.Toys;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
@@ -33,7 +34,7 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
             Player playerThrowingGrenade = player;
             Vector3 healZonePosition = position;
-            Primitive wall = Primitive.Create(PrimitiveType.Cylinder, healZonePosition, null, new Vector3(cylinderSize, 0.01f, cylinderSize), true);
+            Primitive wall = Primitive.Create(position: healZonePosition, scale: new Vector3(cylinderSize, 0.01f, cylinderSize), type: PrimitiveToyType.Cylinder);
             wall.Collidable = false;
             wall.Visible = true;
 

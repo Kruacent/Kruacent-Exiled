@@ -2,6 +2,7 @@
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
+using Exiled.API.Features.Ragdoll;
 using HarmonyLib;
 using InventorySystem.Items;
 using KE.Utils.API.GifAnimator;

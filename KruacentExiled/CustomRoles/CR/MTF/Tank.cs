@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Features.Attributes;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using MEC;
 using PlayerRoles;
 using System.Collections.Generic;

@@ -9,6 +9,7 @@ using KruacentExiled.CustomItems.Items.ItemEffects;
 using Exiled.API.Features;
 using System.Collections.Generic;
 using Scp914;
+using InventorySystem.Items;
 
 namespace KruacentExiled.CustomItems.Items
 {

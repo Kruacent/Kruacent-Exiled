@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Items;
+using InventorySystem.Items;
 using KruacentExiled.Misc.Features.GamblingCoin.Interfaces;
 using EffectType = KruacentExiled.Misc.Features.GamblingCoin.Types.EffectType;
 

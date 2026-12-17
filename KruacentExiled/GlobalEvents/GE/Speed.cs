@@ -8,6 +8,7 @@ using Exiled.Events.EventArgs.Scp939;
 using GlobalEventFramework.API.Enums;
 using GlobalEventFramework.API.Features;
 using GlobalEventFramework.API.Interfaces;
+using InventorySystem.Items;
 using MEC;
 using System.Collections.Generic;
 using PlayerHandler = Exiled.Events.Handlers.Player;

@@ -11,6 +11,7 @@ using Exiled.Events.EventArgs.Scp096;
 using Exiled.Events.EventArgs.Scp106;
 using Exiled.Events.EventArgs.Scp939;
 using Exiled.Events.Features;
+using InventorySystem.Items;
 using KE.Utils.API.Displays.Feeds;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
@@ -191,7 +192,7 @@ namespace KruacentExiled.CustomItems.Items
 
         private Primitive CreateBaseModel(Pickup pickup)
         {
-            Primitive primitive = Primitive.Create(null, null, null, false);
+            Primitive primitive = Primitive.Create(spawn: false);
             primitive.Transform.localPosition = pickup.Position;
             primitive.Transform.localRotation = Quaternion.identity;
             primitive.Transform.localScale = Vector3.one;

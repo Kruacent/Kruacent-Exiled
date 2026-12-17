@@ -5,6 +5,7 @@ using Exiled.API.Features.Doors;
 using GlobalEventFramework.API.Interfaces;
 using GlobalEventFramework.API.Enums;
 using GlobalEventFramework.API.Features;
+using InventorySystem.Items;
 using KE.Utils.API.Features;
 namespace KruacentExiled.GlobalEvents.GE
 {

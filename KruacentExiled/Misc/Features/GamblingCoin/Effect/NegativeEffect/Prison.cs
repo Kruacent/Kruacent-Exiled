@@ -76,7 +76,7 @@ namespace KruacentExiled.Misc.Features.GamblingCoin.Effect.NegativeEffect
 
         private Primitive CreateBar(Vector3 position, Vector3 scale)
         {
-            return Primitive.Create(PrimitiveType.Cube, PrimitiveFlags.Collidable | PrimitiveFlags.Visible, position, null, scale, true, BarColor);
+            return Primitive.Create(position: position, scale: scale, type: PrimitiveToyType.Cube, flags: PrimitiveFlags.Collidable | PrimitiveFlags.Visible, color: BarColor);
         }
 
         private void DestroyPrison(List<Primitive> bars)

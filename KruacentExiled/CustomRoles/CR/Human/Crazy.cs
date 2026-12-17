@@ -1,6 +1,7 @@
 ﻿using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
+using InventorySystem.Items;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using MEC;
@@ -97,7 +98,7 @@ namespace KruacentExiled.CustomRoles.CR.Human
                         player.IsJumping = true;
                         break;
                     case CrazyBehaviour.Shoot:
-                        Player.List.ToList().Where(p => p != player).ToList().ForEach(p => p.PlayGunSound(player.Position, FirearmType.FRMG0));
+                        Player.List.ToList().Where(p => p != player).ToList().ForEach(p => p.PlayGunSound(FirearmType.FRMG0, 0, player.Position, pitch: 1f));
                         player.PlayShieldBreakSound();
                         break;
                     case CrazyBehaviour.Crazying:

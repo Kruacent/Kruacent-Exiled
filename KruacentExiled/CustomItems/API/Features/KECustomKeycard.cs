@@ -5,6 +5,7 @@ using Exiled.API.Features.Items;
 using Exiled.API.Features.Items.Keycards;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Interfaces.Keycards;
+using InventorySystem.Items;
 using InventorySystem.Items.Keycards;
 using System;
 using System.Linq;

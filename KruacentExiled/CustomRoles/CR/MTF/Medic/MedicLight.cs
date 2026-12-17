@@ -18,7 +18,7 @@ namespace KruacentExiled.CustomRoles.CR.MTF.Terroriste
 
         private void CreateLight()
         {
-            light = Light.Create(null, null, null, false);
+            light = Light.Create(spawn: false);
             light.Transform.parent = _hub.transform;
             light.Transform.localPosition = Vector3.down / 3f + Vector3.back / 4f;
 

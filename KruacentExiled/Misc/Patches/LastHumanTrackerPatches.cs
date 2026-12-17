@@ -1,10 +1,5 @@
 ﻿using HarmonyLib;
-using PlayerRoles.PlayableScps.HumanTracker;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using PlayerRoles.PlayableScps.Trackers;
 
 namespace KruacentExiled.Misc.Patches
 {

@@ -1,15 +1,8 @@
-﻿using Exiled.API.Enums;
-using Exiled.API.Features;
-using Exiled.API.Features.DamageHandlers;
+﻿using Exiled.API.Features.Ragdoll;
 using KE.Utils.API.Features;
 using KE.Utils.API.KETextToy;
 using NorthwoodLib.Pools;
-using PlayerRoles.Ragdolls;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 
 namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP049C

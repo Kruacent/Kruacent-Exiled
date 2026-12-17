@@ -1,9 +1,11 @@
 using Exiled.API.Enums;
 using Exiled.API.Features;
+using Exiled.API.Features.Ragdoll;
 using Exiled.API.Features.Roles;
 using Exiled.API.Features.Spawn;
 using Exiled.Events.EventArgs.Interfaces;
 using Exiled.Events.EventArgs.Player;
+using InventorySystem.Items;
 using KruacentExiled.CustomItems.API.Enum;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
@@ -163,7 +165,7 @@ namespace KruacentExiled.CustomItems.Items
             player.Scale = Vector3.one * 0.2f;
             player.EnableEffect(EffectType.Invisible, Duration);
             player.EnableEffect(EffectType.Ensnared, Duration);
-            player.EnableEffect(EffectType.Blinded, Duration);
+            player.EnableEffect(EffectType.Blindness, Duration);
             TranslationHint(player, TranslationAsleep);
 
             state.Coroutine = Timing.RunCoroutine(Sleep(player, ragdoll));
@@ -245,7 +247,7 @@ namespace KruacentExiled.CustomItems.Items
             player.Scale = state.Scale;
             player.DisableEffect(EffectType.Invisible);
             player.DisableEffect(EffectType.Ensnared);
-            player.DisableEffect(EffectType.Blinded);
+            player.DisableEffect(EffectType.Blindness);
 
             if (standUp && player.IsAlive)
             {
