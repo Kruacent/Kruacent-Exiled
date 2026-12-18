@@ -4,6 +4,7 @@ using HarmonyLib;
 using KruacentExiled.Map.Heavy;
 using KruacentExiled.Map.Heavy.GamblingZone;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;
+using KruacentExiled.Map.Others.LobbyRoom;
 using KruacentExiled.Map.Surface.ElevatorGateA;
 using KruacentExiled.Map.Surface.SupplyDrops;
 using PlayerRoles;
@@ -43,13 +44,7 @@ namespace KruacentExiled.Map
 
             SupplyDrop.SubscribeEvents();
             GamblingRoom.SubscribeEvents();
-
-
-             
-
-
-
-            
+            LobbyRoom.SubscribeEvents();
         }
 
         private void OnWaitingForPlayers()
@@ -80,6 +75,8 @@ namespace KruacentExiled.Map
 
             SupplyDrop.UnsubscribeEvents();
             GamblingRoom.UnsubscribeEvents();
+           LobbyRoom.UnsubscribeEvents();
+           
             handler = null;
             Instance = null;
         }
@@ -134,6 +131,7 @@ namespace KruacentExiled.Map
         public bool IsEnabled { get; set; } = true;
         public bool Debug { get; set; } = false;
         public bool SupplyDropEnabled { get; set; } = false;
+        public bool CustomLobbyEnabled { get; set; } = true;
         public bool TurretEnabled { get; set; } = false;
         public bool EasterEggEnabled { get; set; } = true;
         public bool BlackoutNDoorEnabled { get; set; } = true;
