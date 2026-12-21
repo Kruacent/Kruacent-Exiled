@@ -35,6 +35,9 @@ namespace KruacentExiled.Misc
         public float ScpProximityChatVolume { get; set; } = 10f;
         public float ScpProximityChatMinDistance { get; set; } = 2f;
         public float ScpProximityChatMaxDistance { get; set; } = 10f;
+        
+        public bool DeactivateScpOptout { get; set; } = true;
+
 
         [Description("birthday song for other person")]
         public string DefaultBirthdayMusic { get; set; } = "birthday_default";
