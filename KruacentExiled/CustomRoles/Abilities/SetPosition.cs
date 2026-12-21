@@ -1,15 +1,16 @@
-﻿using Exiled.API.Features;
+﻿using Effects.Outlines;
+using Exiled.API.Features;
+using Exiled.API.Features.Pickups;
+using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Features;
 using KE.Utils.API.GifAnimator;
-using KE.Utils.API.KETextToy;
-using KruacentExiled.CustomRoles;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.API.Interfaces.Ability;
 using MEC;
 using System;
 using System.Collections.Generic;
-using System.Security.Policy;
+using System.Linq;
 using System.Text;
 using UnityEngine;
 
@@ -45,6 +46,30 @@ namespace KruacentExiled.CustomRoles.Abilities
         public override float Cooldown { get; } = 5f;
         public TextImage IconName => MainPlugin.Instance.icons[Name];
 
+        protected override void SubscribeEvents()
+        {
+            Exiled.Events.Handlers.Player.SearchingPickup += OnSearchingPickup;
+            
+            base.SubscribeEvents();
+        }
+
+        protected override void UnsubscribeEvents()
+        {
+            Exiled.Events.Handlers.Player.SearchingPickup -= OnSearchingPickup;
+            base.UnsubscribeEvents();
+        }
+
+        private void OnSearchingPickup(SearchingPickupEventArgs ev)
+        {
+            if (SetPositionPosition.Balls.Contains(ev.Pickup))
+            {
+                ev.IsAllowed = false;
+            }
+        }
+
+
+
+
         protected override bool AbilityUsed(Player player)
         {
 
@@ -55,9 +80,6 @@ namespace KruacentExiled.CustomRoles.Abilities
                 setPosition.Destroy();
             }
             SetPositionPosition.Create(player,position);
-
- 
-
             Log.Debug("set position at " + position);
             return base.AbilityUsed(player);
         }
@@ -101,7 +123,11 @@ namespace KruacentExiled.CustomRoles.Abilities
             public Vector3 Position { get; }
 
             private ClientPrimitives.ClientSidePrimitive _clientSidePrimitive = null;
+            private Pickup _ball = null;
+            private int _outlineId;
 
+            private static List<Pickup> _balls = new List<Pickup>();
+            public static IReadOnlyCollection<Pickup> Balls => _balls;
 
             private readonly CoroutineHandle handle;
 
@@ -111,12 +137,38 @@ namespace KruacentExiled.CustomRoles.Abilities
                 return new SetPositionPosition(player, position);
             }
 
+            private void CreateBall()
+            {
+                OutlineEffect effect = new OutlineEffect(Player.NetId, 50, Color.magenta, 5, 0, true, true, null);
+                _outlineId = effect.OutlineId;
+
+                _ball = Pickup.Create(InventorySystem.Items.ItemType.SCP018);
+                _ball.Spawn(Position);
+
+
+                if(_ball.Base.OutlineController == null)
+                {
+                    _ball.Base.OutlineController = _ball.GameObject.AddComponent<OutlineEffectController>();
+                    _ball.Base.OutlineController.RegisterRenderers(_ball.Base.Renderers);
+                }
+                _ball.Rigidbody.isKinematic = true;
+                _ball.Scale = Vector3.one; //change
+
+                if (_ball.Base.TryAddOutlineEffect(effect))
+                {
+                    KELog.Debug("success");
+                }
+                _balls.Add(_ball);
+            }
+
+
             private SetPositionPosition(Player player,Vector3 position)
             {
                 Position = position;
                 Player = player;
                 _clientSidePrimitive = new ClientPrimitives.ClientSidePrimitive(Position, Quaternion.identity, Vector3.one * .1f, AdminToys.PrimitiveToyType.Sphere, Color.magenta, AdminToys.PrimitiveFlags.Visible, player);
                 _clientSidePrimitive.SpawnClientPrimitive();
+                CreateBall();
                 handle = Timing.RunCoroutine(CheckPosition());
                 SelectedTarget.Add(Player, this);
             }
@@ -131,6 +183,9 @@ namespace KruacentExiled.CustomRoles.Abilities
 
             public void Destroy()
             {
+                _ball.Base.TryRemoveOutlineEffect(_outlineId);
+                _balls.Remove(_ball);
+                _ball.Destroy();
                 _clientSidePrimitive.DestroyClientPrimitive();
                 SelectedTarget.Remove(Player);
                 Timing.KillCoroutines(handle);
