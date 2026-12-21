@@ -1,4 +1,5 @@
-﻿using Exiled.API.Enums;
+﻿using DisplayKit.Elements;
+using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Pools;
@@ -13,6 +14,7 @@ using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
 using KruacentExiled.CustomSpawnPoint;
 using KruacentExiled.CustomSpawnPoint.Spawned;
+using KruacentExiled.Display;
 using KruacentExiled.Misc.Features.Spawn;
 using MEC;
 using PlayerRoles;
@@ -20,7 +22,9 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Xml.Linq;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace KruacentExiled.CustomRoles.CR.Human
 {
@@ -60,7 +64,6 @@ namespace KruacentExiled.CustomRoles.CR.Human
         protected override void SubscribeEvents()
         {
             handles = new Dictionary<Player, CoroutineHandle>();
-            
             base.SubscribeEvents();
         }
 
@@ -70,7 +73,7 @@ namespace KruacentExiled.CustomRoles.CR.Human
             handles = null;
         }
 
-        private static HintPosition HintPosition = new OldPosition();
+        private static IElementPackage Element = new AlzheimerElement();
 
         protected override void RoleAdded(Player player)
         {
@@ -91,23 +94,35 @@ namespace KruacentExiled.CustomRoles.CR.Human
 
         public static void CreateSpawnHint(Player player)
         {
-
-            int numberscp = SCPTeam.SCPs.Count;
-            if (numberscp == 0)
+            if (SCPTeam.SCPs.Count == 0)
             {
                 Log.Warn("no scp found");
                 return;
             }
+            DisplayCanvas canvas = Element.Create();
+
+            canvas.Spawn(player.ReferenceHub);
+
+            Timing.CallDelayed(10, () =>
+            {
+                canvas.Destroy();
+            });
+
+            //DisplayHandler.Instance.AddHint(HintPosition.HintPlacement, player, StringBuilderPool.Pool.ToStringReturn(sb), 10);
+        }
+
+
+        public static string GetTextScp()
+        {
+            int numberscp = SCPTeam.SCPs.Count;
+            
             ReferenceHub randomscp = SCPTeam.SCPs.GetRandomValue(p => p.GetRoleId() != RoleTypeId.Scp0492);
 
 
             ISCPPreferences trueSCP = Spawn.GetSCP(Player.Get(randomscp));
-
-
-
             List<ISCPPreferences> allOtherRole;
 
-            
+
             if (numberscp == 1)
             {
                 Log.Warn("one scp found");
@@ -115,12 +130,8 @@ namespace KruacentExiled.CustomRoles.CR.Human
             }
             else
             {
-                Log.Warn("mutilple scp found : "+ numberscp);
-                
-
-
+                Log.Warn("mutilple scp found : " + numberscp);
                 allOtherRole = Spawn.allRoles.Where(s => s != trueSCP).ToList();
-                
             }
             KELog.Debug(trueSCP.SCPId);
 
@@ -141,15 +152,15 @@ namespace KruacentExiled.CustomRoles.CR.Human
             allOtherRole.ShuffleListSecure();
 
             StringBuilder sb = StringBuilderPool.Pool.Get();
-            sb.AppendLine("<color=red><size=20> probable SCP :")
+            sb.AppendLine("probable SCP :")
                 .Append(allOtherRole.ElementAt(0).SCPId)
                 .Append(' ')
                 .Append(allOtherRole.ElementAt(1).SCPId)
                 .Append(' ')
-                .Append(allOtherRole.ElementAt(2).SCPId)
-                .Append("</size></color>");
+                .Append(allOtherRole.ElementAt(2).SCPId);
 
-            DisplayHandler.Instance.AddHint(HintPosition.HintPlacement, player, StringBuilderPool.Pool.ToStringReturn(sb), 10);
+
+            return StringBuilderPool.Pool.ToStringReturn(sb);
         }
 
 
@@ -167,8 +178,6 @@ namespace KruacentExiled.CustomRoles.CR.Human
             {
                 EffectPlayer(player);
                 yield return Timing.WaitForSeconds(UnityEngine.Random.Range(300f, 600f));
-                
-
             }
         }
 
@@ -187,6 +196,8 @@ namespace KruacentExiled.CustomRoles.CR.Human
             player.Teleport(point);
         }
 
+        
+
 
     }
 
@@ -200,4 +211,26 @@ namespace KruacentExiled.CustomRoles.CR.Human
 
         public override string Name => "OldSCP";
     }
+
+
+    public class AlzheimerElement : IElementPackage
+    {
+        public DisplayCanvas Create()
+        {
+            DisplayCanvas canvas = DisplayCanvas.Create();
+            canvas.Flex.Grow = 1f;
+
+
+            canvas.Position.Top = Length.Percent(25f);
+
+            var text = canvas.AddText(Alzheimer.GetTextScp());
+            text.Text.Color = Color.red;
+            text.Text.Align = TextAnchor.MiddleCenter;
+            text.Text.FontSize = 20;
+
+            return canvas;
+
+        }
+    }
+    
 }

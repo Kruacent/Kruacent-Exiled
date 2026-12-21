@@ -1,4 +1,5 @@
-﻿using Exiled.API.Enums;
+﻿using DisplayKit.Elements;
+using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
@@ -21,6 +22,7 @@ using KruacentExiled.CustomRoles.API.HintPositions;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.Events.EventArgs;
 using KruacentExiled.CustomRoles.Extensions;
+using KruacentExiled.Display;
 using KruacentExiled.Extensions;
 using KruacentExiled.Misc.Events.EventsArgs;
 using KruacentExiled.Misc.Utils;
@@ -109,6 +111,8 @@ namespace KruacentExiled.CustomRoles.API.Features
         public sealed override List<CustomAbility> CustomAbilities { get; set; } = null;
         protected override void ShowMessage(Player player)
         {
+
+            return;
             //string msg = MainPlugin.Translations.GettingNewRole;
             //msg = msg.Replace("%Name%", PublicName).Replace("%Desc%",Description);
             StringBuilder sb =StringBuilderPool.Pool.Get();
@@ -177,7 +181,9 @@ namespace KruacentExiled.CustomRoles.API.Features
 
         }
 
-        private bool activated = false;
+        private static bool initActivated = false;
+        private static KECustomRoleUI UI;
+        private static bool destroyActivated = false;
 
         public const string TranslationGUI = "CustomRoleGUI";
         public const string TranslationHealable = "CustomRoleHealable";
@@ -197,14 +203,28 @@ namespace KruacentExiled.CustomRoles.API.Features
                 },
             };
         }
-
-        private void OneTimeInit()
+        /// <summary>
+        /// Only get calls on the init of first registered custom role
+        /// </summary>
+        private static void OneTimeInit()
         {
-            if (activated) return;
+            if (initActivated) return;
             TranslationHub.Add(CustomRoleTranslationId, SetStaticTranslation());
+            UI = new KECustomRoleUI();
+            UI.SubscribeEvents();
+            initActivated = true;
+        }
 
+        /// <summary>
+        /// Only get calls on the destroy of first registered custom role
+        /// </summary>
+        private static void OneTimeDestroy()
+        {
+            if (destroyActivated) return;
+            UI.UnsubscribeEvents();
+            UI = null;
 
-            activated = true;
+            destroyActivated = true;
         }
         public static string GetTranslation(Player player, string key)
         {
@@ -220,6 +240,7 @@ namespace KruacentExiled.CustomRoles.API.Features
             typeLookupTable.Remove(GetType());
             stringLookupTable.Remove(Name);
             InternalUnsubscribeEvents();
+            OneTimeDestroy();
             foreach (Player trackedPlayer in TrackedPlayers.ToList())
             {
                 RemoveRole(trackedPlayer);
@@ -438,106 +459,18 @@ namespace KruacentExiled.CustomRoles.API.Features
             GiveRandomRole(ev.Players);
         }
 
-        public static void ShowCustomRole(VerifiedEventArgs ev)
-        {
-            Timing.CallDelayed(1, delegate
-            {
-                Player player = ev.Player;
-                DisplayHandler.Instance.CreateAuto(player, arg => CurrentRole(player), CurrentCustomRolePosition.HintPlacement);
-            });
-
-            
-        }
 
 
-
-        /// <summary>
-        /// Get the text that's shown to the <see cref="Player"/>.<br/>
-        /// See also <see cref="ShowCustomRole(VerifiedEventArgs)"/>
-        /// </summary>
-        /// <param name="player"></param>
-        /// <returns></returns>
-        public static string CurrentRole(Player player)
-        {
-            StringBuilder sb = StringBuilderPool.Pool.Get();
-
-            if (HasCustomRole(player))
-            {
-                KECustomRole kECustomRole = Get(player).First();
-
-                sb.Append(GetTranslation(player, TranslationGUI));
-                sb.AppendLine(" : ");
-                sb.AppendLine();
-                sb.Append("<color=#");
-                sb.Append(ColorUtility.ToHtmlStringRGB(player.Role.Color));
-                sb.Append(">");
-                sb.Append(GetTranslation(player,kECustomRole.TranslationKeyName));
-                sb.Append("</color>");
-            } 
-            else if (player.IsDead)
-            {
-                Player spectating = GetSpectatingPlayer(player);
-                KECustomRole customRole = null;
-                if (spectating != null)
-                {
-                    customRole = Get(spectating).FirstOrDefault();
-                }
-
-
-                if(customRole != null)
-                {
-                    sb.Append(GetTranslation(player, TranslationGUI));
-                    sb.AppendLine(" : ");
-                    sb.AppendLine();
-                    sb.Append("<color=#");
-                    sb.Append(ColorUtility.ToHtmlStringRGB(spectating.Role.Color));
-                    sb.Append(">");
-                    sb.Append(GetTranslation(player,customRole.TranslationKeyName));
-                    sb.Append("</color>");
-                }
-            }
-
-            string result = StringBuilderPool.Pool.ToStringReturn(sb);
-
-            if (string.IsNullOrEmpty(result))
-            {
-                result = " ";
-            }
-
-
-            return result;
-        }
-
-        /// <summary>
-        /// Get the <see cref="Player"/> that the spectator is spectating
-        /// </summary>
-        /// <param name="spectator"></param>
-        /// <returns></returns>
-        private static Player GetSpectatingPlayer(Player spectator)
-        {
-
-            foreach(Player player in Player.Enumerable)
-            {
-                if (player.CurrentSpectatingPlayers.Contains(spectator))
-                {
-                    return player;
-                }
-            }
-
-            return null;
-
-
-        }
 
 
         protected void ShowEffectHint(Player player, string text)
         {
             float delay = MainPlugin.SettingHandler.GetTime(player); ;
-            DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
+            //DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
         }
         protected void ShowEffectHint(Player player, string text, float delay)
         {
-            DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
+            //DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
         }
 
 
@@ -801,6 +734,11 @@ namespace KruacentExiled.CustomRoles.API.Features
             {
                 KEAbilities.TryRemoveFromPlayer(player);
             }
+
+            RemovedCustomRoleEventArgs ev = new RemovedCustomRoleEventArgs(player, this);
+
+            Events.Handlers.KECustomRole.OnRemovedCustomRole(ev);
+
         }
 
 
@@ -912,6 +850,30 @@ namespace KruacentExiled.CustomRoles.API.Features
             }
             return cr;
         }
+
+        /// <summary>
+        /// Get all <see cref="KECustomRole"/> of a <see cref="Player"/> without creating a new array.<br/>
+        /// Note : A Player should only have one KECustomRole, but can technically have multiple <br/>
+        /// see <seealso cref="Get(Player)"/>
+        /// </summary>
+        /// 
+        /// <param name="player"></param>
+        /// <param name="array"></param>
+        /// <returns>return the number of element added in the array</returns>
+        public static int GetNonAlloc(Player player, KECustomRole[] array)
+        {
+            int i = 0;
+            foreach (KECustomRole ke in Registered)
+            {
+                if (ke.Check(player) && i < array.Length)
+                {
+                    array[i] = ke;
+                    i++;
+                }
+            }
+            return i;
+        }
+
 
         /// <summary>
         /// Get a <see cref="KECustomRole"/> using its type

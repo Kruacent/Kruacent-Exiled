@@ -12,6 +12,7 @@ namespace KruacentExiled.CustomRoles.Events.Handlers
 
         public static event Action<ReceivingCustomRoleEventArgs> ReceivingCustomRole = delegate { };
         public static event Action<ReceivedCustomRoleEventArgs> ReceivedCustomRole = delegate { };
+        public static event Action<RemovedCustomRoleEventArgs> RemovedCustomRole = delegate { };
 
 
         public static void OnReceivingCustomRole(ReceivingCustomRoleEventArgs ev)
@@ -22,6 +23,11 @@ namespace KruacentExiled.CustomRoles.Events.Handlers
         {
             ReceivedCustomRole?.Invoke(ev);
         }
+        public static void OnRemovedCustomRole(RemovedCustomRoleEventArgs ev)
+        {
+            RemovedCustomRole?.Invoke(ev);
+        }
+
 
     }
 }

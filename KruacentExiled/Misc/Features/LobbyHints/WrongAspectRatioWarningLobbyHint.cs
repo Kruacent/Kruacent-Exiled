@@ -25,7 +25,7 @@ namespace KruacentExiled.Misc.Features.LobbyHints
 
         public override void Init(Player player)
         {
-            DisplayHandler.Instance.CreateAuto(player, (args) => GetWarning(player), HintPosition.HintPlacement,HintServiceMeow.Core.Enum.HintSyncSpeed.Slow);
+            //DisplayHandler.Instance.CreateAuto(player, (args) => GetWarning(player), HintPosition.HintPlacement,HintServiceMeow.Core.Enum.HintSyncSpeed.Slow);
         }
 
 
@@ -33,7 +33,7 @@ namespace KruacentExiled.Misc.Features.LobbyHints
         {
             foreach(Player player in Player.List)
             {
-                DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
+                //DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
             }
         }
 

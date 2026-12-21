@@ -136,13 +136,13 @@ namespace KruacentExiled.CustomRoles.API.Features
             string text = GetTranslation(player, translationKey);
 
             float delay = MainPlugin.SettingHandler.GetTime(player);
-            DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
+            //DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
         }
 
         public static void ShowEffectHint(Player player, string text, float delay)
         {
             delay = MainPlugin.SettingHandler.GetTime(player);
-            DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
+            //DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
         }
 
 
@@ -233,7 +233,7 @@ namespace KruacentExiled.CustomRoles.API.Features
                 sb.Append(GetTranslation(player, TranslationKeyDesc));
             }
 
-            DisplayHandler.Instance.AddHint(MainPlugin.AbilitiesDesc, player, sb.ToString(), time);
+            //DisplayHandler.Instance.AddHint(MainPlugin.AbilitiesDesc, player, sb.ToString(), time);
             StringBuilderPool.Pool.Return(sb);
         }
 
@@ -269,7 +269,12 @@ namespace KruacentExiled.CustomRoles.API.Features
             if (Players.Contains(player))
             {
                 KELog.Debug($"player {player.Nickname} lost {this}");
-                PlayersAbility[player].Remove(this);
+
+                if (PlayersAbility.TryGetValue(player, out var list))
+                {
+                    list.Remove(this);
+                }
+
                 Players.Remove(player);
                 UnselectAbility(player);
                 LastUsed.Remove(player);
@@ -288,7 +293,7 @@ namespace KruacentExiled.CustomRoles.API.Features
                     PlayersAbility.Add(player, new List<KEAbilities>());
                 }
                 PlayersAbility[player].Add(this);
-                Ui.InitHints(player);
+                //Ui.InitHints(player);
 
 
                 AbilityAdded(player);
@@ -665,7 +670,7 @@ namespace KruacentExiled.CustomRoles.API.Features
         public static void ShowAbilityHint(Player player, string text)
         {
             float delay = MainPlugin.SettingHandler.GetTime(player);
-            DisplayHandler.Instance.AddHint(MainPlugin.AbilitiesDesc, player, text, delay);
+            //DisplayHandler.Instance.AddHint(MainPlugin.AbilitiesDesc, player, text, delay);
         }
         #endregion
 

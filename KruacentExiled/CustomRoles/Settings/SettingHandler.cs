@@ -176,7 +176,7 @@ namespace KruacentExiled.CustomRoles.Settings
 
         private Dictionary<Player, int> playerPos = new Dictionary<Player, int>();
 
-        private void Up(Player player)
+        public void Up(Player player)
         {
             Move(player, +1);
         }
@@ -186,7 +186,7 @@ namespace KruacentExiled.CustomRoles.Settings
             return (x % m + m) % m;
         }
 
-        private void Down(Player player)
+        public void Down(Player player)
         {
             Move(player, -1);
         }

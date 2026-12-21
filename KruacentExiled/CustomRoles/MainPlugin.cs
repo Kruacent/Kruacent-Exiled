@@ -83,14 +83,14 @@ namespace KruacentExiled.CustomRoles
             Misc.Features.Spawn.Spawn.OnAssigned += KECustomRole.SpawnStartRound;
             Exiled.Events.Handlers.Server.RespawnedTeam += KECustomRole.RespawnCustomRole;
             Exiled.Events.Handlers.Server.WaitingForPlayers += KECustomRole.ResetNumberOfSpawn;
-            Exiled.Events.Handlers.Player.Verified += KECustomRole.ShowCustomRole;
+            
         }
         public void UnsubscribeEvents()
         {
             Misc.Features.Spawn.Spawn.OnAssigned -= KECustomRole.SpawnStartRound;
             Exiled.Events.Handlers.Server.RespawnedTeam -= KECustomRole.RespawnCustomRole;
             Exiled.Events.Handlers.Server.WaitingForPlayers -= KECustomRole.ResetNumberOfSpawn;
-            Exiled.Events.Handlers.Player.Verified -= KECustomRole.ShowCustomRole;
+
         }
 
 

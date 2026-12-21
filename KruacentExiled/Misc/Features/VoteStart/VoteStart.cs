@@ -218,7 +218,7 @@ namespace KruacentExiled.Misc.Features.VoteStart
             {
                 if (Round.IsLobby)
                 {
-                    DisplayHandler.Instance.CreateAuto(player, (args) => GetPlayers(player), HintPosition.HintPlacement);
+                    //DisplayHandler.Instance.CreateAuto(player, (args) => GetPlayers(player), HintPosition.HintPlacement);
                 }
             });
             
@@ -287,7 +287,7 @@ namespace KruacentExiled.Misc.Features.VoteStart
 
             foreach(Player player in Player.List)
             {
-                DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
+                //DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
             }
 
         }

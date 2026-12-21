@@ -19,6 +19,7 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
 
         public override void SubscribeEvents()
         {
+            return;
             stringBuilder = StringBuilderPool.Pool.Get();
             stopwatch = new Stopwatch();
             Exiled.Events.Handlers.Player.Verified += OnVerified;
@@ -29,6 +30,7 @@ namespace KruacentExiled.Misc.Features.DisplayPluginVersion
 
         public override void UnsubscribeEvents()
         {
+            return;
             Exiled.Events.Handlers.Player.Verified -= OnVerified;
             Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
             Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;

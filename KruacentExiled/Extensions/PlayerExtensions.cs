@@ -50,5 +50,26 @@ namespace KruacentExiled.Extensions
 
             return flag;
         }
+
+        /// <summary>
+        /// Get the <see cref="Player"/> that the spectator is spectating
+        /// </summary>
+        /// <param name="spectator"></param>
+        /// <returns></returns>
+        public static Player GetSpectatingPlayer(this Player spectator)
+        {
+
+            foreach (Player player in Player.Enumerable)
+            {
+                if (player.CurrentSpectatingPlayers.Contains(spectator))
+                {
+                    return player;
+                }
+            }
+
+            return null;
+
+
+        }
     }
 }

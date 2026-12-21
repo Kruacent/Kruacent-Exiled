@@ -1,10 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-	  <LangVersion>8.0</LangVersion>
-    <TargetFramework>net48</TargetFramework>
-	  <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-  </PropertyGroup>
+	<PropertyGroup>
+		<LangVersion>8.0</LangVersion>
+		<TargetFramework>net48</TargetFramework>
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+	</PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3">
@@ -22,6 +22,8 @@
 	<Reference Include="DigitalDust" HintPath="$(EXILED_REFERENCES)\DigitalDust.dll" />
     <Reference Include="System.ComponentModel.Composition" HintPath="$(EXILED_REFERENCES)\System.ComponentModel.Composition.dll" />
 	<Reference Include="UnityEngine.CoreModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.CoreModule.dll" />
+	<Reference Include="UnityEngine.UIElementsModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.UIElementsModule.dll" />
+	<Reference Include="UnityEngine.TextRenderingModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.TextRenderingModule.dll" />
 	<Reference Include="CommandSystem.Core" HintPath="$(EXILED_REFERENCES)\CommandSystem.Core.dll" />
     <Reference Include="UnityEngine" HintPath="$(EXILED_REFERENCES)\UnityEngine.dll" />
 	<Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow.dll" />
