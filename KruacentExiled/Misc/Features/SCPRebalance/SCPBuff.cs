@@ -54,9 +54,10 @@ namespace KruacentExiled.Misc.Features.SCPRebalance
             Exiled.Events.Handlers.Player.ChangingRole -= BecomingSCP;
             Exiled.Events.Handlers.Player.Left -= OnPlayerLeft;
             Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
-
+            
             ClearAllCoroutines();
         }
+
         private void OnRoundStarted()
         {
             ClearAllCoroutines();
