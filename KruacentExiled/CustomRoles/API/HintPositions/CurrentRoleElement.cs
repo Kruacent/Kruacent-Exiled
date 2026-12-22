@@ -23,10 +23,11 @@ namespace KruacentExiled.CustomRoles.API.HintPositions
     /// <summary>
     /// For the display of the current role on the bottom right
     /// </summary>
-    internal class CurrentRoleData
+    internal class CurrentRoleElement : IElement
     {
-        
+        /// <inheritdoc/>
         public Player Player { get; }
+        /// <inheritdoc/>
         public DisplayCanvas Canvas { get; }
         /// <summary>
         /// The gui text
@@ -50,7 +51,7 @@ namespace KruacentExiled.CustomRoles.API.HintPositions
         /// </summary>
         /// <param name="player"></param>
         /// <returns></returns>
-        public static CurrentRoleData Create(Player player)
+        public static CurrentRoleElement Create(Player player)
         {
             DisplayCanvas canvas = DisplayCanvas.Create();
 
@@ -77,7 +78,7 @@ namespace KruacentExiled.CustomRoles.API.HintPositions
             customRole.Text.Align = TextAnchor.MiddleCenter;
 
 
-            CurrentRoleData result = new CurrentRoleData(player, canvas, gui, customRole);
+            CurrentRoleElement result = new CurrentRoleElement(player, canvas, gui, customRole);
 
 
             canvas.Spawn(player.ReferenceHub);
@@ -88,7 +89,7 @@ namespace KruacentExiled.CustomRoles.API.HintPositions
 
 
         public const int numberRolePerPlayer = 1;
-        private CurrentRoleData(Player player,DisplayCanvas canvas, DisplayText gui, DisplayText customRole)
+        private CurrentRoleElement(Player player,DisplayCanvas canvas, DisplayText gui, DisplayText customRole)
         {
             Player = player;
             Canvas = canvas;
@@ -199,7 +200,7 @@ namespace KruacentExiled.CustomRoles.API.HintPositions
 
 
 
-        public void Destroy()
+        public void Dispose()
         {
             Canvas?.Destroy();
         }
