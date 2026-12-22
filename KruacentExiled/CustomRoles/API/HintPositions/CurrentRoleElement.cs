@@ -2,28 +2,19 @@
 using DisplayKit.Enums;
 using Exiled.API.Features;
 using Exiled.API.Features.Pools;
-using Exiled.CustomRoles.API.Features;
 using KE.Utils.API.Features;
-using KE.Utils.API.Translations;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.Display;
-using KruacentExiled.Extensions;
-using LabApi.Features.Extensions.DisplayKit;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UIElements;
-using VoiceChat;
 
 namespace KruacentExiled.CustomRoles.API.HintPositions
 {
     /// <summary>
     /// For the display of the current role on the bottom right
     /// </summary>
-    internal class CurrentRoleElement : IElement
+    internal class CurrentRoleElement : IElement, IUpdatable<Player>
     {
         /// <inheritdoc/>
         public Player Player { get; }

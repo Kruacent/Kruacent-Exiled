@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP035
 {
-    internal class HumanCounterElement : IElement
+    internal class HumanCounterElement : IElement, IUpdatable
     {
         public Player Player { get; }
 
