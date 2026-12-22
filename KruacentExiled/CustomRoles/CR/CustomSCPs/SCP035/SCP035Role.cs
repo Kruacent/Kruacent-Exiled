@@ -13,6 +13,7 @@ using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.DisplayMeow.Placements;
+using KE.Utils.API.Features;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
@@ -25,9 +26,9 @@ using System.Linq;
 using UnityEngine;
 using VoiceChat.Networking;
 
-namespace KruacentExiled.CustomRoles.CR.CustomSCPs
+namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP035
 {
-    public class SCP035 : CustomSCP, INoPickupItem 
+    public class SCP035Role : CustomSCP, INoPickupItem 
     {
         public override bool IsSupport => false;
 
@@ -65,7 +66,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
 
         public override int MaxHealth { get; set; } = 1600;
         protected override int SettingId => 10002;
-
+        public override string InternalName => "SCP035";
         public override string SCPId => SCPName;
 
         public override RoleTypeId Role { get; set; } = RoleTypeId.Tutorial;
@@ -126,9 +127,11 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
 
         protected override void SubscribeEvents()
         {
+            _canvas = UnityEngine.Pool.DictionaryPool<Player, HumanCounterElement>.Get();
             _intercom = HashSetPool<Player>.Pool.Get();
             Exiled.Events.Handlers.Player.Hurting += OnHurting;
             Exiled.Events.Handlers.Player.Dying += OnDying;
+            LabApi.Events.Handlers.PlayerEvents.ChangedRole += OnChangedRole;
             Exiled.Events.Handlers.Scp1509.Resurrecting += OnResurrecting;
             Exiled.Events.Handlers.Player.UsingItem += OnUsingItem;
             Exiled.Events.Handlers.Player.VoiceChatting += OnVoiceChatting;
@@ -146,6 +149,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
         {
             Exiled.Events.Handlers.Player.Hurting -= OnHurting;
             Exiled.Events.Handlers.Player.Dying -= OnDying;
+            LabApi.Events.Handlers.PlayerEvents.ChangedRole -= OnChangedRole;
             Exiled.Events.Handlers.Scp1509.Resurrecting -= OnResurrecting;
             Exiled.Events.Handlers.Player.UsingItem -= OnUsingItem;
             Exiled.Events.Handlers.Player.VoiceChatting -= OnVoiceChatting;
@@ -155,6 +159,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
             LabApi.Events.Handlers.PlayerEvents.UsedIntercom -= OnUsedIntercom;
             Exiled.Events.Handlers.Scp0492.TriggeringBloodlust -= OnTriggeringBloodlust;
             HashSetPool<Player>.Pool.Return(_intercom);
+            UnityEngine.Pool.DictionaryPool<Player, HumanCounterElement>.Release(_canvas);
             base.UnsubscribeEvents();
         }
 
@@ -171,10 +176,27 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
         private static HintPosition logoposition = new LogoPosition();
         private void OnDying(DyingEventArgs ev)
         {
-            if (!Check(ev.Player)) return;
-            Log.Debug("cassie message");
-            Exiled.API.Features.Cassie.CustomScpTermination("SCP 0 3 5", ev.DamageHandler);
-            
+            Player player = ev.Player;
+            if (Check(player))
+            {
+                KELog.Debug("cassie message");
+                Exiled.API.Features.Cassie.CustomScpTermination("SCP 0 3 5", ev.DamageHandler);
+            }
+        }
+
+        private void OnChangedRole(PlayerChangedRoleEventArgs _)
+        {
+            foreach(Player player in _canvas.Keys)
+            {
+                HumanCounterElement element = _canvas[player];
+
+                RoundSummary.singleton.UpdateTargetCount(); // might cause some issue
+
+                if (element.NeedUpdate())
+                {
+                    element.Update();
+                }
+            }
         }
 
 
@@ -304,10 +326,12 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
             return true;
         }
 
+
+        private Dictionary<Player, HumanCounterElement> _canvas;
         protected override void RoleAdded(Player player)
         {
-            DisplayHandler.Instance.CreateAuto(player, (args) => GetPlayers(args), position.HintPlacement,HintServiceMeow.Core.Enum.HintSyncSpeed.Normal);
-            DisplayHandler.Instance.CreateAuto(player, (args) => GetLogo(args), logoposition.HintPlacement,HintServiceMeow.Core.Enum.HintSyncSpeed.Normal);
+            _canvas[player] = HumanCounterElement.Create(player);
+
             player.Position = RoleTypeId.Scp049.GetRandomSpawnLocation().Position;
             player.EnableEffect<CustomPlayerEffects.NightVision>(100, 0, false);
             base.RoleAdded(player);
@@ -315,9 +339,11 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
 
         protected override void RoleRemoved(Player player)
         {
-            DisplayHandler.Instance.RemoveHint(player, position.HintPlacement);
-            DisplayHandler.Instance.RemoveHint(player, logoposition.HintPlacement);
-
+            if (_canvas.TryGetValue(player,out var element))
+            {
+                element.Dispose();
+                _canvas.Remove(player);
+            }
             player.DisableEffect<CustomPlayerEffects.NightVision>();
             base.RoleRemoved(player);
         }
@@ -330,25 +356,6 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs
             player.AddItem(ItemType.KeycardGuard);
 
         }
-
-        private string GetPlayers(AutoContentUpdateArg arg)
-        {
-
-            if (!Check(Player.Get(arg.PlayerDisplay.ReferenceHub))) 
-                return string.Empty;
-            return "<size=50><b>" + Mathf.Clamp(RoundSummary.singleton.TargetCount,0,9).ToString() + "</b></size>";
-            //<size=50><b>👤8</b></size>
-        }
-
-        private string GetLogo(AutoContentUpdateArg arg)
-        {
-
-            if (!Check(Player.Get(arg.PlayerDisplay.ReferenceHub)))
-                return string.Empty;
-            return "<size=50><b>👤</b></size>";
-        }
-
-
 
 
 

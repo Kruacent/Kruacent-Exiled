@@ -4,7 +4,7 @@ using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomRoles.Abilities;
 using KruacentExiled.CustomRoles.API.Features;
 using KruacentExiled.CustomRoles.CR.ClassD;
-using KruacentExiled.CustomRoles.CR.CustomSCPs;
+using KruacentExiled.CustomRoles.CR.CustomSCPs.SCP035;
 using KruacentExiled.CustomRoles.CR.Human;
 using KruacentExiled.CustomRoles.Events.EventArgs.Thief;
 using System;
@@ -20,7 +20,7 @@ namespace KruacentExiled.Achievements.CustomRoles
         public override string Name => "Yoink!";
         public override bool IsHidden => true;
         public override string Description => "As a Butter Finger Thief, steal from SCP-035";
-        protected KECustomRole SCP035 => KECustomRole.Get<SCP035>();
+        protected KECustomRole SCP035 => KECustomRole.Get<SCP035Role>();
         public void SubscribeEvents()
         {
             Thief.Stole += OnStole;
