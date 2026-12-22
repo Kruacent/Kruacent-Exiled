@@ -1,5 +1,6 @@
 ﻿using Exiled.API.Features;
 using Exiled.Events.EventArgs.Player;
+using KE.Utils.API.Features;
 using KE.Utils.API.Interfaces;
 using KE.Utils.API.Translations.Events.EventArgs;
 using KruacentExiled.CustomRoles.API.HintPositions;
@@ -14,7 +15,8 @@ namespace KruacentExiled.CustomRoles.API.Features
 {
     public class KECustomRoleUI : IUsingEvents
     {
-        private Dictionary<Player, CurrentRoleData> CurrentRoleCanvas = new Dictionary<Player, CurrentRoleData>();
+        private Dictionary<Player, CurrentRoleElement> CurrentRoleCanvas = new Dictionary<Player, CurrentRoleElement>();
+        private Dictionary<Player, ShowingMessageElement> ShowingMessageCanvas = new Dictionary<Player, ShowingMessageElement>();
 
         public void SubscribeEvents()
         {
@@ -40,8 +42,11 @@ namespace KruacentExiled.CustomRoles.API.Features
         {
             Player player = ev.Player;
 
-            CurrentRoleData canvas = CurrentRoleData.Create(player);
+            CurrentRoleElement canvas = CurrentRoleElement.Create(player);
             CurrentRoleCanvas.Add(player, canvas);
+
+            ShowingMessageElement showingMessage = ShowingMessageElement.Create(player);
+            ShowingMessageCanvas.Add(player, showingMessage);
         }
 
         private void OnLeft(LeftEventArgs ev)
@@ -49,28 +54,42 @@ namespace KruacentExiled.CustomRoles.API.Features
             Player player = ev.Player;
             if (CurrentRoleCanvas.TryGetValue(player, out var canvas))
             {
-                canvas.Destroy();
+                canvas.Dispose();
                 CurrentRoleCanvas.Remove(player);
+            }
+
+            if (ShowingMessageCanvas.TryGetValue(player, out var showing))
+            {
+                showing.Dispose();
+                ShowingMessageCanvas.Remove(player);
             }
         }
         private void OnChangingSpectatedPlayer(ChangingSpectatedPlayerEventArgs ev)
         {
-            Update(ev.Player,ev.NewTarget);
+            UpdateCurrentRole(ev.Player,ev.NewTarget);
         }
 
 
-        public void OnReceivedCustomRoleEventArgs(ReceivedCustomRoleEventArgs ev)
+        private void OnReceivedCustomRoleEventArgs(ReceivedCustomRoleEventArgs ev)
         {
-            Update(ev.Player);
+            Player player = ev.Player;
+            UpdateCurrentRole(player);
+            Show(player);
         }
 
 
         private void OnRemovedCustomRole(RemovedCustomRoleEventArgs ev)
         {
-            Update(ev.Player);
+            Player player = ev.Player;
+            UpdateCurrentRole(player);
+            if (ShowingMessageCanvas.TryGetValue(player, out var canvas))
+            {
+                canvas.ForceHide();
+            }
+
         }
 
-        private void Update(Player player,Player newSpec = null)
+        private void UpdateCurrentRole(Player player,Player newSpec = null)
         {
             if (CurrentRoleCanvas.TryGetValue(player, out var canvas))
             {
@@ -81,14 +100,33 @@ namespace KruacentExiled.CustomRoles.API.Features
             }
         }
 
+        public void Show(Player player)
+        {
+            KELog.Debug("showing");
+            if (ShowingMessageCanvas.TryGetValue(player, out var canvas))
+            {
+                canvas.ShowAfterHide();
+            }
+        }
 
-        public void OnTranslationChanged(ChangedTranslationEventArgs ev)
+
+        private void OnTranslationChanged(ChangedTranslationEventArgs ev)
         {
             Player player = ev.Player;
             if (CurrentRoleCanvas.TryGetValue(player, out var canvas))
             {
                 canvas.UpdateLanguage();
             }
+
+            if (ShowingMessageCanvas.TryGetValue(player, out var showing))
+            {
+                showing.UpdateLanguage();
+            }
         }
+
+
+         
+
+
     }
 }
