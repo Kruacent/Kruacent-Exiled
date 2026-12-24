@@ -160,6 +160,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP035
             Exiled.Events.Handlers.Scp0492.TriggeringBloodlust -= OnTriggeringBloodlust;
             HashSetPool<Player>.Pool.Return(_intercom);
             UnityEngine.Pool.DictionaryPool<Player, HumanCounterElement>.Release(_canvas);
+            _canvas = null;
             base.UnsubscribeEvents();
         }
 
@@ -171,9 +172,6 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP035
                 ev.IsAllowed = false;
             }
         }
-
-        private static HintPosition position = new RemainingPlayerPosition();
-        private static HintPosition logoposition = new LogoPosition();
         private void OnDying(DyingEventArgs ev)
         {
             Player player = ev.Player;

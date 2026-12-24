@@ -50,6 +50,7 @@ namespace KruacentExiled.CustomRoles.CR.SCP.SCP939
         {
             base.UnsubscribeEvents();
             DictionaryPool<Player, UltraElement>.Release(_canvas);
+            _canvas = null;
         }
 
 
@@ -65,6 +66,7 @@ namespace KruacentExiled.CustomRoles.CR.SCP.SCP939
             if(_canvas.TryGetValue(player,out var element))
             {
                 element.Dispose();
+                _canvas.Remove(player);
             }
 
         }
