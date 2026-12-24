@@ -10,6 +10,7 @@ using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
 using InventorySystem.Items;
+using InventorySystem.Items.Firearms.Attachments.Components;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.Feeds;
 using KE.Utils.API.Features;
@@ -69,7 +70,7 @@ namespace KruacentExiled.CustomItems.API.Features
         public const string PickupKey = "Pickup";
         public const string InventoryKey = "Inventory";
 
-        private Dictionary<string, Dictionary<string, string>> GetBasicTranslation()
+        private static Dictionary<string, Dictionary<string, string>> GetBasicTranslation()
         {
             return new Dictionary<string, Dictionary<string, string>>()
             {
@@ -86,15 +87,52 @@ namespace KruacentExiled.CustomItems.API.Features
             };
         }
 
-        private void OneTimeInit()
+        private static void OneTimeInit()
         {
             if (init) return;
+            
 
             var trans = GetBasicTranslation();
             TranslationHub.Add(CustomItemTranslationId, trans);
+
+            _canvas = UnityEngine.Pool.DictionaryPool<Player, KECustomItemUI>.Get();
+
+            Exiled.Events.Handlers.Player.Verified += OnVerified;
+            Exiled.Events.Handlers.Player.Left += OnLeft;
+
             init = true;
         }
-        private bool init = false;
+        
+        private static void OneTimeDestroy()
+        {
+            if (destroy) return;
+            Exiled.Events.Handlers.Player.Verified -= OnVerified;
+            Exiled.Events.Handlers.Player.Left -= OnLeft;
+
+            UnityEngine.Pool.DictionaryPool<Player, KECustomItemUI>.Release(_canvas);
+            _canvas = null;
+            destroy = true;
+        }
+
+        private static void OnLeft(LeftEventArgs ev)
+        {
+            Player player = ev.Player;
+            if(_canvas.TryGetValue(player,out var element))
+            {
+                element.Dispose();
+            }
+        }
+
+        private static void OnVerified(VerifiedEventArgs ev)
+        {
+            Player player = ev.Player;
+            _canvas[player] = KECustomItemUI.Create(player);
+        }
+
+        private static Dictionary<Player, KECustomItemUI> _canvas;
+
+        private static bool init = false;
+        private static bool destroy = false;
 
         public static string GetTranslation(Player player, string key)
         {
@@ -148,6 +186,7 @@ namespace KruacentExiled.CustomItems.API.Features
 
         public override void Destroy()
         {
+            OneTimeDestroy();
             InternalUnsubscribeEvent();
             UnsubscribeEvents();
             _nameLookup.Remove(Name);
@@ -247,12 +286,12 @@ namespace KruacentExiled.CustomItems.API.Features
 
         protected override void ShowPickedUpMessage(Player player)
         {
-            Message(this, player, true);
+            Message(player, true);
         }
 
         protected override void ShowSelectedMessage(Player player)
         {
-            Message(this, player);
+            Message(player);
         }
 
 
@@ -325,82 +364,12 @@ namespace KruacentExiled.CustomItems.API.Features
 
 
 
-        internal static void Message(CustomItem c, Player player, bool pickedUp = false)
+        protected void Message(Player player, bool pickedUp = false)
         {
-            KECustomItem kECustomItem = c as KECustomItem;
-
-            if(kECustomItem is IHiddenName hidden) 
+            if(_canvas.TryGetValue(player,out var element))
             {
-                if(hidden.IsHiddenName)
-                {
-                    return;
-                }
+                element.ShowAfterHide(this, pickedUp);
             }
-
-            StringBuilder builder = StringBuilderPool.Pool.Get();
-
-            string lang = TranslationHub.GetLang(player);
-
-            if (MainPlugin.Instance.SettingsHandler.GetPrefixes(player))
-            {
-                if (pickedUp)
-                {
-                    builder.Append("(P)");
-                }
-                else
-                {
-                    builder.Append("(I)");
-                }
-            }
-            else
-            {
-                if (pickedUp)
-                {
-                    builder.Append(TranslationHub.Get(lang,CustomItemTranslationId,PickupKey));
-                }
-                else
-                {
-                    builder.Append(TranslationHub.Get(lang, CustomItemTranslationId, InventoryKey));
-                }
-            }
-
-            builder.Append("<b>");
-            builder.Append(TranslationHub.Get(lang, CustomItemTranslationId, kECustomItem.TranslationKeyName));
-            builder.AppendLine("</b>");
-
-            bool desc = MainPlugin.Instance.SettingsHandler.GetDescriptionsSettings(player);
-
-            if (desc)
-            {
-                builder.Append(TranslationHub.Get(lang, CustomItemTranslationId, kECustomItem.TranslationKeyDesc));
-                if (c is IUpgradableCustomItem ci)
-                {
-                    builder.Append("<b>");
-                    foreach (var a in ci.Upgrade)
-                    {
-                        builder.Append(a.Key);
-                        builder.Append(" (");
-                        builder.Append(a.Value.Chance);
-                        builder.Append("%) -> ???");
-
-                        if(a.Value.DestroyChance > 0)
-                        {
-                            builder.Append("<color=red> (destruction : ");
-                            builder.Append(a.Value.DestroyChance);
-                            builder.Append("%) </color>");
-                        }
-                    }
-                    builder.AppendLine("</b>");
-                }
-            }
-
-
-
-            float delay = MainPlugin.Instance.SettingsHandler.GetTime(player);
-
-            DisplayHandler.Instance.AddHint(MainPlugin.HintPlacement, player, StringBuilderPool.Pool.ToStringReturn(builder), delay);
-
-
         }
 
 
