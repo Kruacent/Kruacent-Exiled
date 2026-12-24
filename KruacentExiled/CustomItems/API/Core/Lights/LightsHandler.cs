@@ -1,9 +1,11 @@
 ﻿using Exiled.API.Features;
 using Exiled.CustomItems.API.Features;
 using InventorySystem.Items.Pickups;
+using KE.Utils.API.Features;
 using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomItems.API.Interface;
 using LabApi.Features.Wrappers;
+using System;
 using UnityEngine;
 
 namespace KruacentExiled.CustomItems.API.Core.Lights
@@ -42,11 +44,27 @@ namespace KruacentExiled.CustomItems.API.Core.Lights
 
         internal static void ForceAddLight(ItemPickupBase pickup,Color color)
         {
-            var l = LightSourceToy.Create(pickup.transform, false);
-            l.Color = color;
-            l.Intensity = Intensity;
-            l.MovementSmoothing = 0;
-            l.Spawn();
+            KELog.Debug("light");
+            var light = LightSourceToy.Create(pickup.transform, false);
+            try
+            {
+                light.Color = color;
+                light.Parent = pickup.transform;
+                light.Transform.localPosition = Vector3.zero;
+                light.Intensity = Intensity;
+                light.MovementSmoothing = 0;
+                light.Spawn();
+            }
+            catch(Exception e)
+            {
+                Log.Error(e);
+            }
+            
+            
+
+
+            KELog.Debug("parent = " + light.Transform.parent.name);
+
         }
     }
 }
