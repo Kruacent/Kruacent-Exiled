@@ -1,9 +1,6 @@
 ﻿using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.Events.EventArgs.Scp106;
-using HintServiceMeow.Core.Models.Hints;
-using KE.Utils.API.Displays.DisplayMeow;
-using KE.Utils.API.Displays.DisplayMeow.Placements;
 using KE.Utils.API.Features;
 using KE.Utils.API.Interfaces;
 using KE.Utils.API.Translations;
@@ -34,7 +31,7 @@ namespace KruacentExiled.Misc.Features.LastHuman
 
 
 
-        public static HintPosition position = new LastHumanPosition();
+        private readonly DisplayLastHumanElement display = new DisplayLastHumanElement();
         private DateTime _nextPossibleHint;
 
         public static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(5);
@@ -85,11 +82,8 @@ namespace KruacentExiled.Misc.Features.LastHuman
 
                 foreach (Player player in Player.Enumerable)
                 {
-                    AbstractHint hint = DisplayHandler.Instance.GetHint(player, position.HintPlacement);
-
-                    if (hint is null || hint.Hide)
+                    if (!display.IsShown(player))
                     {
-
                         string translatedZone = lastTarget.Zone.GetTranslatedName(TranslationHub.GetLang(player));
                         KELog.Debug("tra,slated zone ="+translatedZone);
                         string msg = string.Empty;
@@ -103,18 +97,12 @@ namespace KruacentExiled.Misc.Features.LastHuman
                             msg = MainPlugin.GetTranslation(player, TextSCP).Replace("%Zone%", translatedZone);
                         }
 
-
-
-
                         if (!player.IsDead && DateTime.Now >= _nextPossibleHint)
                         {
-                            DisplayHandler.Instance.AddHint(position.HintPlacement, player, msg, 10);
+                            display.Show(player, msg, 10f);
                             KELog.Debug("show message to " + lastTarget.Nickname);
                             showFlag = true;
                         }
-
-
-
                     }
                 }
                 if (showFlag)

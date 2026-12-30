@@ -1,104 +1,80 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Pools;
-using Exiled.Events.EventArgs.Player;
-using KE.Utils.API.Displays.DisplayMeow;
-using KE.Utils.API.Displays.DisplayMeow.Placements;
 using MEC;
-using System;
-using System.Diagnostics;
+using System.Collections.Generic;
 using System.Text;
 
 namespace KruacentExiled.Misc.Features.DisplayPluginVersion
 {
     internal class DisplayPluginVersion : MiscFeature
     {
-        public static HintPosition HintPosition = new DisplayPluginVersionPosition();
-
-        private StringBuilder stringBuilder;
-        private Stopwatch stopwatch;
+        private readonly DisplayServerInformationElement display = new DisplayServerInformationElement();
+        private CoroutineHandle timer;
 
         public override void SubscribeEvents()
         {
-            return;
-            stringBuilder = StringBuilderPool.Pool.Get();
-            stopwatch = new Stopwatch();
-            Exiled.Events.Handlers.Player.Verified += OnVerified;
             Exiled.Events.Handlers.Server.RoundStarted += OnRoundStarted;
             Exiled.Events.Handlers.Server.WaitingForPlayers += OnWaitingForPlayers;
+
             base.SubscribeEvents();
         }
 
         public override void UnsubscribeEvents()
         {
-            return;
-            Exiled.Events.Handlers.Player.Verified -= OnVerified;
             Exiled.Events.Handlers.Server.RoundStarted -= OnRoundStarted;
             Exiled.Events.Handlers.Server.WaitingForPlayers -= OnWaitingForPlayers;
-            StringBuilderPool.Pool.Return(stringBuilder);
-            stopwatch.Stop();
-            stopwatch = null;
+            RemoveDisplay();
 
             base.UnsubscribeEvents();
         }
 
         private void OnWaitingForPlayers()
         {
-            stopwatch.Restart();
+            RemoveDisplay();
+            display.CreateCanva();
+            display.SetVersion(KruacentExiled.MainPlugin.Instance.Version.ToString());
+            display.SetDebug(KruacentExiled.MainPlugin.Instance.Config.Debug);
+            display.Spawn();
+            timer = Timing.RunCoroutine(TimerUpdate());
         }
 
-        private void OnVerified(VerifiedEventArgs ev)
+        private IEnumerator<float> TimerUpdate()
         {
-            Player player = ev.Player;
-
-            if (ev.Player == null)
-            {
-                return;
-            }
-
-            Timing.CallDelayed(1f, () =>
-            {
-                if (Round.IsLobby)
-                {
-                    //probably better with the Addhint
-                    DisplayHandler.Instance.CreateAuto(player, (args) => GetPlayers(), HintPosition.HintPlacement,HintServiceMeow.Core.Enum.HintSyncSpeed.Slow);
-                }
-            });
+            StringBuilder stringBuilder;
+            stringBuilder = StringBuilderPool.Pool.Get();
+            ulong elapsedTime = 0;
             
-        }
-
-        private string GetPlayers()
-        {
-            if (!Round.IsLobby) return string.Empty;
-            stringBuilder.Clear();
-            stringBuilder.Append('v');
-            stringBuilder.Append(KruacentExiled.MainPlugin.Instance.Version);
-
-            if (KruacentExiled.MainPlugin.Instance.Config.Debug)
+            while (Round.IsLobby)
             {
-                stringBuilder.Append(" -  DEBUG");
+                stringBuilder.Clear();
+
+                stringBuilder.Append("Lobby time : ")
+                    .Append(elapsedTime.ToString())
+                    .Append(" minute");
+
+                if (elapsedTime != 1)
+                {
+                    stringBuilder.Append('s');
+                }
+
+                display.SetTimer(stringBuilder.ToString());
+                elapsedTime++;
+
+                yield return Timing.WaitForSeconds(60);
             }
 
-            double time = Math.Floor(stopwatch.Elapsed.TotalMinutes);
-
-            stringBuilder.Append("   Lobby time : ")
-                .Append(time.ToString())
-                .Append(" minute");
-
-            if(time != 1)
-            {
-                stringBuilder.Append('s');
-            }
-
-            return stringBuilder.ToString();
+            StringBuilderPool.Pool.Return(stringBuilder);
         }
 
         private void OnRoundStarted()
         {
-            foreach (Player player in Player.List)
-            {
-                DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
-            }
+            RemoveDisplay();
+        }
 
+        private void RemoveDisplay()
+        {
+            Timing.KillCoroutines(timer);
+            display.Dispose();
         }
     }
 }

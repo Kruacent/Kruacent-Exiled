@@ -1,14 +1,20 @@
-﻿using Exiled.API.Features;
+﻿using DisplayKit.Elements;
+using DisplayKit.Enums;
+using Exiled.API.Features;
 using Exiled.API.Features.Pools;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.Features;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.DisplayMeow.Placements;
+using KruacentExiled.CustomRoles.API.HintPositions;
 using KruacentExiled.Misc.Events.EventsArgs.VoteStartEventArgs;
+using LabApi.Features.Extensions.DisplayKit;
 using MEC;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace KruacentExiled.Misc.Features.VoteStart
 {
@@ -35,6 +41,8 @@ namespace KruacentExiled.Misc.Features.VoteStart
         private StringBuilder sb;
 
         public int MinimumVote { get; set; } = MainPlugin.Configs.MinPlayerVote;
+
+        private DisplayVoteElement display = new DisplayVoteElement();
 
         internal VoteStart() : base()
         {
@@ -97,11 +105,13 @@ namespace KruacentExiled.Misc.Features.VoteStart
 
         private void OnLeft(LeftEventArgs ev)
         {
+            Player player = ev.Player;
             int playerId = ev.Player.Id;
             if (DidVote(playerId))
             {
                 CancelVote(playerId);
             }
+            display.RemoveCanvas(player);
         }
 
 
@@ -137,6 +147,7 @@ namespace KruacentExiled.Misc.Features.VoteStart
             int placement = Voted.IndexOf(playerId) + 1;
             Voted.Remove(playerId);
             OnRemoveVote(new RemoveVoteEventArgs(Player.Get(playerId), placement));
+            display.Update();
 
             if (!CheckVote())
             {
@@ -162,6 +173,7 @@ namespace KruacentExiled.Misc.Features.VoteStart
             }
 
             OnVoted(new VotedEventArgs(Player.Get(playerId), Voted.Count));
+            display.Update();
         }
 
 
@@ -207,24 +219,18 @@ namespace KruacentExiled.Misc.Features.VoteStart
         {
             Player player = ev.Player;
 
-            if(ev.Player == null)
+            if(player == null)
             {
                 return;
             }
 
-            
-
-            Timing.CallDelayed(1f, () =>
+            if (Round.IsLobby)
             {
-                if (Round.IsLobby)
-                {
-                    //DisplayHandler.Instance.CreateAuto(player, (args) => GetPlayers(player), HintPosition.HintPlacement);
-                }
-            });
-            
+                display.CreateCanvas(player);
+            }
         }
 
-        private string GetPlayers(Player player)
+        public string GetPlayers(Player player)
         {
             if (!Round.IsLobby) return " ";
             if (Voted == null) return " ";
@@ -285,13 +291,7 @@ namespace KruacentExiled.Misc.Features.VoteStart
 
             OnVoteEnded(new VoteEndedEventArgs(voters, voteCasted));
 
-            foreach(Player player in Player.List)
-            {
-                //DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);
-            }
-
+            display.Dispose();
         }
-
-
     }
 }
