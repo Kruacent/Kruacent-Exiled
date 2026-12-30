@@ -38,8 +38,6 @@ namespace KruacentExiled.CustomRoles.API.Features
                 Log.Error($"tried to give a global custom role to a player in the wrong side ({side} instead of {Side})");
                 return;
             }
-
-
             base.AddRole(player);
         }
 
@@ -49,82 +47,19 @@ namespace KruacentExiled.CustomRoles.API.Features
             player.Health = player.MaxHealth;
         }
 
-
-
-
         public sealed override int MaxHealth { get; set; }
         public virtual float MaxHealthMultiplicator { get; set; } = 1;
 
-        protected override void ShowMessage(Player player)
+
+
+        public override void GetName(Player player, StringBuilder sb)
         {
-            StringBuilder sb = StringBuilderPool.Pool.Get();
-            sb.Append("<b>");
-            IColor color = this as IColor;
-            if (color != null)
-            {
-                sb.Append("<color=#");
-                sb.Append(ColorUtility.ToHtmlStringRGB(color.Color));
-                sb.Append(">");
-            }
-
-
-            sb.Append(GetTranslation(player,TranslationKeyName));
-
-            if (color != null)
-            {
-                sb.Append("</color>");
-            }
-
+            base.GetName(player, sb);
             if (player.IsScp)
             {
                 sb.Append(player.Role.Name);
             }
-
-
-            sb.AppendLine("</b>");
-
-            if (MainPlugin.SettingHandler.GetDescriptionsSettings(player))
-            {
-                sb.AppendLine(GetTranslation(player, TranslationKeyDesc));
-                if (this is IHealable heal)
-                {
-                    KELog.Debug("healbel");
-                    sb.AppendLine(GetTranslation(player, TranslationHealable));
-                }
-            }
-
-
-            float delay = MainPlugin.SettingHandler.GetTime(player);
-
-            DisplayHandler.Instance.AddHint(MainPlugin.CRHint, player, sb.ToString(), delay);
-            StringBuilderPool.Pool.Return(sb);
         }
-
-
-        //public override string ShowConsole()
-        //{
-        //    StringBuilder sb = StringBuilderPool.Pool.Get();
-
-        //    string[] name = Name.Split('_');
-
-        //    sb.Append("<color=#")
-        //        .Append(Role.GetColor().ToHex())
-        //        .Append('>')
-        //        .Append(name[0])
-        //        .Append("</color>")
-        //        .Append('_')
-        //        .Append(name[1])
-        //        .Append(" spawn chance:")
-        //        .Append(SpawnChance)
-        //        .Append('%');
-
-            
-
-            
-            
-        //    return StringBuilderPool.Pool.ToStringReturn(sb);
-        //}
-
 
         public override bool RoleCheck(RoleTypeId role)
         {

@@ -201,12 +201,12 @@ namespace KruacentExiled.CustomItems.API.Features
 
         protected override void ShowPickedUpMessage(Player player)
         {
-            Message(this, player, true);
+            Message(player, true);
         }
 
         protected override void ShowSelectedMessage(Player player)
         {
-            Message(this, player);
+            Message(player);
         }
 
     }

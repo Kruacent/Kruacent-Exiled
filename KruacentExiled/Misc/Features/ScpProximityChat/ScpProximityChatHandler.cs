@@ -11,12 +11,15 @@ using PlayerRoles.Voice;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 using UnityEngine;
+using UnityEngine.Pool;
 using UserSettings.ServerSpecific;
 using VoiceChat;
 using VoiceChat.Codec;
 using VoiceChat.Codec.Enums;
 using VoiceChat.Networking;
+using YamlDotNet.Core.Tokens;
 
 namespace KruacentExiled.Misc.Features.ScpProximityChat
 {
@@ -57,24 +60,30 @@ namespace KruacentExiled.Misc.Features.ScpProximityChat
             return Instance != null && Instance._enabled.Contains(player);
         }
 
+        private Dictionary<Player, ScpProximityChatElement> _canvas;
+
         public override void SubscribeEvents()
         {
+            _canvas = DictionaryPool<Player, ScpProximityChatElement>.Get();
             ServerSpecificSettingsSync.ServerOnSettingValueReceived += OnKeyPressed;
             Exiled.Events.Handlers.Player.TogglingNoClip += OnTogglingNoClip;
             Exiled.Events.Handlers.Player.VoiceChatting += OnVoiceChatting;
             Exiled.Events.Handlers.Player.ChangingRole += OnChangingRole;
             Exiled.Events.Handlers.Player.Left += OnLeft;
             Exiled.Events.Handlers.Server.RestartingRound += DisableAll;
+            Exiled.Events.Handlers.Player.Verified += OnVerified;
         }
 
         public override void UnsubscribeEvents()
         {
+            DictionaryPool<Player, ScpProximityChatElement>.Release(_canvas);
             ServerSpecificSettingsSync.ServerOnSettingValueReceived -= OnKeyPressed;
             Exiled.Events.Handlers.Player.TogglingNoClip -= OnTogglingNoClip;
             Exiled.Events.Handlers.Player.VoiceChatting -= OnVoiceChatting;
             Exiled.Events.Handlers.Player.ChangingRole -= OnChangingRole;
             Exiled.Events.Handlers.Player.Left -= OnLeft;
             Exiled.Events.Handlers.Server.RestartingRound -= DisableAll;
+            Exiled.Events.Handlers.Player.Verified -= OnVerified;
             DisableAll();
         }
 
@@ -206,14 +215,32 @@ namespace KruacentExiled.Misc.Features.ScpProximityChat
 
         private void OnChangingRole(ChangingRoleEventArgs ev)
         {
-            Disable(ev.Player);
-            _lastToggleTime.Remove(ev.Player);
+            Player player = ev.Player;
+            Disable(player);
+            _lastToggleTime.Remove(player);
+            if (_canvas.TryGetValue(player, out var element))
+            {
+                element.ForceHide();
+            }
         }
 
         private void OnLeft(LeftEventArgs ev)
         {
-            Disable(ev.Player);
-            _lastToggleTime.Remove(ev.Player);
+            Player player = ev.Player;
+            Disable(player);
+            _lastToggleTime.Remove(player);
+
+            if(_canvas.TryGetValue(player, out var element))
+            {
+                element.Dispose();
+            }
+
+        }
+
+        private void OnVerified(VerifiedEventArgs ev)
+        {
+            Player player = ev.Player;
+            _canvas[player] = ScpProximityChatElement.Create(player);
         }
 
         private static bool CanHearProximity(Player listener, Player speaker)
@@ -233,9 +260,12 @@ namespace KruacentExiled.Misc.Features.ScpProximityChat
             return true;
         }
 
-        private static void ShowHint(Player player, string key)
+        private void ShowHint(Player player, string key)
         {
-            DisplayHandler.Instance.AddHint(TextPosition.HintPlacement, player, MainPlugin.GetTranslation(player, key), 5);
+            if(_canvas.TryGetValue(player,out var element))
+            {
+                element.ShowAfterHide(MainPlugin.GetTranslation(player, key));
+            }
         }
     }
 }

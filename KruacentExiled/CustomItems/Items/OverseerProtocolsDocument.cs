@@ -78,6 +78,9 @@ namespace KruacentExiled.CustomItems.Items
 
         private void OnEscaping(EscapingEventArgs ev)
         {
+            if (!ev.IsAllowed) return;
+
+
             Item document = null;
 
             foreach(Item item in ev.Player.Items)

@@ -45,7 +45,7 @@ namespace KruacentExiled.GlobalEvents.API.Feature.MF
 
             foreach (Player p in Player.List.Where(p => p.Role == RoleTypeId.Spectator))
             {
-                DisplayHints.AddHintEffect(p, hint, RefreshRate);
+                //DisplayHints.AddHintEffect(p, hint, RefreshRate);
             }
         }
 

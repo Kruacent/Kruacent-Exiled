@@ -21,6 +21,7 @@ using KruacentExiled.Misc.Features.LastHuman;
 using KruacentExiled.Misc.Features.SCPRebalance;
 using KruacentExiled.Misc.Features.DisplayPluginVersion;
 using KruacentExiled.Misc.Features.ScpProximityChat;
+using System.Runtime.InteropServices;
 
 namespace KruacentExiled.Misc
 {
@@ -103,7 +104,7 @@ namespace KruacentExiled.Misc
             {
                 GamblingCoinManager.RegisterAll();
                 _gamblingCoinHandler = new EventHandlers();
-                Exiled.Events.Handlers.Player.FlippingCoin += _gamblingCoinHandler.OnCoinFlip;
+                _gamblingCoinHandler.SubscribeEvents();
             }
             LastHuman.SubscribeEvents();
             SCPBuff.SubscribeEvents();
@@ -126,7 +127,7 @@ namespace KruacentExiled.Misc
             NtfSpawnMusic.UnregisterEvents();
             if (Configs.GamblingCoin)
             {
-                Exiled.Events.Handlers.Player.FlippingCoin -= _gamblingCoinHandler.OnCoinFlip;
+                _gamblingCoinHandler?.UnsubscribeEvents();
             }
             AutoTesla.StopLoop();
             MiscFeature.UnsubscribeAllEvents();

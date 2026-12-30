@@ -5,6 +5,7 @@ using Exiled.API.Features.Items;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Player;
 using KE.Utils.API.Features;
+using KE.Utils.API.Interfaces;
 using KruacentExiled.CustomItems.Items;
 using KruacentExiled.Extensions;
 using KruacentExiled.Misc;
@@ -13,10 +14,11 @@ using KruacentExiled.Misc.Features.GamblingCoin.Interfaces;
 using KruacentExiled.Misc.Features.GamblingCoin.Types;
 using KruacentExiled.Misc.Utils;
 using MEC;
+using UnityEngine.Pool;
 
 namespace KruacentExiled.Misc.Features.GamblingCoin
 {
-    public class EventHandlers
+    public class EventHandlers : IUsingEvents
     {
         private static Config Config => MainPlugin.Configs;
 
@@ -152,5 +154,42 @@ namespace KruacentExiled.Misc.Features.GamblingCoin
                 yield return Timing.WaitForOneFrame;
             }
         }
+
+        public void SubscribeEvents()
+        {
+            _canvas = DictionaryPool<Player, CoinElement>.Get();
+            Exiled.Events.Handlers.Player.FlippingCoin += OnCoinFlip;
+            Exiled.Events.Handlers.Player.Left += OnLeft;
+            Exiled.Events.Handlers.Player.Verified += OnVerified;
+        }
+
+        public void UnsubscribeEvents()
+        {
+            Exiled.Events.Handlers.Player.FlippingCoin -= OnCoinFlip;
+            Exiled.Events.Handlers.Player.Left -= OnLeft;
+            Exiled.Events.Handlers.Player.Verified -= OnVerified;
+            DictionaryPool<Player, CoinElement>.Release(_canvas);
+            _canvas = null;
+        }
+
+        internal static Dictionary<Player, CoinElement> _canvas;
+        private void OnLeft(LeftEventArgs ev)
+        {
+            Player player = ev.Player;
+            if(_canvas.TryGetValue(player,out var element))
+            {
+                element.Dispose();
+                _canvas.Remove(player);
+            }
+        }
+
+        private void OnVerified(VerifiedEventArgs ev)
+        {
+            Player player = ev.Player;
+            _canvas[player] = CoinElement.Create(player);
+        }
+
+
+    
     }
 }

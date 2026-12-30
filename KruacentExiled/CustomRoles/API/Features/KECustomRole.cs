@@ -1,28 +1,23 @@
-﻿using DisplayKit.Elements;
-using Exiled.API.Enums;
+﻿using Exiled.API.Enums;
 using Exiled.API.Extensions;
 using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Pools;
+using Exiled.API.Features.Roles;
 using Exiled.CustomItems.API.Features;
 using Exiled.CustomRoles.API.Features;
 using Exiled.Events.EventArgs.Player;
 using Exiled.Events.EventArgs.Server;
+using FacilitySoundtrack.ChaseThemes;
 using InventorySystem.Configs;
 using InventorySystem.Items;
 using InventorySystem.Items.Firearms.Attachments;
-using KE.Utils.API.Displays.DisplayMeow;
-using KE.Utils.API.Displays.DisplayMeow.Placements;
 using KE.Utils.API.Features;
 using KE.Utils.API.Translations;
-using KruacentExiled.CustomItems.API.Features;
-using KruacentExiled.CustomItems.API.Interface;
-using KruacentExiled.CustomRoles.API.HintPositions;
 using KruacentExiled.CustomRoles.API.Interfaces;
 using KruacentExiled.CustomRoles.Events.EventArgs;
 using KruacentExiled.CustomRoles.Extensions;
-using KruacentExiled.Display;
 using KruacentExiled.Extensions;
 using KruacentExiled.Misc.Events.EventsArgs;
 using KruacentExiled.Misc.Utils;
@@ -30,11 +25,12 @@ using MEC;
 using PlayerRoles;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Reflection;
 using System.Text;
-using System.Xml.Linq;
 using UnityEngine;
+using VoiceChat.Filters;
 
 namespace KruacentExiled.CustomRoles.API.Features
 {
@@ -112,48 +108,11 @@ namespace KruacentExiled.CustomRoles.API.Features
         protected override void ShowMessage(Player player)
         {
 
-            return;
-            //string msg = MainPlugin.Translations.GettingNewRole;
-            //msg = msg.Replace("%Name%", PublicName).Replace("%Desc%",Description);
-            StringBuilder sb =StringBuilderPool.Pool.Get();
-            sb.Append("<b>");
-            IColor color = this as IColor;
-            if (color != null)
-            {
-                sb.Append("<color=#");
-                sb.Append(ColorUtility.ToHtmlStringRGB(color.Color));
-                sb.Append(">");
-            }
-            
-            sb.Append(GetTranslation(player,TranslationKeyName));
-
-            if (color != null)
-            {
-                sb.Append("</color>");
-            }
-            sb.AppendLine("</b>");
-
-            if (MainPlugin.SettingHandler.GetDescriptionsSettings(player))
-            {
-                sb.AppendLine(GetTranslation(player, TranslationKeyDesc));
-
-                if(this is IHealable heal)
-                {
-                    sb.AppendLine(GetTranslation(player, TranslationHealable));
-                }
-
-            }
-
-
-            float delay = MainPlugin.SettingHandler.GetTime(player);
-
-            DisplayHandler.Instance.AddHint(MainPlugin.CRHint, player, sb.ToString(), delay);
-            StringBuilderPool.Pool.Return(sb);
         }
 
         public void Show(Player player)
         {
-            ShowMessage(player);
+            UI.Show(player);
         }
 
 
@@ -203,6 +162,7 @@ namespace KruacentExiled.CustomRoles.API.Features
                 },
             };
         }
+
         /// <summary>
         /// Only get calls on the init of first registered custom role
         /// </summary>
@@ -275,7 +235,7 @@ namespace KruacentExiled.CustomRoles.API.Features
 
             return StringBuilderPool.Pool.ToStringReturn(sb);
         }
-
+        #region events
         protected virtual void InternalSubscribeEvents()
         {
             if(this is IHealable)
@@ -411,7 +371,7 @@ namespace KruacentExiled.CustomRoles.API.Features
                 });
             });
         }
-
+        #endregion
         private void NoPickupItemLogic(Player player, Pickup pickup, Action onItemBanned)
         {
             if (!Check(player)) return;
@@ -465,7 +425,7 @@ namespace KruacentExiled.CustomRoles.API.Features
 
         protected void ShowEffectHint(Player player, string text)
         {
-            float delay = MainPlugin.SettingHandler.GetTime(player); ;
+            float delay = MainPlugin.SettingHandler.GetTime(player);
             //DisplayHandler.Instance.AddHint(MainPlugin.CREffect, player, text, delay);
         }
         protected void ShowEffectHint(Player player, string text, float delay)
@@ -583,7 +543,6 @@ namespace KruacentExiled.CustomRoles.API.Features
         }
 
 
-        public static readonly HintPosition CurrentCustomRolePosition = new CurrentCustomRolePosition();
 
 
 
@@ -768,6 +727,44 @@ namespace KruacentExiled.CustomRoles.API.Features
         public virtual bool RoleCheck(RoleTypeId role)
         {
             return Role == role;
+        }
+
+
+
+        public virtual void GetName(Player player,StringBuilder sb)
+        {
+            IColor color = this as IColor;
+            if (color != null)
+            {
+                sb.Append("<color=#");
+                sb.Append(ColorUtility.ToHtmlStringRGB(color.Color));
+                sb.Append(">");
+            }
+
+            sb.Append(KECustomRole.GetTranslation(player, TranslationKeyName));
+
+            if (color != null)
+            {
+                sb.Append("</color>");
+            }
+        }
+
+        public virtual void GetDescription(Player player, StringBuilder sb)
+        {
+            bool wantDesc = true;
+            // no SSS right now
+            //wantDesc = MainPlugin.SettingHandler.GetDescriptionsSettings(Player);
+
+            if (wantDesc)
+            {
+                sb.AppendLine(GetTranslation(player, TranslationKeyDesc));
+
+                if (this is IHealable)
+                {
+                    sb.AppendLine(GetTranslation(player, TranslationHealable));
+                }
+
+            }
         }
 
 

@@ -3,9 +3,11 @@ using Exiled.API.Features;
 using Exiled.API.Features.Items;
 using Exiled.API.Features.Pickups;
 using Exiled.API.Interfaces;
+using Exiled.Events.EventArgs.Player;
 using HarmonyLib;
 using InventorySystem.Items;
 using KE.Utils.API;
+using KE.Utils.API.Displays.Feeds;
 using KE.Utils.API.Features;
 using KruacentExiled.Audio;
 using KruacentExiled.ClientPrimitives;
@@ -98,6 +100,8 @@ namespace KruacentExiled
             Exiled.Events.Handlers.Map.Generated += OnGenerated;
             LabApi.Events.Handlers.ServerEvents.RoundEnded += OnRoundEnded;
             LabApi.Events.Handlers.ServerEvents.RoundRestarted += OnRoundRestarted;
+            Exiled.Events.Handlers.Player.Left += OnLeft;
+            Exiled.Events.Handlers.Player.Verified += OnVerified;
 
             base.OnEnabled();
         }
@@ -118,6 +122,8 @@ namespace KruacentExiled
             Exiled.Events.Handlers.Map.Generated -= OnGenerated;
             LabApi.Events.Handlers.ServerEvents.RoundEnded -= OnRoundEnded;
             LabApi.Events.Handlers.ServerEvents.RoundRestarted -= OnRoundRestarted;
+            Exiled.Events.Handlers.Player.Left -= OnLeft;
+            Exiled.Events.Handlers.Player.Verified -= OnVerified;
             AudioHandler.UnsubscribeEvents();
 
             TestHandler = null;
@@ -187,6 +193,19 @@ namespace KruacentExiled
             RoomSpawnedCustomPoint.DestroyAll();
         }
 
+
+        private void OnLeft(LeftEventArgs ev)
+        {
+            if(HintFeed.TryGet(ev.Player,out var feed))
+            {
+                feed.Dispose();
+            }
+        }
+
+        private void OnVerified(VerifiedEventArgs ev)
+        {
+            HintFeed.GetOrCreate(ev.Player);
+        }
 
         #endregion
 
