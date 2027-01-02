@@ -23,6 +23,7 @@ namespace KruacentExiled.Map
         public override string Prefix => "KE.M";
         public static MainPlugin Instance { get; private set; }
         private Handler handler;
+        private LobbyRoom lobbyRoom;
         public static Translations Translations { get; } = new Translations();
         public static Config Configs => (Config) Instance?.Config;
 
@@ -44,7 +45,8 @@ namespace KruacentExiled.Map
 
             SupplyDrop.SubscribeEvents();
             GamblingRoom.SubscribeEvents();
-            LobbyRoom.SubscribeEvents();
+            lobbyRoom = new LobbyRoom();
+            lobbyRoom.SubscribeEvents();
         }
 
         private void OnWaitingForPlayers()
@@ -75,7 +77,8 @@ namespace KruacentExiled.Map
 
             SupplyDrop.UnsubscribeEvents();
             GamblingRoom.UnsubscribeEvents();
-           LobbyRoom.UnsubscribeEvents();
+            lobbyRoom.UnsubscribeEvents();
+            lobbyRoom = null;
            
             handler = null;
             Instance = null;

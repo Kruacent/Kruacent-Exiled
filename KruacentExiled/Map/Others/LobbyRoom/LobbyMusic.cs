@@ -5,28 +5,28 @@ using UnityEngine;
 
 namespace KruacentExiled.Map.Others.LobbyRoom
 {
-    internal static class LobbyMusic
+    internal class LobbyMusic
     {
         private const string LobbySong = "ajoura";
         private const float MaxDistance = 30f;
         private const float Volume = 10f;
 
-        private static readonly List<Vector3> _speakers = new List<Vector3>();
-        private static readonly List<AudioClipPlayback> _clips = new List<AudioClipPlayback>();
-        private static bool _paused;
+        private readonly List<Vector3> _speakers = new List<Vector3>();
+        private readonly List<AudioClipPlayback> _clips = new List<AudioClipPlayback>();
+        private bool _paused;
 
-        public static void AddSpeaker(Vector3 position)
+        public void AddSpeaker(Vector3 position)
         {
             _speakers.Add(position);
         }
 
-        public static void Start()
+        public void Start()
         {
             _paused = true;
             Exiled.Events.Handlers.Player.Verified += OnVerified;
         }
 
-        public static void Stop()
+        public void Stop()
         {
             Exiled.Events.Handlers.Player.Verified -= OnVerified;
 
@@ -41,7 +41,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _speakers.Clear();
         }
 
-        public static void Pause()
+        public void Pause()
         {
             _paused = !_paused;
 
@@ -51,7 +51,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static void OnVerified(VerifiedEventArgs ev)
+        private void OnVerified(VerifiedEventArgs ev)
         {
             foreach (Vector3 position in _speakers)
             {

@@ -4,6 +4,7 @@ using Exiled.API.Features.Pickups;
 using Exiled.API.Features.Toys;
 using GameCore;
 using KE.Utils.API.Features;
+using KE.Utils.API.Interfaces;
 using KruacentExiled.Extensions;
 using MEC;
 using PlayerRoles;
@@ -14,40 +15,48 @@ using UnityEngine;
 
 namespace KruacentExiled.Map.Others.LobbyRoom
 {
-    internal static class LobbyRoom
+    internal class LobbyRoom : IUsingEvents
     {
         public static bool IsActivated => MainPlugin.Configs.CustomLobbyEnabled;
-        private static Vector3 _origin = new Vector3(130f, 1100f, -32f);
+        private Vector3 _origin = new Vector3(130f, 1100f, -32f);
 
-        private static Vector3 CounterStart = new Vector3(5.6f, 1.2f, -7.5f);
+        private Vector3 CounterStart = new Vector3(5.6f, 1.2f, -7.5f);
 
-        private static Primitive _room;
-        private static Waypoint _waypoint;
-        private static CoroutineHandle _loop;
-        private static CoroutineHandle _counterLoop;
-        private static CoroutineHandle _clean;
-        private static Pickup[] _counterItems = new Pickup[LobbyItemManager._counterPool.Count];
+        private Primitive _room;
+        private Waypoint _waypoint;
+        private CoroutineHandle _loop;
+        private CoroutineHandle _counterLoop;
+        private CoroutineHandle _clean;
+        private Pickup[] _counterItems = new Pickup[LobbyItemManager._counterPool.Count];
+        private readonly LobbyMusic _music;
+        private readonly LobbyActions _actions;
 
-        public static void SubscribeEvents()
+        public LobbyRoom()
+        {
+            _music = new LobbyMusic();
+            _actions = new LobbyActions(_music);
+        }
+
+        public void SubscribeEvents()
         {
             if (!IsActivated) return;
 
             Exiled.Events.Handlers.Server.WaitingForPlayers += SpawnRoom;
             RoleAssigner.OnBeforePlayersSpawned += DespawnRoom;
-            LabApi.Events.Handlers.PlayerEvents.SearchedToy += LobbyActions.OnSearched;
+            LabApi.Events.Handlers.PlayerEvents.SearchedToy += _actions.OnSearched;
         }
 
-        public static void UnsubscribeEvents()
+        public void UnsubscribeEvents()
         {
             if (!IsActivated) return;
 
             Exiled.Events.Handlers.Server.WaitingForPlayers -= SpawnRoom;
             RoleAssigner.OnBeforePlayersSpawned -= DespawnRoom;
-            LabApi.Events.Handlers.PlayerEvents.SearchedToy -= LobbyActions.OnSearched;
+            LabApi.Events.Handlers.PlayerEvents.SearchedToy -= _actions.OnSearched;
             DespawnRoom();
         }
 
-        private static void SpawnRoom()
+        private void SpawnRoom()
         {
             DespawnRoom();
             KELog.Debug("lobby room spawned");
@@ -55,8 +64,8 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _waypoint = Waypoint.Create(null, _origin + LobbyRoomModel.RoomCenter, Quaternion.identity, new Vector3(90f, 60f, 90f), 0f, false, true);
             _room = Primitive.Create(PrimitiveType.Cube, _origin, null, Vector3.one, true);
             _room.Flags = AdminToys.PrimitiveFlags.None;
-            LobbyRoomModel.Build(new LobbyBuilder(_room.Transform));
-            LobbyMusic.Start();
+            LobbyRoomModel.Build(new LobbyBuilder(_room.Transform, _actions, _music));
+            _music.Start();
 
             RoundStart.singleton.transform.localScale = Vector3.zero;
             _loop = Timing.RunCoroutine(YouShallNoEscape());
@@ -64,14 +73,14 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _clean = Timing.RunCoroutine(Clean());
         }
 
-        private static void DespawnRoom()
+        private void DespawnRoom()
         {
             KELog.Debug("lobby room despawned");
             Timing.KillCoroutines(_loop);
             Timing.KillCoroutines(_counterLoop);
             Timing.KillCoroutines(_clean);
-            LobbyMusic.Stop();
-            LobbyActions.ClearButton();
+            _music.Stop();
+            _actions.ClearButton();
 
             foreach (Pickup pickup in _counterItems)
             {
@@ -102,7 +111,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             _waypoint = null;
         }
 
-        private static IEnumerator<float> Clean()
+        private IEnumerator<float> Clean()
         {
             while (true)
             {
@@ -112,7 +121,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static void CleanGround()
+        private void CleanGround()
         {
             foreach (Ragdoll ragdoll in Ragdoll.List.ToList())
             {
@@ -133,7 +142,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static IEnumerator<float> Destroy(Primitive room, Waypoint waypoint)
+        private IEnumerator<float> Destroy(Primitive room, Waypoint waypoint)
         {
             yield return Timing.WaitForSeconds(10f);
 
@@ -143,7 +152,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             waypoint.Destroy();
         }
 
-        private static IEnumerator<float> YouShallNoEscape()
+        private IEnumerator<float> YouShallNoEscape()
         {
             while (true)
             {
@@ -167,7 +176,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static IEnumerator<float> PitStop()
+        private IEnumerator<float> PitStop()
         {
             while (true)
             {
@@ -187,7 +196,7 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static void GiveInventoryPlayer(Player player)
+        private void GiveInventoryPlayer(Player player)
         {
             player.AddItem(LobbyItemManager.GetRandomPlayerInventory());
         }

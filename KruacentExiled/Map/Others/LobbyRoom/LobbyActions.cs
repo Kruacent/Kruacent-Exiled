@@ -5,21 +5,27 @@ using InteractableToy = LabApi.Features.Wrappers.InteractableToy;
 
 namespace KruacentExiled.Map.Others.LobbyRoom
 {
-    internal static class LobbyActions
+    internal class LobbyActions
     {
-        private static readonly Dictionary<InteractableToy, string> _buttons = new Dictionary<InteractableToy, string>();
+        private readonly Dictionary<InteractableToy, string> _buttons = new Dictionary<InteractableToy, string>();
 
-        public static void AddButton(InteractableToy toy, string name)
+        private readonly LobbyMusic _music;
+        public LobbyActions(LobbyMusic music)
+        {
+            _music = music;
+        }
+
+        public void AddButton(InteractableToy toy, string name)
         {
             _buttons.Add(toy, name);
         }
 
-        public static void ClearButton()
+        public void ClearButton()
         {
             _buttons.Clear();
         }
 
-        public static void OnSearched(PlayerSearchedToyEventArgs ev)
+        public void OnSearched(PlayerSearchedToyEventArgs ev)
         {
             if (_buttons.TryGetValue(ev.Interactable, out string action))
             {
@@ -27,12 +33,12 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             }
         }
 
-        private static void Run(string action, Player player)
+        private void Run(string action, Player player)
         {
             switch (action)
             {
                 case "PauseSong":
-                    LobbyMusic.Pause();
+                    _music.Pause();
                     break;
 
                 default:

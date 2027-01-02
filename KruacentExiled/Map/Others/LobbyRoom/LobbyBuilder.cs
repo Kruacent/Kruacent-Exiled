@@ -9,10 +9,13 @@ namespace KruacentExiled.Map.Others.LobbyRoom
     internal class LobbyBuilder
     {
         private readonly Transform _parent;
-
-        public LobbyBuilder(Transform parent)
+        private readonly LobbyActions _actions;
+        private readonly LobbyMusic _music;
+        public LobbyBuilder(Transform parent, LobbyActions actions, LobbyMusic music)
         {
             _parent = parent;
+            _actions = actions;
+            _music = music;
         }
 
         public void Primitive(PrimitiveType type, Vector3 position, Vector3 rotation, Vector3 scale, Color color, bool collidable, bool isStatic)
@@ -79,12 +82,12 @@ namespace KruacentExiled.Map.Others.LobbyRoom
             InteractableToy toy = InteractableToy.Create(position, Quaternion.Euler(rotation), size, _parent, false);
             toy.InteractionDuration = duration;
             toy.Spawn();
-            LobbyActions.AddButton(toy, action);
+            _actions.AddButton(toy, action);
         }
 
         public void Speaker(Vector3 position)
         {
-            LobbyMusic.AddSpeaker(_parent.TransformPoint(position));
+            _music.AddSpeaker(_parent.TransformPoint(position));
         }
 
         private void SpawnGameObject(GameObject prefab, Vector3 position, float yaw)

@@ -24,8 +24,8 @@ namespace KruacentExiled.Misc.Features.LobbyHints
                 [Waiting] = "Waiting for players",
                 [Voting] = "Waiting for votes",
                 [Starting] = "Starting in",
-                [ScpEnabled] = "SCP role : enabled",
-                [ScpDisabled] = "SCP role : disabled",
+                [ScpEnabled] = "Opt-out of SCP : true",
+                [ScpDisabled] = "Opt-out of SCP : false",
             },
             ["fr"] = new Dictionary<string, string>()
             {
@@ -33,8 +33,8 @@ namespace KruacentExiled.Misc.Features.LobbyHints
                 [Waiting] = "En attente de joueurs",
                 [Voting] = "En attente des votes",
                 [Starting] = "Début dans",
-                [ScpEnabled] = "Rôle SCP : activé",
-                [ScpDisabled] = "Rôle SCP : désactivé",
+                [ScpEnabled] = "Se désinscrire des SCP : vrai",
+                [ScpDisabled] = "Se désinscrire des SCP : faux",
             },
         };
 
