@@ -1,8 +1,10 @@
 ﻿using Exiled.API.Features;
 using Exiled.API.Features.Pools;
 using Exiled.Events.EventArgs.Player;
+using Exiled.Events.Features;
 using KE.Utils.API.Displays.DisplayMeow;
 using KE.Utils.API.Displays.DisplayMeow.Placements;
+using KruacentExiled.Misc.Events.EventsArgs.VoteStartEventArgs;
 using MEC;
 using System;
 using System.Collections.Generic;
@@ -45,6 +47,27 @@ namespace KruacentExiled.Misc.Features.VoteStart
             ListPool<int>.Pool.Return(Voted);
             StringBuilderPool.Pool.Return(sb);
         }
+
+        #region Events
+        public static Event<VotedEventArgs> VoteEvent { get; set; } = new Event<VotedEventArgs>();
+        public static void OnVoted(VotedEventArgs ev)
+        {
+            VoteEvent?.InvokeSafely(ev);
+        }
+
+        public static Event<RemoveVoteEventArgs> RemoveVoteEvent { get; set; } = new Event<RemoveVoteEventArgs>();
+        public static void OnRemoveVote(RemoveVoteEventArgs ev)
+        {
+            RemoveVoteEvent?.InvokeSafely(ev);
+        }
+
+        public static Event<VoteEndedEventArgs> VoteEndedEvent { get; set; } = new Event<VoteEndedEventArgs>();
+        public static void OnVoteEnded(VoteEndedEventArgs ev)
+        {
+            VoteEndedEvent?.InvokeSafely(ev);
+        }
+
+        #endregion
 
 
         public bool EveryoneVoted => voteCasted;
@@ -111,8 +134,11 @@ namespace KruacentExiled.Misc.Features.VoteStart
             }
 
 
+            int placement = Voted.IndexOf(playerId) + 1;
             Voted.Remove(playerId);
-            if(!CheckVote())
+            OnRemoveVote(new RemoveVoteEventArgs(Player.Get(playerId), placement));
+
+            if (!CheckVote())
             {
                 Round.IsLobbyLocked = true;
                 voteCasted = false;
@@ -134,6 +160,8 @@ namespace KruacentExiled.Misc.Features.VoteStart
                 Round.IsLobbyLocked = false;
                 voteCasted = true;
             }
+
+            OnVoted(new VotedEventArgs(Player.Get(playerId), Voted.Count));
         }
 
 
@@ -245,6 +273,18 @@ namespace KruacentExiled.Misc.Features.VoteStart
         }
         private void OnRoundStarted()
         {
+            List<Player> voters = new List<Player>();
+            foreach (int playerId in Voted)
+            {
+                Player voter = Player.Get(playerId);
+                if (voter != null)
+                {
+                    voters.Add(voter);
+                }
+            }
+
+            OnVoteEnded(new VoteEndedEventArgs(voters, voteCasted));
+
             foreach(Player player in Player.List)
             {
                 DisplayHandler.Instance.RemoveHint(player, HintPosition.HintPlacement);

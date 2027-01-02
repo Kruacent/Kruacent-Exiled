@@ -1006,9 +1006,18 @@ namespace KruacentExiled.CustomRoles.API.Features
                 GiveRandomRole(p);
             }
         }
-        
-
-
+        public void Restore(Player player)
+        {
+            TrackedPlayers.Add(player);
+            AttributeHealth(player);
+            AttributeScale(player);
+            SetCustomInfo(player);
+            SetAbilities(player);
+            RoleAdded(player);
+            player.UniqueRole = Name;
+            player.TryAddCustomRoleFriendlyFire(Name, CustomRoleFFMultiplier);
+            ShowMessage(player);
+        }
 
         #endregion
 

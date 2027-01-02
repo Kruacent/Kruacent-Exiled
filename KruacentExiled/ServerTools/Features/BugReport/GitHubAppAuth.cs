@@ -1,9 +1,11 @@
-﻿using System;
+﻿using MEC;
+using System;
+using System.Collections.Generic;
 using System.IO;
-using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
+using UnityEngine.Networking;
 
 namespace KruacentExiled.ServerTools.Features.BugReport
 {
@@ -24,77 +26,72 @@ namespace KruacentExiled.ServerTools.Features.BugReport
         // GitHub tokens last 1 h; we renew a bit earlier so we never send an expired token.
         private static readonly TimeSpan TokenLifetime = TimeSpan.FromMinutes(50);
 
-        private static readonly object tokenLock = new object();
         private static string installationToken;
         private static DateTime tokenExpiresAt;
         private static long installationId;
 
-        public static string GetInstallationToken(string appId, string privateKeyFile, string repository)
+        internal sealed class HttpResult
         {
-            // Several reports at the same time: only one thread requests a new token.
-            lock (tokenLock)
-            {
-                if (installationToken != null && DateTime.UtcNow < tokenExpiresAt)
-                {
-                    return installationToken;
-                }
-
-                string jwt = CreateJwt(appId, File.ReadAllText(privateKeyFile));
-
-                // The installation id never changes: we only request it once.
-                if (installationId == 0)
-                {
-                    string installation = Request("GET", "https://api.github.com/repos/" + repository + "/installation", jwt, null);
-                    installationId = long.Parse(ReadJsonValue(installation, "id"));
-                }
-
-                string response = Request("POST", "https://api.github.com/app/installations/" + installationId + "/access_tokens", jwt, "");
-                installationToken = ReadJsonValue(response, "token");
-                tokenExpiresAt = DateTime.UtcNow + TokenLifetime;
-
-                return installationToken;
-            }
+            public bool Ok;
+            public long Code;
+            public string Body;
+            public string Error;
         }
 
-        public static string Request(string method, string url, string bearer, string json)
+        public static IEnumerator<float> GetInstallationToken(string appId, string privateKeyFile, string repository, HttpResult result)
         {
-            ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
-
-            using (WebClient client = new WebClient())
+            if (installationToken != null && DateTime.UtcNow < tokenExpiresAt)
             {
-                client.Encoding = Encoding.UTF8;
-                client.Headers[HttpRequestHeader.UserAgent] = "KruacentExiled-BugReport";
-                client.Headers[HttpRequestHeader.Accept] = "application/vnd.github+json";
-                client.Headers[HttpRequestHeader.Authorization] = "Bearer " + bearer;
-
-                try
-                {
-                    if (json == null)
-                    {
-                        return client.DownloadString(url);
-                    }
-
-                    client.Headers[HttpRequestHeader.ContentType] = "application/json";
-                    return client.UploadString(url, method, json);
-                }
-                catch (WebException e)
-                {
-                    // Add the failing URL and GitHub's own explanation to the error.
-                    throw new WebException(method + " " + url + " failed: " + e.Message + " " + ReadErrorBody(e), e);
-                }
+                result.Ok = true;
+                result.Body = installationToken;
+                yield break;
             }
+
+            string jwt = CreateJwt(appId, File.ReadAllText(privateKeyFile));
+
+            // The installation id never changes: we only request it once.
+            if (installationId == 0)
+            {
+                yield return Timing.WaitUntilDone(Timing.RunCoroutine(
+                    Request("GET", "https://api.github.com/repos/" + repository + "/installation", jwt, null, result)));
+                if (!result.Ok) yield break;
+                installationId = long.Parse(ReadJsonValue(result.Body, "id"));
+            }
+
+            yield return Timing.WaitUntilDone(Timing.RunCoroutine(
+                Request("POST", "https://api.github.com/app/installations/" + installationId + "/access_tokens", jwt, "", result)));
+            if (!result.Ok) yield break;
+
+            installationToken = ReadJsonValue(result.Body, "token");
+            tokenExpiresAt = DateTime.UtcNow + TokenLifetime;
+            result.Body = installationToken;
         }
 
-        private static string ReadErrorBody(WebException e)
+        public static void InvalidateToken()
         {
-            if (e.Response == null)
-            {
-                return "";
-            }
+            installationToken = null;
+        }
 
-            using (StreamReader reader = new StreamReader(e.Response.GetResponseStream()))
+        public static IEnumerator<float> Request(string method, string url, string bearer, string json, HttpResult result)
+        {
+            using (UnityWebRequest req = new UnityWebRequest(url, method))
             {
-                return reader.ReadToEnd();
+                req.downloadHandler = new DownloadHandlerBuffer();
+                if (json != null)
+                {
+                    req.uploadHandler = new UploadHandlerRaw(Encoding.UTF8.GetBytes(json));
+                    req.SetRequestHeader("Content-Type", "application/json");
+                }
+                req.SetRequestHeader("User-Agent", "KruacentExiled-BugReport");
+                req.SetRequestHeader("Accept", "application/vnd.github+json");
+                req.SetRequestHeader("Authorization", "Bearer " + bearer);
+
+                yield return Timing.WaitUntilDone(req.SendWebRequest());
+
+                result.Code = req.responseCode;
+                result.Body = req.downloadHandler.text;
+                result.Ok = req.result == UnityWebRequest.Result.Success;
+                result.Error = result.Ok ? null : method + " " + url + " failed: " + req.responseCode + " " + req.error + " " + result.Body;
             }
         }
 

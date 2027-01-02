@@ -9,6 +9,7 @@ using KE.Utils.API.Interfaces;
 using KE.Utils.API.Translations;
 using KE.Utils.Extensions;
 using KruacentExiled.CustomRoles.CustomSCPTeam;
+using KruacentExiled.Extensions;
 using LabApi.Events.Arguments.PlayerEvents;
 using PlayerRoles;
 using System;
@@ -53,7 +54,7 @@ namespace KruacentExiled.Misc.Features.LastHuman
 
         private void OnAttacking(AttackingEventArgs ev)
         {
-            if (ev.IsAllowed && TryGetLastTarget(out _))
+            if (ev.IsAllowed && ev.Target.IsLastHuman())
             {
                 ev.Target.Kill(Exiled.API.Enums.DamageType.Scp106);
             }
@@ -69,7 +70,7 @@ namespace KruacentExiled.Misc.Features.LastHuman
             if (SCPTeam.IsSCP(ev.Player.ReferenceHub)) return;
 
 
-            if (TryGetLastTarget(out Player lastTarget))
+            if (LastHuman.TryGet(out Player lastTarget))
             {
                 if(lastTarget == LastTarget)
                 {
@@ -140,35 +141,5 @@ namespace KruacentExiled.Misc.Features.LastHuman
                 last = value;
             }
         }
-
-        private bool TryGetLastTarget(out Player lastTarget)
-        {
-            lastTarget = null;
-            int numberHuman = 0;
-            int numberSCP = 0;
-            foreach (ReferenceHub allHub in ReferenceHub.AllHubs)
-            {
-                if (allHub.IsHuman() && !SCPTeam.IsSCP(allHub))
-                {
-                    numberHuman++;
-                    lastTarget = Player.Get(allHub);
-                    
-                }
-                else if (SCPTeam.IsSCP(allHub))
-                {
-                    numberSCP++;
-                }
-            }
-
- 
-            
-            if (numberHuman == 1)
-            {
-                return numberSCP > 0;
-            }
-            return false;
-        }
-
-
     }
 }

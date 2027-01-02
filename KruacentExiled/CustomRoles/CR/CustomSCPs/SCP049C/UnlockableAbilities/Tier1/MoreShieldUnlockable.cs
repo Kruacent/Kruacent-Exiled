@@ -14,7 +14,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP049C.UnlockableAbilities.T
         {
             return "More shield";
         }
-        public const float Shield = 1100f;
+        public const float Shield = 800f;
         public override string GetDescription(ReferenceHub hub)
         {
             return $"Set your max Shield at {Shield}\ninstead of {hub.playerStats.GetModule<HumeShieldStat>().MaxValue}";
@@ -23,7 +23,7 @@ namespace KruacentExiled.CustomRoles.CR.CustomSCPs.SCP049C.UnlockableAbilities.T
         {
             LabPlayer lab = LabPlayer.Get(hub);
 
-            lab.MaxHumeShield = 800;
+            lab.MaxHumeShield = Shield;
         }
 
         public override void Remove(ReferenceHub hub)

@@ -14,10 +14,16 @@ namespace KruacentExiled.CustomItems.Events.CustomItem.EventArgs
 
         public bool Death { get; }
 
-        public UsedDivinePillsEffectArgs(Player player,bool death)
+        /// <summary>
+        /// True if the player is thje last human, false otherwise
+        /// </summary>
+        public bool IsLast { get; } 
+
+        public UsedDivinePillsEffectArgs(Player player,bool death, bool isLast)
         {
             Player = player;
             Death = death;
+            IsLast = isLast;
         }
     }
 }

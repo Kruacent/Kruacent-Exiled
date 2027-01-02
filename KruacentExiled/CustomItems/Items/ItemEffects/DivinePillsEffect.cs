@@ -12,6 +12,7 @@ using KruacentExiled.CustomItems.API.Extensions;
 using KruacentExiled.CustomItems.API.Features;
 using KruacentExiled.CustomItems.API.Interface;
 using KruacentExiled.CustomItems.Events.CustomItem.EventArgs;
+using KruacentExiled.Extensions;
 using KruacentExiled.Map.Others.BlackoutNDoor.Events.EventArgs;
 using KruacentExiled.Misc.Utils;
 using MEC;
@@ -59,11 +60,15 @@ namespace KruacentExiled.CustomItems.Items.ItemEffects
 
             bool killPlayer = RandomNumberGenerator.RollChance(25, player, false);
             bool spawnToPlayer = RandomNumberGenerator.RollChance(33, player, true);
-            UsedDivinePillsEffectArgs ev = new UsedDivinePillsEffectArgs(player, killPlayer);
+            bool wasLastHuman = player.IsLastHuman();
+            UsedDivinePillsEffectArgs ev = new UsedDivinePillsEffectArgs(player, killPlayer, wasLastHuman);
+
+
             if (killPlayer)
             {
                 AudioHandler.Instance.PlayToAll(SoundType.Noise, NoiseDeath, player.Position, 40);
                 player.Kill("unlucky bro");
+                OnUsedDivinePillsEffect(ev);
                 return;
             }
 

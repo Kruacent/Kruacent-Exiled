@@ -1,8 +1,7 @@
 ﻿using Exiled.API.Features;
+using MEC;
 using System;
-using System.Net;
-using System.Text;
-using System.Threading.Tasks;
+using System.Collections.Generic;
 using Utf8Json;
 
 namespace KruacentExiled.ServerTools.Features.BugReport
@@ -11,34 +10,49 @@ namespace KruacentExiled.ServerTools.Features.BugReport
     {
         public static void Send(Config config, string title, string body)
         {
-            string appId = config.GitHubAppId;
-            string privateKeyFile = config.GitHubPrivateKeyFile;
-            string repository = config.GitHubRepository;
             string json = "{\"title\":" + JsonSerializer.ToJsonString(title) + ",\"body\":" + JsonSerializer.ToJsonString(body) + ",\"type\":\"Bug\"}";
-
-            Task.Run(() => Send(appId, privateKeyFile, repository, json));
+            Timing.RunCoroutine(Send(config.GitHubAppId, config.GitHubPrivateKeyFile, config.GitHubRepository, json));
         }
 
-        private static void Send(string appId, string privateKeyFile, string repository, string json)
+        private static IEnumerator<float> Send(string appId, string privateKeyFile, string repository, string json)
         {
-            try
-            {
-                string token = GitHubAppAuth.GetInstallationToken(appId, privateKeyFile, repository);
-                GitHubAppAuth.Request("POST", "https://api.github.com/repos/" + repository + "/issues", token, json);
+            GitHubAppAuth.HttpResult result = new GitHubAppAuth.HttpResult();
 
-                Log.Info("issue created");
+            yield return Timing.WaitUntilDone(Timing.RunCoroutine(SafeGetToken(appId, privateKeyFile, repository, result)));
+            if (!result.Ok)
+            {
+                Log.Error("issue wasn't created (token) : " + result.Error);
+                yield break;
             }
-            catch (Exception e)
+
+            yield return Timing.WaitUntilDone(Timing.RunCoroutine(
+                GitHubAppAuth.Request("POST", "https://api.github.com/repos/" + repository + "/issues", result.Body, json, result)));
+
+            if (result.Ok)
             {
-                WebException webException = e as WebException;
-                if (webException == null)
+                Log.Info("issue created");
+                yield break;
+            }
+
+            if (result.Code == 401) GitHubAppAuth.InvalidateToken();
+            Log.Error("issue wasn't created : " + result.Error);
+        }
+        private static IEnumerator<float> SafeGetToken(string appId, string privateKeyFile, string repository, GitHubAppAuth.HttpResult result)
+        {
+            IEnumerator<float> inner = GitHubAppAuth.GetInstallationToken(appId, privateKeyFile, repository, result);
+            while (true)
+            {
+                try
                 {
-                    webException = e.InnerException as WebException;
+                    if (!inner.MoveNext()) yield break;
                 }
-
-                string status = webException != null ? webException.Status.ToString() : "nothing";
-
-                Log.Error($"issue wasn't created (statut : {status}) : {e}");
+                catch (Exception e)
+                {
+                    result.Ok = false;
+                    result.Error = e.ToString();
+                    yield break;
+                }
+                yield return inner.Current;
             }
         }
     }

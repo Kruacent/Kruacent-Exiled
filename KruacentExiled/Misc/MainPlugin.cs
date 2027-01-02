@@ -51,6 +51,8 @@ namespace KruacentExiled.Misc
         internal PostNukeHandler postnuke { get; private set; }
         internal LobbyHint LobbyHint { get; private set; }
         internal ScpProximityChatHandler ScpProximityChat { get; private set; }
+        internal VaporizeYourself VaporizeYourself { get; private set; }
+        internal DeactivateOptout DeactivateOptout { get; private set; }
 
         public string LocalizationId => Prefix;
 
@@ -84,6 +86,8 @@ namespace KruacentExiled.Misc
             postnuke = new PostNukeHandler();
             LobbyHint = new LobbyHint();
             ScpProximityChat = new ScpProximityChatHandler();
+            VaporizeYourself = new VaporizeYourself();
+            DeactivateOptout = new DeactivateOptout();
 
 
             //SpawnLcz = new();
@@ -105,6 +109,11 @@ namespace KruacentExiled.Misc
             }
             LastHuman.SubscribeEvents();
             SCPBuff.SubscribeEvents();
+
+            if(Configs.DeactivateScpOptout)
+            {
+                DeactivateOptout.SubscribeEvents();
+            }
             
             ServerHandle.RoundStarted += ServerHandler.OnRoundStarted;
             LabApi.Events.Handlers.ServerEvents.CassieQueuingScpTermination += NoeDeath;
@@ -125,6 +134,11 @@ namespace KruacentExiled.Misc
             if (Configs.GamblingCoin)
             {
                 Exiled.Events.Handlers.Player.FlippingCoin -= _gamblingCoinHandler.OnCoinFlip;
+            }
+
+            if (Configs.DeactivateScpOptout)
+            {
+                DeactivateOptout.UnsubscribeEvents();
             }
             AutoTesla.StopLoop();
             MiscFeature.UnsubscribeAllEvents();
@@ -188,6 +202,7 @@ namespace KruacentExiled.Misc
         {
             TranslationHub.Add(LocalizationId, LastHumanTranslations.LangToKeyToTranslation);
             TranslationHub.Add(LocalizationId, WrongAspectRatioWarningLobbyHint.LangToKeyToTranslation);
+            TranslationHub.Add(LocalizationId, CountdownLobbyHint.LangToKeyToTranslation);
             TranslationHub.Add(LocalizationId, ScpProximityChatTranslations.LangToKeyToTranslation);
             //TranslationHub.Add(LocalizationId, VoteStart.LangToKeyToTranslation);
         }

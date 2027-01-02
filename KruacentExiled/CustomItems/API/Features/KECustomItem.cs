@@ -5,6 +5,7 @@ using Exiled.API.Features.Lockers;
 using Exiled.API.Features.Pools;
 using Exiled.API.Features.Spawn;
 using Exiled.CustomItems.API;
+using Exiled.CustomItems.API.EventArgs;
 using Exiled.CustomItems.API.Features;
 using Exiled.Events.EventArgs.Map;
 using Exiled.Events.EventArgs.Player;
@@ -509,7 +510,13 @@ namespace KruacentExiled.CustomItems.API.Features
             return false;
         }
 
-
+        protected override void OnUpgrading(UpgradingEventArgs ev)
+        {
+            if (this is IUpgradableCustomItem upgradable)
+            {
+                MainPlugin.Instance.UpgradeHandler.UpgradePickup(upgradable, ev);
+            }
+        }
 
 //obselete warning
 #pragma warning disable CS0618
