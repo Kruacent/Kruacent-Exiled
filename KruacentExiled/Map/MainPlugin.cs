@@ -4,6 +4,7 @@ using HarmonyLib;
 using KruacentExiled.Map.Heavy;
 using KruacentExiled.Map.Heavy.GamblingZone;
 using KruacentExiled.Map.Others.BlackoutNDoor.Handlers;
+using KruacentExiled.Map.Others.LobbyRoom;
 using KruacentExiled.Map.Surface.ElevatorGateA;
 using KruacentExiled.Map.Surface.SupplyDrops;
 using PlayerRoles;
@@ -22,6 +23,7 @@ namespace KruacentExiled.Map
         public override string Prefix => "KE.M";
         public static MainPlugin Instance { get; private set; }
         private Handler handler;
+        private LobbyRoom lobbyRoom;
         public static Translations Translations { get; } = new Translations();
         public static Config Configs => (Config) Instance?.Config;
 
@@ -43,13 +45,8 @@ namespace KruacentExiled.Map
 
             SupplyDrop.SubscribeEvents();
             GamblingRoom.SubscribeEvents();
-
-
-             
-
-
-
-            
+            lobbyRoom = new LobbyRoom();
+            lobbyRoom.SubscribeEvents();
         }
 
         private void OnWaitingForPlayers()
@@ -80,6 +77,9 @@ namespace KruacentExiled.Map
 
             SupplyDrop.UnsubscribeEvents();
             GamblingRoom.UnsubscribeEvents();
+            lobbyRoom.UnsubscribeEvents();
+            lobbyRoom = null;
+           
             handler = null;
             Instance = null;
         }
@@ -134,6 +134,7 @@ namespace KruacentExiled.Map
         public bool IsEnabled { get; set; } = true;
         public bool Debug { get; set; } = false;
         public bool SupplyDropEnabled { get; set; } = false;
+        public bool CustomLobbyEnabled { get; set; } = true;
         public bool TurretEnabled { get; set; } = false;
         public bool EasterEggEnabled { get; set; } = true;
         public bool BlackoutNDoorEnabled { get; set; } = true;
